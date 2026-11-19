@@ -1,0 +1,52 @@
+# Generated build outputs
+build/
+obj_dir/
+*.o
+*.d
+*.a
+*.so
+*.elf
+*.bin
+*.hex
+*.map
+*.img
+*.dtb
+
+# Verilator / simulation
+*.vcd
+*.fst
+*.saif
+*.vpd
+sim.out
+verilator.log
+
+# Linux / BusyBox build trees and downloads
+linux/linux-*/
+linux/busybox-*/
+linux/downloads/
+linux/*.tar.*
+linux/*.tar.gz
+linux/rootfs/
+linux/initramfs.cpio*
+linux/Image
+linux/*.Image
+
+# Toolchain / environment
+.tool-versions
+.env
+venv/
+__pycache__/
+*.pyc
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local logs and scratch work. Milestone evidence logs under docs/reports/
+# are intentionally tracked; do not ignore *.log globally.
+verilator.log
+sim.out
+tmp/
+scratch/

@@ -1,0 +1,40 @@
+# Architecture Decision Records
+
+An ADR records one non-obvious decision: the context, the choice, the rejected
+alternatives, the consequences, and what evidence would cause a revisit. ADRs
+are not tutorials; the teaching explanation lives in the architecture and
+microarchitecture documents.
+
+## Process
+
+1. Copy `0000-template.md` to `NNNN-short-title.md`.
+2. Write it before the RTL that depends on it, or in the same change for small
+   decisions.
+3. Status is `Proposed`, `Accepted`, `Rejected`, `Superseded by NNNN`, or
+   `Deprecated`.
+4. Do not renumber or delete an ADR. Supersede it with a new one.
+5. Link the ADR from the module README and the milestone report that relied on
+   it.
+
+## Planned decisions
+
+The DSE outline maps each axis to an ADR. M0 ratifies the proposed choices
+with the user's answers.
+
+| ADR | Decision | Status |
+|---|---|---|
+| 0001 | Fixed 2-wide fetch | Accepted (user constraint) |
+| 0002 | Decode/rename/commit width 2/2/2 | To be written at M0 |
+| 0003 | Execution-port mix (3 ports, MUL/DIV on ALU1) | To be written at M0 |
+| 0004 | Issue-queue organization (unified integer + separate LSU) | To be written at M0 |
+| 0005 | Branch recovery (ROB-resident undo, checkpoint = ROB index) | To be written at M0 |
+| 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | To be written at M0 |
+| 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | To be written at M0 |
+| 0008 | Cache staging (none through M5; I then I+D write-through in M6) | To be written at M0 |
+
+The numbering in the DSE table is indicative. If a decision splits or merges,
+the DSE and this index are updated together; existing ADR numbers never move.
+
+## Existing records
+
+- [0001 — Fixed 2-wide fetch](0001-fixed-2-wide-fetch.md)
