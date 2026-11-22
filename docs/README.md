@@ -20,6 +20,8 @@ The repository is currently in the **proposed** state. No RTL exists.
 | `01-design-space-exploration.md` | Configuration alternatives and sizing rationale |
 | `02-architecture.md` | ISA support, privilege, MMU, microarchitecture, platform contract |
 | `03-milestones.md` | What "done" means at each gate |
+| `07-verification-plan.md` | Test levels, golden models, evidence rules |
+| `08-style-guide.md` | RTL and repository style rules |
 | `adr/*.md` | Decisions, their alternatives, and their consequences |
 
 Everything else (risk register, open questions, repository guide) is process

@@ -8,9 +8,10 @@ modified by a human. That constrains the design as much as the ISA does.
 
 ## Status
 
-**Planning only. No RTL has been written. No RTL has been simulated.** The
-planning baseline is commit `0ba0359`. The pre-M0 questions are resolved; M0
-has not started. Milestone gates and evidence rules are defined in
+**M0 in progress. No CPU/pipeline RTL has been written. The only simulation is
+the non-pipeline M0 toy smoke harness.** The planning baseline is commit
+`0ba0359`; M0 work is in local commits. M0 has not been formally accepted; its
+report and gate remain. Milestone gates and evidence rules are defined in
 [docs/03-milestones.md](docs/03-milestones.md).
 
 Start here for a cold handoff: [AGENTS.md](AGENTS.md).
@@ -58,8 +59,10 @@ toolchain and build VM are the top pre-M0 risk. See
 | [docs/03-milestones.md](docs/03-milestones.md) | M0-M7 deliverables and pass/fail evidence |
 | [docs/04-risks.md](docs/04-risks.md) | Ranked risks and retirement plans |
 | [docs/05-repository-and-docs.md](docs/05-repository-and-docs.md) | Proposed tree, conventions, CI, documentation rules |
-| [docs/06-open-questions.md](docs/06-open-questions.md) | Decisions required before M0 |
-| [docs/adr/](docs/adr/) | Architecture Decision Records |
+| [docs/06-open-questions.md](docs/06-open-questions.md) | Resolved pre-M0 questions and answers |
+| [docs/07-verification-plan.md](docs/07-verification-plan.md) | Verification levels, golden models, evidence rules |
+| [docs/08-style-guide.md](docs/08-style-guide.md) | RTL/repository style rules |
+| [docs/adr/](docs/adr/) | Architecture Decision Records (0001-0008 accepted) |
 
 ## Working rules
 
@@ -77,8 +80,8 @@ toolchain and build VM are the top pre-M0 risk. See
 
 ## License
 
-**Solderpad Hardware License 2.1** (selected 2026-11-22). The official license
-text will be added as `LICENSE` at M0; until then, do not add third-party code.
-Module names are unprefixed and must be unique. See
+**Solderpad Hardware License 2.1**, with the Apache License 2.0 base text.
+See [LICENSE](LICENSE) and [LICENSE-APACHE](LICENSE-APACHE). Module names are
+unprefixed and must be unique. See
 [docs/06-open-questions.md](docs/06-open-questions.md) for the resolved
 decisions.

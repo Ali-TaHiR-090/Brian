@@ -10,7 +10,8 @@ scaffolding is not committed.
 Brian/
 ├── AGENTS.md                       # cold-start/new-agent handoff
 ├── README.md
-├── LICENSE                         # M0: official Solderpad 2.1 text
+├── LICENSE                         # Solderpad 2.1 text
+├── LICENSE-APACHE                  # Apache 2.0 base text
 ├── Makefile                        # M0: stable gate targets
 ├── .gitignore                      # build/, obj_dir/, waveforms, images
 ├── .github/workflows/              # M0: lint, unit, ISA, optional Linux
@@ -22,6 +23,12 @@ Brian/
 │   ├── 04-risks.md
 │   ├── 05-repository-and-docs.md
 │   ├── 06-open-questions.md
+│   ├── 07-verification-plan.md
+│   ├── 08-style-guide.md
+│   ├── templates/
+│   │   └── module-readme.md
+│   ├── verification/
+│   │   └── test-catalog.md
 │   ├── reference/
 │   │   └── project-brief.md        # preserved verbatim
 │   ├── spec/                       # M0: extracted normative tables
@@ -59,7 +66,8 @@ Brian/
 │   ├── platform/                   # CLINT, PLIC, UART, boot ROM, SoC top
 │   └── in_order/                   # reference core only (M1-M4)
 ├── verif/
-│   ├── models/                     # behavioral memory, UART/CLINT/PLIC
+│   ├── models/                     # M0 memory/UART/finisher; CLINT/PLIC at M2
+│   ├── toy/                        # M0 non-pipeline smoke harness
 │   ├── unit/                       # module self-checking benches
 │   ├── isa/                        # riscv-tests/arch-test runners, Spike diff
 │   ├── soc/                        # platform, xv6, Linux harnesses

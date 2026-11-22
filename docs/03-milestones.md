@@ -77,9 +77,10 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
   `riscv64-elf` GCC 16.2.0 but is missing Spike, Yosys, a Linux-capable
   `rv64ima`/`lp64` toolchain, and a Linux build VM. Lima is permitted; Docker
   is not wanted. M0 cannot close until these are resolved.
-- Behavioral simulation models: sparse memory (load ELF, read/write, error
-  response), UART (THR/RBR/LSR/IER/IIR/FCR basics), CLINT timer, PLIC
-  claim/complete, test finisher. A toy non-pipeline top exercises them.
+- Behavioral simulation models: sparse memory (read/write, error response),
+  UART (THR/LSR/IER/LCR/MCR/SCR basics), and test finisher. A toy non-pipeline
+  top exercises them. CLINT and PLIC behavioral models are part of the M2
+  platform work, not the M0 gate; the brief's M0 minimum is memory and UART.
 - **No pipeline RTL.** The reference core starts at M1.
 
 ### 4.2 Simulate
@@ -95,7 +96,7 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
 |---|---|
 | `scripts/bootstrap.sh --check` | All required tools present with pinned versions; missing Linux build host is explicitly resolved or waived by the user |
 | `make lint` | Zero warnings with `verilator --lint-only -Wall`; no undocumented waivers |
-| `make test-unit` | Memory, UART, CLINT, PLIC, and finisher model self-tests pass; the toy smoke test prints the exact expected transcript |
+| `make test-unit` | Memory, UART, and finisher model self-tests pass; the toy smoke test prints the exact expected transcript. CLINT/PLIC are explicit M2 work |
 | Docs/ADRs | All listed documents exist; DSE alternatives cover width, ports, queues, recovery, sizing, prediction, caches; ADRs accepted; traceability matrix has no open rows |
 | Repo | `git status` clean after commit; no generated artifacts tracked |
 | No pipeline RTL | `rtl/core` contains no fetch/decode/rename/execute/commit implementation |

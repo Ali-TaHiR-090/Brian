@@ -24,13 +24,13 @@ The DSE outline maps each axis to an ADR. The user settled the choices on
 | ADR | Decision | Status |
 |---|---|---|
 | 0001 | Fixed 2-wide fetch | Accepted (user constraint) |
-| 0002 | Decode/rename/commit width 2/2/2 | Settled by user 2026-11-22; ADR text at M0 |
-| 0003 | Execution-port mix (3 ports, MUL/DIV on ALU1) | Settled by user 2026-11-22; ADR text at M0 |
-| 0004 | Issue-queue organization (unified integer + separate LSU) | Settled by user 2026-11-22; ADR text at M0 |
-| 0005 | Branch recovery (ROB-resident undo, checkpoint = ROB index) | Settled by user 2026-11-22; ADR text at M0 |
-| 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | Settled by user 2026-11-22; ADR text at M0 |
-| 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | Settled by user 2026-11-22; ADR text at M0 |
-| 0008 | Cache staging (none through M5; I then I+D write-through in M6) | Settled by user 2026-11-22; ADR text at M0 |
+| 0002 | Decode/rename/commit width 2/2/2 | Accepted 2026-11-22 |
+| 0003 | Execution-port mix (3 ports, MUL/DIV on ALU1) | Accepted 2026-11-22 |
+| 0004 | Issue-queue organization (unified integer + separate LSU) | Accepted 2026-11-22 |
+| 0005 | Branch recovery (ROB-resident undo, checkpoint = ROB index) | Accepted 2026-11-22 |
+| 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | Accepted 2026-11-22 |
+| 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | Accepted 2026-11-22 |
+| 0008 | Cache staging (none through M5; I then I+D write-through in M6) | Accepted 2026-11-22 |
 
 The numbering in the DSE table is indicative. If a decision splits or merges,
 the DSE and this index are updated together; existing ADR numbers never move.
@@ -38,3 +38,10 @@ the DSE and this index are updated together; existing ADR numbers never move.
 ## Existing records
 
 - [0001 — Fixed 2-wide fetch](0001-fixed-2-wide-fetch.md)
+- [0002 — Decode/rename/commit width 2/2/2](0002-decode-rename-commit-width.md)
+- [0003 — Three execution ports](0003-execution-port-mix.md)
+- [0004 — Unified integer queue plus separate LSU queue](0004-issue-queue-organization.md)
+- [0005 — ROB-resident undo recovery](0005-branch-recovery.md)
+- [0006 — Sizes and commit-stage system operations](0006-sizes-and-commit-stage-system-ops.md)
+- [0007 — Prediction staging](0007-branch-prediction-staging.md)
+- [0008 — Cache staging](0008-cache-staging.md)

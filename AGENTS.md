@@ -5,13 +5,15 @@
 - **Owner:** Ali Tahir. The human is learning computer architecture and wants
   to read, modify, and debug the RTL personally.
 - **Handoff date:** 2026-11-22.
-- **Repository state:** planning baseline only. Planning baseline commit
-  `0ba0359` is what `origin/main` currently tracks. The handoff document and
-  its corrections are in local commits ahead of `origin/main` (see `git log`).
-- **Phase:** pre-M0. No RTL, no Makefile, no LICENSE text, no CI, no scripts,
-  no simulations.
-- **Working tree at handoff:** clean; branch `main`. Do not push further
-  without explicit approval.
+- **Repository state:** planning baseline commit `0ba0359` is what
+  `origin/main` currently tracks. M0 scaffolding (license, ADRs, scripts,
+  non-pipeline models) is in local commits ahead of `origin/main` (see
+  `git log`).
+- **Phase:** M0 in progress. No CPU/pipeline RTL. The M0 non-pipeline smoke
+  harness has run locally; M0 has not been formally accepted and its report is
+  pending.
+- **Working tree:** branch `main`. Do not push further without explicit
+  approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
 The detailed contract is in the docs linked below; this file records the
@@ -71,17 +73,20 @@ architecture section 10.
 
 What exists:
 
-- `README.md`, `AGENTS.md`, `.gitignore`, `docs/` (design docs, ADR template,
-  ADR 0001, preserved brief).
+- `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, `LICENSE-APACHE`,
+  `docs/` (design docs, ADRs 0001-0008, verification plan, style guide,
+  preserved brief).
+- `Makefile`, `scripts/` (`bootstrap`, `env_report`, `lint`, `run_unit`),
+  `include/core_pkg.sv`, behavioral memory/UART/finisher models, and the
+  non-pipeline `verif/toy` smoke harness.
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
-  tracks. The handoff file was added in a follow-up local commit, with
-  documentation corrections after that (see `git log`).
+  tracks. M0 work is in local commits ahead of `origin/main` (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
-What does not exist yet: RTL, packages, Makefile, scripts, CI, license text,
-spike runner, Linux build environment, xv6/Linux images, test harness. Nothing
-has been simulated. The only executed checks are host/tool inspections.
+What does not exist yet: CPU/pipeline RTL, CLINT/PLIC behavioral models (M2),
+Spike runner, xv6/Linux images, Linux toolchain completion, M0 report/gate.
+Only the M0 non-pipeline toy smoke has run; no CPU RTL has been simulated.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, 67 GiB free disk):
 
@@ -195,7 +200,7 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 
 | Milestone | Must produce | Pass means |
 |---|---|---|
-| M0 | Docs/ADRs, license, toolchain/env check, lint/unit harness, behavioral memory/UART/CLINT/PLIC models, toy non-pipeline top | `make lint` zero warnings; `make test-unit` passes; environment check passes; **no pipeline RTL**; report with logs |
+| M0 | Docs/ADRs, license, toolchain/env check, lint/unit harness, behavioral memory/UART/finisher models, toy non-pipeline top | `make lint` zero warnings; `make test-unit` passes; environment check passes; **no pipeline RTL**; report with logs. CLINT/PLIC are M2 |
 | M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; pinned riscv-tests + selected riscv-arch-test pass; zero Spike mismatches |
 | M2 | M/S/U, CSRs, traps, PMP, CLINT, PLIC, UART IRQ, minimal SBI, firmware | Directed tests pass; timer/UART interrupts; SBI works; no hangs |
 | M3 | Sv39/PTW/TLB, A extension, fences, misaligned traps, xv6 | MMU/atomic/fence tests; xv6 shell and scripted command; QEMU comparison |
@@ -250,8 +255,8 @@ M0 is accepted.
    - Style guide, module README template, verification plan, test catalog,
      ISA support matrix, memory map, CSR map, trap/interrupt table,
      traceability matrix, CI skeleton (lint/unit now; ISA/Linux later).
-   - Behavioral memory (ELF load, sparse, error response), UART (THR/RBR/LSR/
-     IER/IIR/FCR), CLINT, PLIC, test finisher, and a toy non-pipeline top.
+   - Behavioral memory (sparse, error response), UART (THR/LSR/IER/LCR/MCR/
+     SCR), test finisher, and a toy non-pipeline top. CLINT/PLIC are M2.
    - `make lint` must be zero-warning; `make test-unit` must self-check the
      models and toy transcript.
    - **No pipeline RTL in M0.**
