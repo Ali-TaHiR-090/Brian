@@ -1,11 +1,12 @@
 # 02 — Architecture and platform specification
 
-**Status: PROVISIONAL v0.1 (pre-M0).** This document describes the intended
-contract. No RTL exists. "MUST/SHOULD" here means the future implementation
-must match; it is not evidence that it does. Descriptions use the present
-tense as specification, not as a report that a behavior exists or has been
-tested. Decisions marked *proposed* are ratified by ADRs at the M0 gate. The
-fixed 2-wide fetch is ratified in `adr/0001-fixed-2-wide-fetch.md`.
+**Status: PROVISIONAL v0.1 (M0 acceptance pending).** This document describes
+the intended contract. No CPU/pipeline RTL exists. "MUST/SHOULD" here means the
+future implementation must match; it is not evidence that it does.
+Descriptions use the present tense as specification, not as a report that a
+behavior exists or has been tested. ADRs 0002-0008 are accepted (2026-11-22);
+the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`. The architecture
+text itself is accepted with the M0 gate.
 
 ## 1. Scope
 

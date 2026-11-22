@@ -34,4 +34,31 @@ if ! grep -q '800000e8' "$BUILD/spike.log"; then
   printf 'Spike smoke: FAIL (startup PC missing from commit log)\n'
   exit 1
 fi
-printf 'Spike smoke: PASS (execution reached the bare-metal start PC)\n'
+
+# A no-limit run must exit through HTIF. Use a short shell watchdog because
+# macOS has no coreutils timeout by default. A hang is a failure.
+printf '== Spike HTIF exit ==\n'
+spike --isa=rv64ima "$BUILD/smoke.elf" > "$BUILD/spike_htif.out" 2>&1 &
+htif_pid=$!
+htif_exited=0
+for _ in 1 2 3 4 5 6; do
+  if ! kill -0 "$htif_pid" 2>/dev/null; then
+    wait "$htif_pid"
+    htif_rc=$?
+    htif_exited=1
+    break
+  fi
+  sleep 1
+done
+if [ "$htif_exited" -ne 1 ]; then
+  kill "$htif_pid" 2>/dev/null || true
+  wait "$htif_pid" 2>/dev/null || true
+  printf 'Spike smoke: FAIL (HTIF did not exit)\n'
+  exit 1
+fi
+cat "$BUILD/spike_htif.out"
+if [ "$htif_rc" -ne 0 ] || grep -qiE 'exception|invalid|error' "$BUILD/spike_htif.out"; then
+  printf 'Spike smoke: FAIL (HTIF run rc=%d)\n' "$htif_rc"
+  exit 1
+fi
+printf 'Spike smoke: PASS (execution and HTIF exit)\n'

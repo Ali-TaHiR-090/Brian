@@ -5,11 +5,12 @@ keeps the original question framing for context; the answer table below and
 [AGENTS.md](../AGENTS.md) are authoritative. Formal ADRs 0002-0008 are written
 at M0. Do not re-ask these unless a new fact contradicts an answer.
 
-Host re-check on 2026-11-22: Verilator 5.054, QEMU 11.1.3, dtc 1.8.1, and
-`riscv64-elf-gcc` 16.2.0 are present. The installed GCC is a **bare-metal ELF**
-toolchain, not a Linux toolchain. Spike, Lima/Colima, Yosys, a Linux-capable
-`rv64ima`/`lp64` toolchain, and a Linux build VM are still missing. The
-machine is macOS arm64 with 8 cores, 8 GiB RAM, and 67 GiB free disk.
+Host re-check on 2026-11-22: Verilator 5.054, QEMU 11.1.3, dtc 1.8.1,
+`riscv64-elf-gcc` 16.2.0, Spike 1.1.1-dev, Lima 2.3.0, and a running Debian 13
+VM are present. The installed `riscv64-elf` GCC is a **bare-metal ELF**
+toolchain, not a Linux toolchain; a `rv64ima`/`lp64` musl toolchain is building
+in the VM. Yosys is missing and optional. The machine is macOS arm64 with 8
+cores, 8 GiB RAM, and ~55 GiB free disk.
 
 ## Answers
 

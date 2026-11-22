@@ -1,9 +1,9 @@
 # 01 — Design-space exploration (outline)
 
-**Status: OUTLINE / PROPOSED.** No RTL exists. No configuration below has been
-simulated. Ratings are engineering judgments, not measurements. The M0 gate
-ratifies the choices as ADRs; M5 occupancy and IPC counters are the first
-quantitative evidence for the sizing decisions.
+**Status: OUTLINE / SETTLED BY USER (2026-11-22).** No CPU/pipeline RTL exists;
+the only simulation is the M0 non-pipeline toy smoke. Ratings are engineering
+judgments, not measurements. ADRs 0002-0008 record the accepted choices; M5
+occupancy and IPC counters are the first quantitative evidence for sizing.
 
 The user fixes one constraint: **instruction fetch is 2-wide**. It is not an
 option and is recorded in `adr/0001-fixed-2-wide-fetch.md`. Everything else

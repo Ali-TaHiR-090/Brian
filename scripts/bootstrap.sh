@@ -38,7 +38,7 @@ printf '\n== Lima VM ==\n'
 if command -v limactl >/dev/null 2>&1; then
   if limactl list 2>/dev/null | awk '$1=="brian" && $2=="Running" {found=1} END {exit !found}'; then
     printf 'OK      Lima VM brian is running\n'
-    if limactl shell brian test -x '$HOME/toolchain/bin/riscv64-linux-musl-gcc' 2>/dev/null; then
+    if limactl shell brian bash -lc 'test -x "$HOME/toolchain/bin/riscv64-linux-musl-gcc"' 2>/dev/null; then
       printf 'OK      Linux rv64ima/lp64 musl toolchain present\n'
     else
       printf 'MISSING Linux rv64ima/lp64 musl toolchain in VM\n'

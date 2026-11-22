@@ -89,6 +89,8 @@ Brian/
 │   ├── run_unit.sh
 │   ├── run_isa.sh
 │   ├── spike_diff.py
+│   ├── spike_smoke.sh
+│   ├── linux_toolchain_smoke.sh
 │   ├── run_xv6.sh
 │   ├── build_linux.sh
 │   ├── run_linux.sh
