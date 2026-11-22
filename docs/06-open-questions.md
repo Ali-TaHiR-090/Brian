@@ -1,29 +1,61 @@
-# 06 — Questions to answer before M0
+# 06 — Pre-M0 questions and answers
 
-**Status: OPEN.** These are decisions I cannot make from the brief alone.
-Answers are recorded in the M0 report and in ADRs. If a question is not
-answered, M0 does not start (for the blocking ones) or the recommended default
-is recorded as an explicit assumption (for the deferrable ones).
+**Status: RESOLVED 2026-11-22.** The user answered Q-01 to Q-19. This document
+keeps the original question framing for context; the answer table below and
+[AGENTS.md](../AGENTS.md) are authoritative. Formal ADRs 0002-0008 are written
+at M0. Do not re-ask these unless a new fact contradicts an answer.
 
-The host check on 2026-11-19 found Verilator 5.054, QEMU 11.1.3, and dtc 1.8.1,
-but **no `riscv64-*` GCC, no Spike, no Yosys, and no Docker/Podman/Colima/Lima**.
-The machine is macOS arm64 with 8 cores and 8 GiB RAM.
+Host re-check on 2026-11-22: Verilator 5.054, QEMU 11.1.3, dtc 1.8.1, and
+`riscv64-elf-gcc` 16.2.0 are present. The installed GCC is a **bare-metal ELF**
+toolchain, not a Linux toolchain. Spike, Lima/Colima, Yosys, a Linux-capable
+`rv64ima`/`lp64` toolchain, and a Linux build VM are still missing. The
+machine is macOS arm64 with 8 cores, 8 GiB RAM, and 67 GiB free disk.
 
-## 1. Blocking before M0
+## Answers
+
+| Q | Answer |
+|---|---|
+| Q-01 | Lima/Colima allowed; **no Docker**. `riscv64-elf-*` GCC 16.2.0 is installed via Homebrew. May install Spike via brew or source; network allowed; preserve disk. Build the Linux toolchain/VM with Lima. |
+| Q-02 | Solderpad Hardware License 2.1; **no `brian_` module prefix**; unique unprefixed names. |
+| Q-03 | Default: simulation-first, lint gate, optional Yosys synthesis check. |
+| Q-04 | Default: 8250 UART + PLIC console; minimal SBI. |
+| Q-05 | Default: ROB-resident undo; commit-stage CSR/AMO/LR/SC/fence/device-load effects with targeted flushes. |
+| Q-06 | Default: trap-only misaligned policy; revisit only if Linux needs fixup. |
+| Q-07 | Default: current Linux LTS, BusyBox 1.36+, static musl, pinned downloads. |
+| Q-08 | Default: 30-minute local Linux boot budget; Linux nightly/manual; local commits. |
+| Q-09 | Default: local commits only; **no push** until explicit approval. |
+| Q-10 | Yes, pinned Spike with normalized commit-log diff. |
+| Q-11 | Reference core is 2-wide fetch, 1-wide decode/execute/commit. |
+| Q-12 | Default: waveforms only on failures. |
+| Q-13 | Functional simulation only. |
+| Q-14 | Yes, stock xv6-riscv; minimal documented patches if unavoidable. |
+| Q-15 | Minimal SBI acceptable; OpenSBI optional. |
+| Q-16 | QEMU default OpenSBI firmware acceptable as the control; future choice may change. |
+| Q-17 | Default: no trace-driven sizing model at M0. |
+| Q-18 | Default: English docs, guided reading per milestone. |
+| Q-19 | May shallow-clone reference cores; no full history; no vendored code. |
+
+Correction to the original Q-01 text below: the installed prefix is
+`riscv64-elf-*`, not `riscv64-unknown-elf-*`; the earlier host check looked for
+the wrong name. The toolchain is bare-metal only and does not remove the
+Linux-capability risk.
+
+## 1. Pre-M0 questions (resolved)
 
 ### Q-01 — How do we get a Linux build environment and RISC-V toolchains?
 
 **Why:** The kernel, BusyBox, and libc must be built on Linux. macOS arm64
-cannot build this stack natively with the available tools. The host also lacks
-a bare-metal RISC-V GCC and Spike.
+cannot build this stack natively with the available tools. The host has a
+bare-metal `riscv64-elf` GCC but no Linux-capable GCC and no Spike.
 
 **Options:**
 
-1. **Install Colima + Docker (or Lima) and a Debian/Ubuntu arm64 VM** (my
-   recommendation). Install a bare-metal GCC on macOS (e.g., an xPack
-   riscv-none-elf build), build Spike from source, and build the kernel,
-   musl, and BusyBox inside the Linux VM. Budget the VM at ~4-6 GiB; the host
-   has 8 GiB, so builds and simulations should not overlap.
+1. **Install Lima (no Docker) and a Debian/Ubuntu arm64 VM** (selected).
+   The existing `riscv64-elf` GCC covers firmware/ISA tests; build Spike and
+   the Linux-capable `rv64ima`/`lp64` musl toolchain, then the kernel and
+   BusyBox inside the Linux VM. Budget the VM at ~4 GiB; the host has 8 GiB,
+   so builds and simulations should not overlap. Colima is also permitted,
+   but Docker is not wanted.
 2. Use an existing Linux machine or remote server (none was found on this
    host; a URL/host would be needed).
 3. Use QEMU with a Linux VM and SSH into it, without Docker.
@@ -40,8 +72,8 @@ is the likely path. This must be proven at M0, not assumed at M4.
 **Question:** May I install Colima/Docker (or Lima) and the toolchains, and
 which option do you prefer? Is network access allowed for downloads?
 
-**Default if unanswered:** M0 is blocked; no toolchain install is performed
-without permission.
+**Resolved:** Yes. Use Lima (or Colima), no Docker. Network downloads are
+allowed. Preserve disk. The installed bare-metal GCC is `riscv64-elf` 16.2.0.
 
 ### Q-02 — License and names
 
@@ -55,8 +87,8 @@ conventional choice; Apache-2.0 is simpler if the project is mostly software.
 **Questions:** Which license? Keep the name "Brian" and the directory/remote
 as-is? Should modules carry a `brian_` prefix or use unprefixed, unique names?
 
-**Default if unanswered:** no RTL or third-party code is added; name stays
-"Brian"; module naming is decided in the M0 ADR.
+**Resolved:** Solderpad Hardware License 2.1; keep the name "Brian"; use
+unprefixed, unique module names.
 
 ### Q-03 — Is synthesis an acceptance gate, and for what target?
 
@@ -238,13 +270,13 @@ May I clone reference cores (BOOM/SonicBOOM, CVA6, Ibex, Rocket, XiangShan)
 locally for conceptual study, with nothing vendored or copied? Or should
 references be limited to specifications, papers, and textbooks?
 
-## 5. Recommended answer set (if you want to unblock quickly)
+## 5. Selected answer set (2026-11-22)
 
 ```text
-Q-01: Colima + Docker arm64 Linux VM; xPack bare-metal GCC on macOS;
-      Spike from source in the VM; musl-cross-make rv64ima/lp64 toolchain.
-      Network downloads allowed.
-Q-02: Solderpad 2.1; keep "Brian"; unprefixed unique module names (or brian_).
+Q-01: Lima (no Docker) arm64 Linux VM; existing riscv64-elf bare-metal GCC;
+      Spike via brew or shallow source; musl-cross-make rv64ima/lp64 in VM.
+      Network downloads allowed; preserve disk.
+Q-02: Solderpad 2.1; keep "Brian"; unprefixed unique module names.
 Q-03: Simulation-first; lint gate; Yosys synth smoke check optional.
 Q-04: 8250 + PLIC console; minimal SBI; no SBI console dependency.
 Q-05: Approve ROB-resident undo and commit-stage CSR/atomic effects.
@@ -261,8 +293,9 @@ Q-15: Minimal SBI; OpenSBI is optional.
 Q-16: QEMU default firmware control.
 Q-17: No trace-driven model at M0.
 Q-18: English; guided reading list per milestone.
-Q-19: Local clones allowed; no vendored code.
+Q-19: Local shallow clones allowed; no vendored code.
 ```
 
-Answering Q-01 through Q-06 is enough to start M0. Q-07 through Q-09 can be
-answered during M0 but before any Linux work; Q-10 through Q-13 before M1.
+All questions are resolved. M0 can start after the environment actions in
+[AGENTS.md](../AGENTS.md) section 7. Q-07 through Q-09 are pinned during M0;
+Q-10 through Q-13 are prerequisites for M1.

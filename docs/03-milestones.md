@@ -64,17 +64,19 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
 
 ### 4.1 Build
 
-- Repository tree, README, license (pending user choice), `.gitignore`, style
-  guide, module/README template, ADR index, CI skeleton.
+- Repository tree, README, Solderpad 2.1 license text (selected by the user;
+  official text added at M0), `.gitignore`, style guide, module/README template,
+  ADR index, CI skeleton.
 - DSE with alternatives and sizing derivation; ADRs 0002-0008 ratified with
   the user's decisions. The fixed 2-wide fetch is already recorded.
 - ISA support matrix, memory map, CSR map, trap/interrupt table, verification
   plan, boot protocol, and test catalog consistent with this document set.
 - Toolchain/environment script that pins and reports versions. It must cover
   Verilator, a bare-metal RISC-V GCC, Spike, QEMU, dtc, Python, and the
-  Linux/BusyBox build environment. The current host is missing the RISC-V
-  compiler, Spike, Yosys, and a Linux build environment; M0 cannot close
-  until the user chooses how to provide them.
+  Linux/BusyBox build environment. The current host has the bare-metal
+  `riscv64-elf` GCC 16.2.0 but is missing Spike, Yosys, a Linux-capable
+  `rv64ima`/`lp64` toolchain, and a Linux build VM. Lima is permitted; Docker
+  is not wanted. M0 cannot close until these are resolved.
 - Behavioral simulation models: sparse memory (load ELF, read/write, error
   response), UART (THR/RBR/LSR/IER/IIR/FCR basics), CLINT timer, PLIC
   claim/complete, test finisher. A toy non-pipeline top exercises them.
@@ -215,7 +217,7 @@ approval and is recorded in the manifest.
 ### 8.1 Build
 
 - Pinned cross-toolchain and Linux build environment (container or Linux VM),
-  with a reproducible Dockerfile/script and checksums.
+  with a reproducible Lima/VM build script and checksums (no Docker).
 - Linux kernel (minimal config, no modules, no F/D/C), DTB source, BusyBox
   static initramfs, init script.
 - Firmware/SBI per section 8.5 of the architecture; bootargs, console, irqchip,

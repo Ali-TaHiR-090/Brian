@@ -1,0 +1,331 @@
+# AGENTS.md — cold-start handoff and operating contract
+
+- **Project:** Brian, a from-scratch single-hart OoO RV64IMA core that boots
+  Linux in Verilator.
+- **Owner:** Ali Tahir. The human is learning computer architecture and wants
+  to read, modify, and debug the RTL personally.
+- **Handoff date:** 2026-11-22.
+- **Repository state:** planning baseline only. Planning baseline commit
+  `0ba0359`; this handoff file is added in a follow-up commit (see `git log`).
+- **Phase:** pre-M0. No RTL, no Makefile, no LICENSE text, no CI, no scripts,
+  no simulations.
+- **Working tree at handoff:** clean; branch `main`; remote exists but nothing
+  has been pushed.
+
+This file is the entry point for any new agent. Read it fully before acting.
+The detailed contract is in the docs linked below; this file records the
+current state, the user's resolved decisions, and the next actions.
+
+## 1. Read order
+
+1. This file.
+2. [docs/README.md](docs/README.md) — status vocabulary and documentation rules.
+3. [docs/reference/project-brief.md](docs/reference/project-brief.md) — the
+   original brief, preserved verbatim.
+4. [docs/02-architecture.md](docs/02-architecture.md) — ISA, privilege, MMU,
+   microarchitecture, platform.
+5. [docs/01-design-space-exploration.md](docs/01-design-space-exploration.md) —
+   alternatives, sizing derivations, provisional choices.
+6. [docs/03-milestones.md](docs/03-milestones.md) — M0-M7 gates and evidence rules.
+7. [docs/04-risks.md](docs/04-risks.md) — ranked risks and retirement plans.
+8. [docs/05-repository-and-docs.md](docs/05-repository-and-docs.md) — tree,
+   conventions, CI, documentation structure.
+9. [docs/06-open-questions.md](docs/06-open-questions.md) — original questions
+   and the user's answers (resolved 2026-11-22).
+
+**Ground-truth order:** explicit user instructions and the answers in section 4
+of this file > accepted ADRs > `docs/02-architecture.md` > `docs/01-design-space-exploration.md`
+> `docs/03-milestones.md` > milestone reports. If two sources conflict, stop
+and ask; do not silently choose. The architecture document is still marked
+provisional because M0 has not formally ratified it in ADR text; the user's
+answers below settle the choices.
+
+## 2. Project in one page
+
+Goal: a synthesizable SystemVerilog, single-hart, superscalar out-of-order
+RV64IMA processor that boots a minimal Linux to a BusyBox shell in Verilator,
+with a 16550 UART console and a reproducible build/run script. An in-order
+RV64 reference core is built first to bring up the platform and Linux; the
+final deliverable is the OoO core.
+
+Fixed by the user:
+
+- **2-wide instruction fetch. Never change it.** Recorded in
+  [ADR 0001](docs/adr/0001-fixed-2-wide-fetch.md).
+- RV64IMA + Zicsr + Zifencei + Zicntr; little-endian; single hart; 4-byte
+  instructions; no C/F/D/V in the first boot.
+- M/S/U privilege; Sv39; precise traps; PMP; QEMU `virt`-compatible platform.
+- The final OoO core is 2-wide decode/rename/commit. The in-order reference
+  keeps 2-wide fetch but may decode/execute/commit 1 per cycle (user decision,
+  Q-11).
+- Learning-first: explain decisions, cite specifications, keep docs/tests in
+  sync, never fabricate results. No existing core is a template; study
+  references conceptually and cite them, never copy code.
+
+Non-goals for v1: production PPA, SMP/coherence, full distributions, C/F/D/Q/V,
+hypervisor, formal certification, debug mode, non-minimal device set. See
+architecture section 10.
+
+## 3. Current state
+
+What exists:
+
+- `README.md`, `AGENTS.md`, `.gitignore`, `docs/` (design docs, ADR template,
+  ADR 0001, preserved brief).
+- Planning baseline commit `0ba0359`; this handoff file was added in the
+  follow-up commit that contains it (see `git log`).
+- The original `Project_brief.txt` was moved unchanged to
+  `docs/reference/project-brief.md`.
+
+What does not exist yet: RTL, packages, Makefile, scripts, CI, license text,
+spike runner, Linux build environment, xv6/Linux images, test harness. Nothing
+has been simulated. The only executed checks are host/tool inspections.
+
+Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, 67 GiB free disk):
+
+| Tool | Observed | Notes |
+|---|---|---|
+| Verilator | 5.054 | present |
+| QEMU system-riscv64 | 11.1.3 | present; Linux platform reference |
+| dtc | 1.8.1 | present |
+| `riscv64-elf-gcc` | 16.2.0 | **present** at `/opt/homebrew/bin`; bare-metal ELF toolchain, not Linux |
+| `riscv64-elf-*` binutils | present | objcopy/readelf/objdump/etc. |
+| Spike | missing | install via brew or shallow source build |
+| Lima / Colima / limactl | missing | user allows installation; no Docker |
+| Docker / Podman | missing | **user does not want Docker** |
+| `qemu-riscv64` user-mode | missing | optional; useful for userspace smoke in VM |
+| Yosys | missing | optional; synthesis is not a v1 gate (Q-03 default) |
+| `riscv64-linux-gnu-gcc` | missing | Linux-capable toolchain must be built or installed in the Linux VM |
+| Linux build host / VM | missing | required for kernel, BusyBox, musl |
+
+**Toolchain nuance:** `riscv64-elf-gcc` is a bare-metal toolchain. Its multilib
+list contains `rv64imac/lp64` and `rv64imafdc/lp64d`, not `rv64ima/lp64`. It is
+intended for firmware/ISA-test code with `-march=rv64ima -mabi=lp64 -nostdlib`;
+because its libc multilibs contain C, linking its C library may pull compressed
+instructions. Verify every linked artifact with `objdump` before relying on it.
+It is **not a proven substitute** for a Linux-capable toolchain targeting
+`rv64ima`/`lp64`; the kernel/BusyBox/musl build must happen in a Linux
+environment with a matching libc/toolchain. This distinction must be proven in
+M0, not assumed.
+
+Disk and memory are constrained: keep VMs small (Lima recommended over
+Colima because no Docker is wanted), use shallow clones (`--depth 1`) or
+release tarballs, delete build trees, and do not archive waveforms except for
+failing tests. A 4 GiB VM alongside Verilator is safer than a large VM.
+
+## 4. User decisions (resolved Q-01 to Q-19)
+
+These answers are binding. `docs/06-open-questions.md` keeps the original
+question framing; this table is authoritative. Formal ADRs 0002-0008 are still
+to be written at M0.
+
+| Q | Answer | Implication / action |
+|---|---|---|
+| Q-01 | May use **Colima and Lima, not Docker**; `riscv64-elf-*` toolchain is already installed via Homebrew; may install Spike via brew or source; may install other packages; network downloads allowed; preserve disk. | Earlier check used the wrong prefix (`riscv64-unknown-elf-*`). Use `riscv64-elf-*`. Prefer a small Lima Linux VM (no Docker) for kernel/BusyBox/musl; bare-metal GCC is already available. Install Spike. Keep disk use low. |
+| Q-02 | Use **Solderpad Hardware License 2.1**; **no `brian_` module prefix**; module names unprefixed (unique). | Add the official Solderpad 2.1 text as `LICENSE` in M0; record third-party manifest. Choose unique module names without a prefix. |
+| Q-03 | Default: **simulation-first**, lint gate, optional Yosys synthesis smoke check when available. | No FPGA/ASIC timing or PPA gate; no Yosys requirement for M0. |
+| Q-04 | Default: **8250 UART + PLIC console**, minimal SBI. | Do not make an SBI console a boot dependency; SBI DBCN optional. |
+| Q-05 | Default: **ROB-resident undo** with branch-ROB-index checkpoints, and **commit-stage CSR/AMO/LR/SC/fence/device-load effects** with targeted flushes. | Write ADRs 0005/0006 at M0; do not silently switch to fully speculative CSRs/atomics. |
+| Q-06 | Default: **trap-only misaligned policy**; revisit only if Linux needs hardware fixup. | Document as a limitation; verify at M3/M4. |
+| Q-07 | Default: **current Linux LTS, BusyBox 1.36+, static musl**, pinned downloads/checksums. | Final exact versions pinned in M0/M4; stop if the image exceeds the memory map. |
+| Q-08 | Default: **30-minute local Linux boot budget**; Linux nightly/manual, not a PR gate; local commits. | Record measured boot time; no silent test shortening. |
+| Q-09 | Default: **local commits only; no push until M0 review**. | **Do not push** without explicit user approval. Remote is `git@github.com:Ali-TaHiR-090/Brian.git`. |
+| Q-10 | **Yes**, use a pinned Spike and a normalized commit-log diff. | Build/install Spike; compare PC, instruction, rd, wdata, memory, traps. |
+| Q-11 | Reference core **decodes/executes/commits 1 per cycle**; 2-wide fetch preserved. | In-order reference is a platform/reference brick, not the final microarchitecture. |
+| Q-12 | Default: **waveforms only on failures**, no waveform archive in git. | Use FST/VCD only when debugging; keep the repo lean. |
+| Q-13 | **Functional simulation only.** | No timing, frequency, PPA, or FPGA claims. |
+| Q-14 | **Yes, stock xv6-riscv**; minimal documented patches if unavoidable. | Boot it directly at 0x8000_0000 with its own M-mode start; QEMU xv6 is the reference. |
+| Q-15 | **Minimal SBI is acceptable**; OpenSBI optional. | v1 SBI: BASE/TIME/IPI/SRST/HSM probe; DBCN optional. |
+| Q-16 | **QEMU default OpenSBI firmware is acceptable as the control**; future choice may change. | Archive the QEMU control transcript; platform deviations documented. |
+| Q-17 | Default: **no trace-driven sizing model at M0**. | Use analytic sizing; validate with M5 counters. |
+| Q-18 | Default: English docs, guided reading list per milestone. | Keep the teaching notes; cite specs/textbooks. |
+| Q-19 | **May clone reference cores, but not full history**; no vendored code. | Use `git clone --depth 1`; keep clones outside the repo; cite; never copy code. |
+
+The recommended defaults in `docs/06-open-questions.md` are now accepted
+answers. Do not re-ask them unless a new fact contradicts one.
+
+## 5. Design snapshot
+
+Provisional but user-settled configuration:
+
+| Item | Value |
+|---|---|
+| Fetch | 2-wide, 8-byte-aligned block per request; 4-byte redirects; FIB 8 |
+| Final core widths | decode/rename/commit 2/2/2 |
+| Reference core | 2-wide fetch, 1-wide decode/execute/commit, 5-stage |
+| Issue ports | 3: ALU0, ALU1 + MUL/DIV, LSU |
+| Result buses | 3 execute + 1 commit-stage write port |
+| Integer IQ / LSU IQ | 16 / 12, circular, age matrix |
+| ROB / PRF / free list | 96 / 160 tags / 128 entries; 8-bit tags and sequence |
+| Branch recovery | ROB-resident undo; checkpoint = branch ROB index; 2 undo entries/cycle target |
+| LQ / SQ | 24 / 16 |
+| Branch prediction | none through M5; BTB/BHT/RAS in M6 |
+| Caches | none through M5; I-cache then I+D write-through in M6 |
+| MMU | Bare + Sv39, 4K/2M/1G, ASID, hardware A/D, ITLB 16, DTLB 32, shared walker |
+| PMP | 8 entries, TOR/NA4/NAPOT |
+| Memory | one LSU port; separate I/D simulation channels; fixed latency; byte-mask stores |
+| PMA | RAM normal/executable; MMIO device/non-executable; **device loads execute only at commit** |
+| System ops | CSRs, AMOs, LR/SC, fences, MMIO loads, ecall/ebreak, mret/sret at commit with targeted flushes; no fake instructions |
+| Misaligned | precise trap; no hardware split access in v1 |
+| Platform | QEMU virt map; RAM 128 MiB at 0x8000_0000; UART 0x1000_0000 IRQ 10; PLIC 0x0c00_0000; CLINT 0x0200_0000; test finisher 0x0010_0000; boot ROM 0x1000 |
+| Console/SBI | 8250 + PLIC; minimal M-mode SBI for timer/IPI/reset; console via UART |
+| Images | kernel 0x8020_0000, DTB 0x8220_0000, initramfs 0x8400_0000 |
+
+Sizing is analytic, not measured: 12-cycle load latency, 22% loads, 96-entry
+ROB covers about 21 loads in flight; PRF = 96 + 32 + 32 = 160; 8-bit tags keep
+96 live entries below half of 256. M5 counters are the first validation. Do not
+claim IPC, frequency, area, or boot time before it is measured.
+
+Key policy reminders:
+
+- The core is stronger than RVWMO: stores visible in program order, no
+  speculative disambiguation, conservative load issue.
+- UART/PLIC reads are side-effecting; speculative device reads are forbidden.
+- CSR/AMO commit-stage execution is a deliberate v1 tradeoff; only control
+  CSRs cause targeted younger flushes.
+- The in-order core may use a serialized CSR/atomic path; the OoO core must not.
+- `satp`/`sfence`/`fence.i`/control CSR writes flush younger instructions so
+  no stale translation or fetched instruction commits.
+
+## 6. Milestone gates (summary)
+
+Full detail: [docs/03-milestones.md](docs/03-milestones.md).
+
+| Milestone | Must produce | Pass means |
+|---|---|---|
+| M0 | Docs/ADRs, license, toolchain/env check, lint/unit harness, behavioral memory/UART/CLINT/PLIC models, toy non-pipeline top | `make lint` zero warnings; `make test-unit` passes; environment check passes; **no pipeline RTL**; report with logs |
+| M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; pinned riscv-tests + selected riscv-arch-test pass; zero Spike mismatches |
+| M2 | M/S/U, CSRs, traps, PMP, CLINT, PLIC, UART IRQ, minimal SBI, firmware | Directed tests pass; timer/UART interrupts; SBI works; no hangs |
+| M3 | Sv39/PTW/TLB, A extension, fences, misaligned traps, xv6 | MMU/atomic/fence tests; xv6 shell and scripted command; QEMU comparison |
+| M4 | Linux Image, DTB, BusyBox initramfs, firmware, build/run scripts | Kernel banner to BusyBox shell; `uname -a`, `cat /proc/cpuinfo`, `poweroff`; QEMU control; boot budget |
+| M5 | OoO backend per baseline, recovery, tracing, counters, docs | All prior gates pass; zero trace mismatches; recovery soak; Linux/xv6 still boot; IPC measured vs in-order (target ≥1.2x or ADR remedy) |
+| M6 | BTB/BHT/RAS, optional I/D caches, performance counters, final docs | Correctness with features; FENCE.I/FENCE tests; measured improvement or feature disabled/documented |
+
+M7 is optional. Do not skip gates or mark a milestone passed without the exact
+commands and raw logs under `docs/reports/mN/`.
+
+## 7. Immediate next actions (M0)
+
+Do these in order. Stop at the M0 gate and report; do not begin M1 RTL before
+M0 is accepted.
+
+1. **Environment**
+   - Install Spike via Homebrew if a formula is available; otherwise build from
+     a shallow source clone. Verify a bare-metal hello runs on Spike and commit
+     logging works.
+   - Install Lima (preferred; no Docker) and create a small Linux VM
+     (~4 GiB RAM, 2-4 CPUs, ~20 GiB disk). Do not install Docker. Keep the host
+     disk in mind (67 GiB free).
+   - In the VM, build or install a Linux-capable `rv64ima`/`lp64` toolchain.
+     A musl-cross-make or crosstool-ng build is likely needed; standard distro
+     Linux toolchains use `lp64d`/`rv64gc` and their libc contains compressed
+     or FP instructions. Prove the ABI with `readelf` and compile a static
+     userspace hello. This is the biggest open technical risk (R-01).
+   - Verify `riscv64-elf-gcc -march=rv64ima -mabi=lp64 -nostdlib` output with
+     `objdump`: no compressed instructions and no FP. Do not link its libc
+     blindly.
+   - `dtc` and QEMU system-riscv64 are already present. Yosys is optional
+     (Q-03). QEMU user-mode is optional but useful in the VM.
+   - Record every command/version in `scripts/bootstrap.sh --check` (to be
+     created) and the M0 report.
+
+2. **License and naming**
+   - Fetch the official Solderpad Hardware License 2.1 text, verify it is the
+     real 2.1 text, add `LICENSE`, and create `third_party/THIRD_PARTY.md`.
+   - Use unprefixed, unique module names (Q-02). Record the naming rule in the
+     style guide.
+
+3. **Ratify decisions**
+   - Write ADRs 0002-0008 using the DSE and the answers above; mark accepted.
+   - Update `docs/06-open-questions.md` to resolved (answers recorded), update
+     README host table/license, and remove stale "missing GCC" claims.
+   - Update the DSE/architecture "provisional" wording only after M0 ADRs are
+     accepted.
+
+4. **Scaffolding**
+   - Makefile and scripts for `env-report`, `lint`, `test-unit`, `test-isa`,
+     `test-soc`, `test-linux`, `run-hello`, `run-linux`, `spike-diff`.
+   - Style guide, module README template, verification plan, test catalog,
+     ISA support matrix, memory map, CSR map, trap/interrupt table,
+     traceability matrix, CI skeleton (lint/unit now; ISA/Linux later).
+   - Behavioral memory (ELF load, sparse, error response), UART (THR/RBR/LSR/
+     IER/IIR/FCR), CLINT, PLIC, test finisher, and a toy non-pipeline top.
+   - `make lint` must be zero-warning; `make test-unit` must self-check the
+     models and toy transcript.
+   - **No pipeline RTL in M0.**
+
+5. **M0 report**
+   - Save exact commands, versions, raw logs, and results under
+     `docs/reports/m0/`; commit locally; do not push.
+   - Ask the user to review the M0 gate before starting M1.
+
+## 8. Operating rules
+
+- Never claim a result without running the command and committing the log.
+  "It should work" is not evidence. Missing tools are stated exactly.
+- Read the relevant spec chapter before implementing; cite it in the module
+  README/ADR/report. Use the RISC-V unprivileged/privileged specs, SBI spec,
+  Linux RISC-V docs, xv6, Spike, QEMU, Hennessy & Patterson, Shen & Lipasti,
+  and published core descriptions as references.
+- No existing core is a template. No code copy. Shallow clone references only
+  (Q-19); keep them out of the repo and cite ideas.
+- Every non-obvious choice gets an ADR; a changed decision needs a new ADR.
+  Update docs, module READMEs, and tests in the same change.
+- SystemVerilog rules: one module per file; `always_ff`/`always_comb`; explicit
+  widths; no latches/loops/negative edges; synchronous reset for control; no
+  reset on large arrays; no `initial` in synthesizable RTL; valid/ready or
+  valid/busy interfaces; comments explain why/invariants, not syntax.
+- No testbench hierarchy references. Observe the SoC via trace ports and bound
+  assertions. Every test has a timeout; a timeout is a failure.
+- Keep generated artifacts, waveforms, images, and toolchain trees out of git.
+  Small milestone transcripts and reports are committed.
+- **Do not push** and do not create/delete remote branches without explicit
+  approval. Local commits are expected at milestones.
+- Be a mentor: explain tradeoffs, keep changes reviewable, avoid dumping a
+  whole core in one response, and work milestone by milestone.
+- Stop and ask before expanding scope: C/F/D/V, SMP, OpenSBI as a requirement,
+  external devices, ABI/ISA changes, or weakening a test.
+
+## 9. Known risks and current mitigations
+
+See [docs/04-risks.md](docs/04-risks.md) for the full register. Highest:
+
+1. **Linux-capable `rv64ima`/`lp64` toolchain and VM** — bare-metal GCC is
+   present but not enough; prove the Linux toolchain/libc early.
+2. **Linux platform/ISA requirements** — pin kernel, build without F/D/C, use
+   QEMU control, stop for scope decisions.
+3. **Rename/free-list/undo correctness** — invariants, unit benches,
+   fixed-seed random tests, Spike state diffs, long soak.
+4. **Speculative side effects** — PMA + commit-stage device/atomic/CSR effects.
+5. **Precise exceptions/page faults** — directed cause tests and Spike CSRs.
+6. **Simulation speed** — 30-minute boot budget, measure early, optional
+   I-cache/BTB pull-forward by ADR.
+7. **Disk/memory** — 8 GiB RAM, 67 GiB free; small Lima VM, no Docker, shallow
+   clones, clean build dirs, no waveform archives.
+8. **Recovery/performance under no prediction** — measure, M6 predictor, ADR
+   for any threshold change.
+
+## 10. Handoff checklist
+
+- [ ] Read this file and the docs in section 1.
+- [ ] Confirm `git status` is clean and `git log` shows `0ba0359`.
+- [ ] Do not re-ask Q-01..Q-19; they are resolved in section 4.
+- [ ] Do not push; commit locally and report.
+- [ ] Verify the environment with the commands in section 3/7 before installing
+      anything; report versions and disk use.
+- [ ] Start with M0 only; no pipeline RTL.
+- [ ] Preserve the fixed 2-wide fetch and the learning-first rules.
+- [ ] When M0 is complete, write the report, commit, and stop for user review.
+
+## 11. Useful commands
+
+```text
+git status --short --branch
+git log --oneline -5
+command -v verilator qemu-system-riscv64 dtc riscv64-elf-gcc spike limactl
+riscv64-elf-gcc --version
+riscv64-elf-gcc -print-multi-lib
+df -h .
+```
+
+Remote: `git@github.com:Ali-TaHiR-090/Brian.git` (do not push).

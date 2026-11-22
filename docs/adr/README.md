@@ -18,19 +18,19 @@ microarchitecture documents.
 
 ## Planned decisions
 
-The DSE outline maps each axis to an ADR. M0 ratifies the proposed choices
-with the user's answers.
+The DSE outline maps each axis to an ADR. The user settled the choices on
+2026-11-22; M0 records them as accepted ADR text.
 
 | ADR | Decision | Status |
 |---|---|---|
 | 0001 | Fixed 2-wide fetch | Accepted (user constraint) |
-| 0002 | Decode/rename/commit width 2/2/2 | To be written at M0 |
-| 0003 | Execution-port mix (3 ports, MUL/DIV on ALU1) | To be written at M0 |
-| 0004 | Issue-queue organization (unified integer + separate LSU) | To be written at M0 |
-| 0005 | Branch recovery (ROB-resident undo, checkpoint = ROB index) | To be written at M0 |
-| 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | To be written at M0 |
-| 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | To be written at M0 |
-| 0008 | Cache staging (none through M5; I then I+D write-through in M6) | To be written at M0 |
+| 0002 | Decode/rename/commit width 2/2/2 | Settled by user 2026-11-22; ADR text at M0 |
+| 0003 | Execution-port mix (3 ports, MUL/DIV on ALU1) | Settled by user 2026-11-22; ADR text at M0 |
+| 0004 | Issue-queue organization (unified integer + separate LSU) | Settled by user 2026-11-22; ADR text at M0 |
+| 0005 | Branch recovery (ROB-resident undo, checkpoint = ROB index) | Settled by user 2026-11-22; ADR text at M0 |
+| 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | Settled by user 2026-11-22; ADR text at M0 |
+| 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | Settled by user 2026-11-22; ADR text at M0 |
+| 0008 | Cache staging (none through M5; I then I+D write-through in M6) | Settled by user 2026-11-22; ADR text at M0 |
 
 The numbering in the DSE table is indicative. If a decision splits or merges,
 the DSE and this index are updated together; existing ADR numbers never move.

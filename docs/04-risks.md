@@ -32,21 +32,24 @@ is what remains after the action.
 
 ### R-01 — Toolchain and Linux build host
 
-**Why it is first:** the host has Verilator 5.054, QEMU 11.1.3, and dtc 1.8.1,
-but no `riscv64-*` GCC, no Spike, no Yosys, and no Docker/Podman/Colima/Lima.
-The kernel and BusyBox build on a Linux host; macOS arm64 is not a supported
-kernel build environment for this project. Without these, M1's ISA tests and
-M4's Linux image cannot be produced.
+**Why it is first:** the host has Verilator 5.054, QEMU 11.1.3, dtc 1.8.1, and
+a bare-metal `riscv64-elf` GCC 16.2.0, but no Linux-capable `rv64ima`/`lp64`
+toolchain, no Spike, no Yosys, and no Linux VM. The kernel and BusyBox build
+on Linux; macOS arm64 is not a supported kernel build environment for this
+project. The installed ELF toolchain is not a substitute for a Linux libc /
+userspace toolchain. Without these, M1's ISA tests and M4's Linux image cannot
+be produced.
 
 **Retirement**
 
-1. Choose and install a Linux build environment (container runtime with a
-   Linux VM, or a Linux VM). 8 GiB RAM and 8 cores are sufficient if the VM is
-   sized deliberately; the Verilator build and kernel build should not run at
-   the same time.
-2. Pin a bare-metal RISC-V GCC (for firmware/ISA tests) and a Linux cross
-   toolchain capable of `rv64ima`/`lp64` and static BusyBox. Verify the ABI and
-   ISA with `readelf`/compiler macros, not assumptions.
+1. Install a small Lima Linux VM (no Docker; the user allows Colima too, but
+   Lima is simpler for this purpose). 8 GiB RAM and 8 cores are sufficient if
+   the VM is sized deliberately; the Verilator build and kernel build should
+   not run at the same time.
+2. Pin the installed bare-metal `riscv64-elf` GCC 16.2.0 for firmware/ISA
+   tests, and build a Linux cross toolchain/libc capable of `rv64ima`/`lp64`
+   and static BusyBox in the VM. Verify the ABI and ISA with `readelf`/
+   compiler macros, not assumptions.
 3. Build or install Spike and confirm a bare-metal hello runs and logs commits.
 4. Record versions and install commands in `scripts/bootstrap.sh --check` and
    the M0 report.

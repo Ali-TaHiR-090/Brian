@@ -9,24 +9,31 @@ modified by a human. That constrains the design as much as the ISA does.
 ## Status
 
 **Planning only. No RTL has been written. No RTL has been simulated.** The
-documents below are proposals, not results. Milestone gates and evidence rules
-are defined in [docs/03-milestones.md](docs/03-milestones.md).
+planning baseline is commit `0ba0359`. The pre-M0 questions are resolved; M0
+has not started. Milestone gates and evidence rules are defined in
+[docs/03-milestones.md](docs/03-milestones.md).
 
-Host check performed on 2026-11-19 (macOS arm64, 8 cores, 8 GiB):
+Start here for a cold handoff: [AGENTS.md](AGENTS.md).
+
+Host re-check performed on 2026-11-22 (macOS arm64, 8 cores, 8 GiB, 67 GiB
+free disk):
 
 | Tool | Observed | Needed for |
 |---|---|---|
 | Verilator | 5.054 | lint, simulation |
 | QEMU | 11.1.3 (system-riscv64) | platform reference |
 | dtc | 1.8.1 | device-tree build |
-| RISC-V GCC | **missing** | ISA tests, firmware, userspace |
+| `riscv64-elf-gcc` | **16.2.0** (bare-metal; not Linux) | firmware, bare-metal/ISA tests |
 | Spike | **missing** | architectural golden model |
+| Lima / Colima | **missing** (allowed; no Docker) | Linux kernel/BusyBox build |
+| Linux-capable `rv64ima`/`lp64` toolchain | **missing** | kernel, BusyBox, musl |
 | Yosys | **missing** | optional synthesis check |
-| Container runtime / Linux VM | **missing** | Linux kernel and BusyBox build |
 
-Toolchain and Linux-build-host availability is the top pre-M0 risk. See
-[docs/04-risks.md](docs/04-risks.md) and
-[docs/06-open-questions.md](docs/06-open-questions.md).
+The installed `riscv64-elf-*` toolchain is a bare-metal ELF toolchain. It is
+intended for firmware and ISA tests with `-nostdlib`; it is not a proven Linux
+toolchain, and its libc is not a proven `rv64ima`/`lp64` runtime. The Linux
+toolchain and build VM are the top pre-M0 risk. See
+[docs/04-risks.md](docs/04-risks.md) and [AGENTS.md](AGENTS.md).
 
 ## Fixed contract
 
@@ -44,6 +51,7 @@ Toolchain and Linux-build-host availability is the top pre-M0 risk. See
 
 | Document | Purpose |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Cold-start handoff: state, resolved decisions, M0 actions |
 | [docs/reference/project-brief.md](docs/reference/project-brief.md) | The original brief, preserved verbatim |
 | [docs/01-design-space-exploration.md](docs/01-design-space-exploration.md) | Alternatives, sizing derivations, provisional baseline |
 | [docs/02-architecture.md](docs/02-architecture.md) | ISA, privilege, MMU, microarchitecture, platform specification |
@@ -64,8 +72,13 @@ Toolchain and Linux-build-host availability is the top pre-M0 risk. See
   needs a new ADR.
 - Generated outputs (`build/`, object directories, waveforms, images) do not
   belong in git. Small milestone reports and logs do.
+- Commits are local by default. Do not push or change remote branches without
+  explicit user approval.
 
 ## License
 
-Not chosen yet. This is a blocking M0 question; do not add third-party code
-before it is resolved.
+**Solderpad Hardware License 2.1** (selected 2026-11-22). The official license
+text will be added as `LICENSE` at M0; until then, do not add third-party code.
+Module names are unprefixed and must be unique. See
+[docs/06-open-questions.md](docs/06-open-questions.md) for the resolved
+decisions.

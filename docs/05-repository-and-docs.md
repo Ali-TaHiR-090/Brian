@@ -8,8 +8,9 @@ scaffolding is not committed.
 
 ```text
 Brian/
+├── AGENTS.md                       # cold-start/new-agent handoff
 ├── README.md
-├── LICENSE                         # M0, pending user choice
+├── LICENSE                         # M0: official Solderpad 2.1 text
 ├── Makefile                        # M0: stable gate targets
 ├── .gitignore                      # build/, obj_dir/, waveforms, images
 ├── .github/workflows/              # M0: lint, unit, ISA, optional Linux
@@ -45,7 +46,7 @@ Brian/
 │   ├── diagrams/                   # Mermaid sources for complex diagrams
 │   └── reports/                    # m0/ ... m6/ raw logs + summaries
 ├── include/                        # shared SystemVerilog package/types
-│   └── brian_pkg.sv
+│   └── core_pkg.sv
 ├── rtl/
 │   ├── core/
 │   │   ├── frontend/               # PC, fetch, FIB, decode
@@ -73,7 +74,7 @@ Brian/
 │   ├── configs/                    # pinned kernel/BusyBox configs
 │   ├── dts/                        # brian-virt.dts and includes
 │   ├── initramfs/                  # init script and build
-│   ├── docker/                     # pinned Linux build environment
+│   ├── vm/                         # Lima VM build environment (no Docker)
 │   └── patches/                    # minimal, documented, license-checked
 ├── scripts/
 │   ├── bootstrap.sh                # tool checks; no secrets
@@ -109,8 +110,8 @@ Rationale:
 | Item | Rule |
 |---|---|
 | Module files | One module per file; file name equals module name |
-| Module names | Lowercase with underscores; a project prefix is applied consistently if chosen at M0 |
-| Packages | One shared package (`brian_pkg.sv`) under `include/`; no macro soup |
+| Module names | Lowercase with underscores; unprefixed and unique (user decision, Q-02) |
+| Packages | One shared package (`core_pkg.sv`) under `include/`; no macro soup |
 | Parameters | Uppercase localparams/parameters; every one documented |
 | Tests | `tb_<module>` for units; `<suite>_<test>` for ISA; `<soc>_<scenario>` for system tests |
 | Reports | `docs/reports/mN/README.md` plus raw logs with timestamps |
