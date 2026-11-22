@@ -6,11 +6,12 @@
   to read, modify, and debug the RTL personally.
 - **Handoff date:** 2026-11-22.
 - **Repository state:** planning baseline only. Planning baseline commit
-  `0ba0359`; this handoff file is added in a follow-up commit (see `git log`).
+  `0ba0359` is what `origin/main` currently tracks. The handoff document and
+  its corrections are in local commits ahead of `origin/main` (see `git log`).
 - **Phase:** pre-M0. No RTL, no Makefile, no LICENSE text, no CI, no scripts,
   no simulations.
-- **Working tree at handoff:** clean; branch `main`; remote exists but nothing
-  has been pushed.
+- **Working tree at handoff:** clean; branch `main`. Do not push further
+  without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
 The detailed contract is in the docs linked below; this file records the
@@ -72,8 +73,9 @@ What exists:
 
 - `README.md`, `AGENTS.md`, `.gitignore`, `docs/` (design docs, ADR template,
   ADR 0001, preserved brief).
-- Planning baseline commit `0ba0359`; this handoff file was added in the
-  follow-up commit that contains it (see `git log`).
+- Planning baseline commit `0ba0359`; it is also what `origin/main` currently
+  tracks. The handoff file was added in a follow-up local commit, with
+  documentation corrections after that (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
@@ -328,4 +330,6 @@ riscv64-elf-gcc -print-multi-lib
 df -h .
 ```
 
-Remote: `git@github.com:Ali-TaHiR-090/Brian.git` (do not push).
+Remote: `git@github.com:Ali-TaHiR-090/Brian.git`. At handoff, `origin/main`
+is `0ba0359`; local `main` is ahead with the handoff commits. Do not push
+without explicit approval.
