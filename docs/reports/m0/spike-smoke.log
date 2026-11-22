@@ -12,4 +12,5 @@ Disassembly of section .text:
     800000f4:	0062b023          	sd	t1,0(t0)
     800000f8:	0000006f          	j	800000f8 <_start+0x10>
 == Spike ==
-Spike smoke: PASS (execution reached the bare-metal start PC)
+== Spike HTIF exit ==
+Spike smoke: PASS (execution and HTIF exit)
