@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate clean help
 
 all: lint test-unit
 
@@ -36,6 +36,9 @@ spike-smoke:
 linux-toolchain-smoke:
 	@scripts/linux_toolchain_smoke.sh
 
+m0-gate: lint test-unit spike-smoke linux-toolchain-smoke bootstrap-check
+	@printf 'M0 environment/code gates completed; review the M0 report.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -48,4 +51,5 @@ help:
 		'make bootstrap-check  Fail if required M0 tools are unavailable' \
 		'make spike-smoke      Compile/run a bare-metal ELF on Spike' \
 		'make linux-toolchain-smoke  Build/run a static rv64ima/lp64 hello in the VM' \
+		'make m0-gate          Run lint, smoke, Spike, VM toolchain, env checks' \
 		'make clean            Remove generated build output'
