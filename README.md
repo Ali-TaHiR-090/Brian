@@ -25,15 +25,17 @@ free disk):
 | QEMU | 11.1.3 (system-riscv64) | platform reference |
 | dtc | 1.8.1 | device-tree build |
 | `riscv64-elf-gcc` | **16.2.0** (bare-metal; not Linux) | firmware, bare-metal/ISA tests |
-| Spike | **missing** | architectural golden model |
-| Lima / Colima | **missing** (allowed; no Docker) | Linux kernel/BusyBox build |
+| Spike | **1.1.1-dev** (built from source) | architectural golden model |
+| Lima | **2.3.0**, Debian 13 VM running | Linux kernel/BusyBox build |
 | Linux-capable `rv64ima`/`lp64` toolchain | **missing** | kernel, BusyBox, musl |
 | Yosys | **missing** | optional synthesis check |
 
 The installed `riscv64-elf-*` toolchain is a bare-metal ELF toolchain. It is
 intended for firmware and ISA tests with `-nostdlib`; it is not a proven Linux
-toolchain, and its libc is not a proven `rv64ima`/`lp64` runtime. The Linux
-toolchain and build VM are the top pre-M0 risk. See
+toolchain, and its libc is not a proven `rv64ima`/`lp64` runtime. Spike is
+built from source because Homebrew's `spike` formula is the LEGO SPIKE cask,
+not the RISC-V ISA simulator. The Linux `rv64ima`/`lp64` musl toolchain is
+building in the Lima VM and is the remaining M0 environment risk. See
 [docs/04-risks.md](docs/04-risks.md) and [AGENTS.md](AGENTS.md).
 
 ## Fixed contract

@@ -74,9 +74,9 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
 - Toolchain/environment script that pins and reports versions. It must cover
   Verilator, a bare-metal RISC-V GCC, Spike, QEMU, dtc, Python, and the
   Linux/BusyBox build environment. The current host has the bare-metal
-  `riscv64-elf` GCC 16.2.0 but is missing Spike, Yosys, a Linux-capable
-  `rv64ima`/`lp64` toolchain, and a Linux build VM. Lima is permitted; Docker
-  is not wanted. M0 cannot close until these are resolved.
+  `riscv64-elf` GCC 16.2.0, Spike 1.1.1-dev, Lima, and a running Debian VM.
+  Yosys is absent and optional. The Linux-capable `rv64ima`/`lp64` musl
+  toolchain is building in the VM; M0 cannot close until it is verified.
 - Behavioral simulation models: sparse memory (read/write, error response),
   UART (THR/LSR/IER/LCR/MCR/SCR basics), and test finisher. A toy non-pipeline
   top exercises them. CLINT and PLIC behavioral models are part of the M2
@@ -95,9 +95,11 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
 | Gate | Pass condition |
 |---|---|
 | `scripts/bootstrap.sh --check` | All required tools present with pinned versions; missing Linux build host is explicitly resolved or waived by the user |
+| `make spike-smoke` | Bare-metal ELF executes on Spike; no Spike diagnostics; startup PC appears in the commit log |
+| `make linux-toolchain-smoke` | Static `rv64ima`/`lp64` hello builds in the VM and runs under qemu-user; ELF attributes show no C/F/D |
 | `make lint` | Zero warnings with `verilator --lint-only -Wall`; no undocumented waivers |
 | `make test-unit` | Memory, UART, and finisher model self-tests pass; the toy smoke test prints the exact expected transcript. CLINT/PLIC are explicit M2 work |
-| Docs/ADRs | All listed documents exist; DSE alternatives cover width, ports, queues, recovery, sizing, prediction, caches; ADRs accepted; traceability matrix has no open rows |
+| Docs/ADRs | All listed documents exist; DSE alternatives cover width, ports, queues, recovery, sizing, prediction, caches; ADRs accepted; `docs/verification/traceability.md` has no uncovered M0 requirement |
 | Repo | `git status` clean after commit; no generated artifacts tracked |
 | No pipeline RTL | `rtl/core` contains no fetch/decode/rename/execute/commit implementation |
 

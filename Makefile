@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke clean help
 
 all: lint test-unit
 
@@ -30,6 +30,12 @@ env-report:
 bootstrap-check:
 	@scripts/bootstrap.sh --check
 
+spike-smoke:
+	@scripts/spike_smoke.sh
+
+linux-toolchain-smoke:
+	@scripts/linux_toolchain_smoke.sh
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -40,4 +46,6 @@ help:
 		'make test             lint + test-unit' \
 		'make env-report       Print tool and environment versions' \
 		'make bootstrap-check  Fail if required M0 tools are unavailable' \
+		'make spike-smoke      Compile/run a bare-metal ELF on Spike' \
+		'make linux-toolchain-smoke  Build/run a static rv64ima/lp64 hello in the VM' \
 		'make clean            Remove generated build output'

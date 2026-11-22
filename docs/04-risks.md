@@ -32,13 +32,14 @@ is what remains after the action.
 
 ### R-01 — Toolchain and Linux build host
 
-**Why it is first:** the host has Verilator 5.054, QEMU 11.1.3, dtc 1.8.1, and
-a bare-metal `riscv64-elf` GCC 16.2.0, but no Linux-capable `rv64ima`/`lp64`
-toolchain, no Spike, no Yosys, and no Linux VM. The kernel and BusyBox build
-on Linux; macOS arm64 is not a supported kernel build environment for this
-project. The installed ELF toolchain is not a substitute for a Linux libc /
-userspace toolchain. Without these, M1's ISA tests and M4's Linux image cannot
-be produced.
+**Why it is first:** the host has Verilator 5.054, QEMU 11.1.3, dtc 1.8.1,
+Spike 1.1.1-dev, Lima 2.3.0 with a running Debian VM, and a bare-metal
+`riscv64-elf` GCC 16.2.0. It still lacks a verified Linux-capable
+`rv64ima`/`lp64` libc/toolchain; the musl-cross-make build is in progress.
+Yosys is absent and optional. The kernel and BusyBox build on Linux; macOS
+arm64 is not a supported kernel build environment for this project. The
+installed ELF toolchain is not a substitute for a Linux libc/userspace
+toolchain. Without the Linux toolchain, M4's image cannot be produced.
 
 **Retirement**
 
@@ -50,7 +51,9 @@ be produced.
    tests, and build a Linux cross toolchain/libc capable of `rv64ima`/`lp64`
    and static BusyBox in the VM. Verify the ABI and ISA with `readelf`/
    compiler macros, not assumptions.
-3. Build or install Spike and confirm a bare-metal hello runs and logs commits.
+3. Build/install Spike and confirm a bare-metal ELF runs and logs commits.
+   This is done: Spike 1.1.1-dev is built from source and `make spike-smoke`
+   passes.
 4. Record versions and install commands in `scripts/bootstrap.sh --check` and
    the M0 report.
 

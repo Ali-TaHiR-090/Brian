@@ -1,0 +1,15 @@
+== Disassembly ==
+
+build/spike_smoke/smoke.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000800000e8 <_start>:
+    800000e8:	00001297          	auipc	t0,0x1
+    800000ec:	01828293          	addi	t0,t0,24 # 80001100 <tohost>
+    800000f0:	00100313          	li	t1,1
+    800000f4:	0062b023          	sd	t1,0(t0)
+    800000f8:	0000006f          	j	800000f8 <_start+0x10>
+== Spike ==
+Spike smoke: PASS (execution reached the bare-metal start PC)

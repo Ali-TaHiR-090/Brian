@@ -28,14 +28,12 @@ Brian/
 │   ├── templates/
 │   │   └── module-readme.md
 │   ├── verification/
-│   │   └── test-catalog.md
+│   │   ├── test-catalog.md
+│   │   └── traceability.md
 │   ├── reference/
 │   │   └── project-brief.md        # preserved verbatim
-│   ├── spec/                       # M0: extracted normative tables
-│   │   ├── isa-support.md
-│   │   ├── memory-map.md
-│   │   ├── csr-map.md
-│   │   └── trap-table.md
+│   ├── spec/                       # normative-table index; tables stay in 02
+│   │   └── README.md
 │   ├── verification/               # M0+
 │   │   ├── plan.md
 │   │   ├── test-catalog.md

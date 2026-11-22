@@ -85,10 +85,12 @@ What exists:
   `docs/reference/project-brief.md`.
 
 What does not exist yet: CPU/pipeline RTL, CLINT/PLIC behavioral models (M2),
-Spike runner, xv6/Linux images, Linux toolchain completion, M0 report/gate.
-Only the M0 non-pipeline toy smoke has run; no CPU RTL has been simulated.
+full Spike ISA runner/commit diff, xv6/Linux images, Linux toolchain
+completion, M0 report/gate. The M0 non-pipeline toy smoke and a bare-metal
+Spike startup smoke have run; no CPU RTL has been simulated.
 
-Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, 67 GiB free disk):
+Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
+after installing build tools, Spike, Lima, and the VM):
 
 | Tool | Observed | Notes |
 |---|---|---|
@@ -97,13 +99,13 @@ Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, 67 GiB free disk):
 | dtc | 1.8.1 | present |
 | `riscv64-elf-gcc` | 16.2.0 | **present** at `/opt/homebrew/bin`; bare-metal ELF toolchain, not Linux |
 | `riscv64-elf-*` binutils | present | objcopy/readelf/objdump/etc. |
-| Spike | missing | install via brew or shallow source build |
-| Lima / Colima / limactl | missing | user allows installation; no Docker |
-| Docker / Podman | missing | **user does not want Docker** |
-| `qemu-riscv64` user-mode | missing | optional; useful for userspace smoke in VM |
+| Spike | **1.1.1-dev**, built from shallow source | `/opt/homebrew/bin/spike` symlink to `~/Miscellaneous/brian-tools/spike-install/bin/spike` |
+| Lima / limactl | **2.3.0**, Debian 13 aarch64 VM `brian` running | 2 CPUs, 4 GiB, 20 GiB disk; no Docker |
+| Docker / Podman | deliberately absent | user does not want Docker |
+| `qemu-riscv64` user-mode | missing on host | optional; `qemu-user-static` is installed in the VM |
 | Yosys | missing | optional; synthesis is not a v1 gate (Q-03 default) |
-| `riscv64-linux-gnu-gcc` | missing | Linux-capable toolchain must be built or installed in the Linux VM |
-| Linux build host / VM | missing | required for kernel, BusyBox, musl |
+| `riscv64-linux-gnu-gcc` | missing | not used; a musl-cross-make `rv64ima`/`lp64` toolchain is building in the VM |
+| Linux rv64ima/lp64 musl toolchain | **building** | `~/toolchain` inside the `brian` Lima VM; not yet verified |
 
 **Toolchain nuance:** `riscv64-elf-gcc` is a bare-metal toolchain. Its multilib
 list contains `rv64imac/lp64` and `rv64imafdc/lp64d`, not `rv64ima/lp64`. It is
@@ -123,21 +125,21 @@ failing tests. A 4 GiB VM alongside Verilator is safer than a large VM.
 ## 4. User decisions (resolved Q-01 to Q-19)
 
 These answers are binding. `docs/06-open-questions.md` keeps the original
-question framing; this table is authoritative. Formal ADRs 0002-0008 are still
-to be written at M0.
+question framing; this table is authoritative. ADRs 0002-0008 are written and
+accepted; M0 still needs its environment checks and report.
 
 | Q | Answer | Implication / action |
 |---|---|---|
-| Q-01 | May use **Colima and Lima, not Docker**; `riscv64-elf-*` toolchain is already installed via Homebrew; may install Spike via brew or source; may install other packages; network downloads allowed; preserve disk. | Earlier check used the wrong prefix (`riscv64-unknown-elf-*`). Use `riscv64-elf-*`. Prefer a small Lima Linux VM (no Docker) for kernel/BusyBox/musl; bare-metal GCC is already available. Install Spike. Keep disk use low. |
-| Q-02 | Use **Solderpad Hardware License 2.1**; **no `brian_` module prefix**; module names unprefixed (unique). | Add the official Solderpad 2.1 text as `LICENSE` in M0; record third-party manifest. Choose unique module names without a prefix. |
+| Q-01 | May use **Colima and Lima, not Docker**; `riscv64-elf-*` toolchain is already installed via Homebrew; may install Spike via brew or source; may install other packages; network downloads allowed; preserve disk. | Earlier check used the wrong prefix (`riscv64-unknown-elf-*`). Use `riscv64-elf-*`. Prefer a small Lima Linux VM (no Docker) for kernel/BusyBox/musl; bare-metal GCC is already available. **Homebrew's `spike` formula is the LEGO SPIKE cask, not RISC-V Spike**; the real Spike was built from a shallow source clone. Keep disk use low. |
+| Q-02 | Use **Solderpad Hardware License 2.1**; **no `brian_` module prefix**; module names unprefixed (unique). | `LICENSE` and `LICENSE-APACHE` are present; `third_party/THIRD_PARTY.md` is the manifest. Choose unique module names without a prefix. |
 | Q-03 | Default: **simulation-first**, lint gate, optional Yosys synthesis smoke check when available. | No FPGA/ASIC timing or PPA gate; no Yosys requirement for M0. |
 | Q-04 | Default: **8250 UART + PLIC console**, minimal SBI. | Do not make an SBI console a boot dependency; SBI DBCN optional. |
-| Q-05 | Default: **ROB-resident undo** with branch-ROB-index checkpoints, and **commit-stage CSR/AMO/LR/SC/fence/device-load effects** with targeted flushes. | Write ADRs 0005/0006 at M0; do not silently switch to fully speculative CSRs/atomics. |
+| Q-05 | Default: **ROB-resident undo** with branch-ROB-index checkpoints, and **commit-stage CSR/AMO/LR/SC/fence/device-load effects** with targeted flushes. | ADRs 0005/0006 are accepted; do not silently switch to fully speculative CSRs/atomics. |
 | Q-06 | Default: **trap-only misaligned policy**; revisit only if Linux needs hardware fixup. | Document as a limitation; verify at M3/M4. |
 | Q-07 | Default: **current Linux LTS, BusyBox 1.36+, static musl**, pinned downloads/checksums. | Final exact versions pinned in M0/M4; stop if the image exceeds the memory map. |
 | Q-08 | Default: **30-minute local Linux boot budget**; Linux nightly/manual, not a PR gate; local commits. | Record measured boot time; no silent test shortening. |
 | Q-09 | Default: **local commits only; no push until M0 review**. | **Do not push** without explicit user approval. Remote is `git@github.com:Ali-TaHiR-090/Brian.git`. |
-| Q-10 | **Yes**, use a pinned Spike and a normalized commit-log diff. | Build/install Spike; compare PC, instruction, rd, wdata, memory, traps. |
+| Q-10 | **Yes**, use a pinned Spike and a normalized commit-log diff. | Spike 1.1.1-dev is installed; the full ISA runner/commit diff is M1 work. Compare PC, instruction, rd, wdata, memory, traps. |
 | Q-11 | Reference core **decodes/executes/commits 1 per cycle**; 2-wide fetch preserved. | In-order reference is a platform/reference brick, not the final microarchitecture. |
 | Q-12 | Default: **waveforms only on failures**, no waveform archive in git. | Use FST/VCD only when debugging; keep the repo lean. |
 | Q-13 | **Functional simulation only.** | No timing, frequency, PPA, or FPGA claims. |
@@ -217,37 +219,34 @@ Do these in order. Stop at the M0 gate and report; do not begin M1 RTL before
 M0 is accepted.
 
 1. **Environment**
-   - Install Spike via Homebrew if a formula is available; otherwise build from
-     a shallow source clone. Verify a bare-metal hello runs on Spike and commit
-     logging works.
-   - Install Lima (preferred; no Docker) and create a small Linux VM
-     (~4 GiB RAM, 2-4 CPUs, ~20 GiB disk). Do not install Docker. Keep the host
-     disk in mind (67 GiB free).
-   - In the VM, build or install a Linux-capable `rv64ima`/`lp64` toolchain.
-     A musl-cross-make or crosstool-ng build is likely needed; standard distro
-     Linux toolchains use `lp64d`/`rv64gc` and their libc contains compressed
-     or FP instructions. Prove the ABI with `readelf` and compile a static
-     userspace hello. This is the biggest open technical risk (R-01).
+   - **Done:** real Spike 1.1.1-dev built from a shallow source clone and
+     installed at `/opt/homebrew/bin/spike`; a bare-metal ELF executes and HTIF
+     exits. Homebrew's `spike` cask is LEGO SPIKE, not this tool.
+   - **Done:** Lima 2.3.0 with Debian 13 aarch64 VM `brian` (2 CPUs, 4 GiB,
+     20 GiB disk). No Docker.
+   - **In progress:** musl-cross-make `riscv64-linux-musl` toolchain with
+     `--with-arch=rv64ima --with-abi=lp64` in `~/toolchain` in the VM. GCC
+     9.4's default config rejected `_zicsr_zifencei`; the rebuild uses plain
+     `rv64ima`. Prove the ABI with `readelf` and compile a static userspace
+     hello. This is the biggest open technical risk (R-01).
    - Verify `riscv64-elf-gcc -march=rv64ima -mabi=lp64 -nostdlib` output with
      `objdump`: no compressed instructions and no FP. Do not link its libc
      blindly.
    - `dtc` and QEMU system-riscv64 are already present. Yosys is optional
      (Q-03). QEMU user-mode is optional but useful in the VM.
-   - Record every command/version in `scripts/bootstrap.sh --check` (to be
-     created) and the M0 report.
+   - Record every command/version with `scripts/bootstrap.sh --check`
+     (already present) and in the M0 report.
 
 2. **License and naming**
-   - Fetch the official Solderpad Hardware License 2.1 text, verify it is the
-     real 2.1 text, add `LICENSE`, and create `third_party/THIRD_PARTY.md`.
-   - Use unprefixed, unique module names (Q-02). Record the naming rule in the
-     style guide.
+   - **Done:** Solderpad 2.1 `LICENSE` plus `LICENSE-APACHE`, and
+     `third_party/THIRD_PARTY.md` are in the repository.
+   - Unprefixed, unique module names are the rule (Q-02).
 
 3. **Ratify decisions**
-   - Write ADRs 0002-0008 using the DSE and the answers above; mark accepted.
-   - Update `docs/06-open-questions.md` to resolved (answers recorded), update
-     README host table/license, and remove stale "missing GCC" claims.
-   - Update the DSE/architecture "provisional" wording only after M0 ADRs are
-     accepted.
+   - **Done:** ADRs 0002-0008 are accepted; `docs/06` is resolved; README,
+     risks, milestones, and the ADR index are updated.
+   - The architecture doc remains marked provisional until the M0 report is
+     accepted; do not silently rewrite its contract.
 
 4. **Scaffolding**
    - Makefile and scripts for `env-report`, `lint`, `test-unit`, `test-isa`,

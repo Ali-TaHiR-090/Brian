@@ -15,11 +15,11 @@ machine is macOS arm64 with 8 cores, 8 GiB RAM, and 67 GiB free disk.
 
 | Q | Answer |
 |---|---|
-| Q-01 | Lima/Colima allowed; **no Docker**. `riscv64-elf-*` GCC 16.2.0 is installed via Homebrew. May install Spike via brew or source; network allowed; preserve disk. Build the Linux toolchain/VM with Lima. |
-| Q-02 | Solderpad Hardware License 2.1; **no `brian_` module prefix**; unique unprefixed names. |
+| Q-01 | Lima/Colima allowed; **no Docker**. `riscv64-elf-*` GCC 16.2.0 is installed via Homebrew. May install Spike via brew or source; network allowed; preserve disk. Build the Linux toolchain/VM with Lima. Homebrew's `spike` cask is LEGO SPIKE, so the RISC-V Spike is built from shallow source. |
+| Q-02 | Solderpad Hardware License 2.1 with Apache-2.0 base text; **no `brian_` module prefix**; unique unprefixed names. |
 | Q-03 | Default: simulation-first, lint gate, optional Yosys synthesis check. |
 | Q-04 | Default: 8250 UART + PLIC console; minimal SBI. |
-| Q-05 | Default: ROB-resident undo; commit-stage CSR/AMO/LR/SC/fence/device-load effects with targeted flushes. |
+| Q-05 | ROB-resident undo; commit-stage CSR/AMO/LR/SC/fence/device-load effects with targeted flushes. ADRs 0005/0006 accepted. |
 | Q-06 | Default: trap-only misaligned policy; revisit only if Linux needs fixup. |
 | Q-07 | Default: current Linux LTS, BusyBox 1.36+, static musl, pinned downloads. |
 | Q-08 | Default: 30-minute local Linux boot budget; Linux nightly/manual; local commits. |

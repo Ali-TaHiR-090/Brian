@@ -8,6 +8,8 @@ corresponding milestone report. This catalog is the index, not the evidence.
 | M0-LINT | lint | M0 | Verilator `-Wall` over M0 models/toy | `make lint` | Exit 0, zero warnings |
 | M0-SMOKE | unit | M0 | Toy memory/UART/finisher transaction sequence | `make test-unit` | `PASS`, transcript `M0 hello\n`, exit 0 |
 | M0-ENV | environment | M0 | Tool and VM check | `make bootstrap-check` | Exit 0 with all required tools and Linux toolchain |
+| M0-SPIKE | environment | M0 | Bare-metal ELF executes on Spike and HTIF is usable | `make spike-smoke` | Exit 0; startup PC in commit log; no Spike diagnostics |
+| M0-LINUX-CC | environment | M0 | Static `rv64ima`/`lp64` userspace ELF builds and runs | `make linux-toolchain-smoke` | `linux hello`, `rv64...` ELF, no C/F/D in attributes |
 | M0-DOCS | process | M0 | Required docs/ADRs/traceability present | manual/review | Every M0 row present, no stale claims |
 | M1-ALIGN | unit | M1 | Fetch alignment at PC offsets 0/4 mod 8 | TBD | Correct 1/2-instruction delivery |
 | M1-HELLO | soc | M1 | Bare-metal UART hello | `make run-hello` | Exact transcript, exit 0 |
