@@ -1,0 +1,17 @@
+== Host tools ==
+OK      verilator              /opt/homebrew/bin/verilator
+OK      qemu-system-riscv64    /opt/homebrew/bin/qemu-system-riscv64
+OK      dtc                    /opt/homebrew/bin/dtc
+OK      riscv64-elf-gcc        /opt/homebrew/bin/riscv64-elf-gcc
+OK      spike                  /opt/homebrew/bin/spike
+OK      limactl                /opt/homebrew/bin/limactl
+OK      make                   /usr/bin/make
+OK      git                    /usr/bin/git
+OK      python3                /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+
+== Lima VM ==
+OK      Lima VM brian is running
+OK      Linux rv64ima/lp64 musl toolchain present
+
+Environment check passed for the checked M0 prerequisites.
+This does not claim any RTL or simulation result.

@@ -1,13 +1,17 @@
 == Git ==
-1913ea7 m0: add license, ratified ADRs, and non-pipeline smoke harness
-## main...origin/main [ahead 3]
-?? docs/reports/
+16f782f m0: refresh Spike evidence with HTIF exit check
+## main...origin/main [ahead 7]
+ M docs/reports/m0/env-report.log
+ M docs/reports/m0/lint.log
+ M docs/reports/m0/unit.log
+?? docs/reports/m0/bootstrap-check.log
+?? docs/reports/m0/linux-toolchain-smoke.log
 
 == Host ==
 Darwin arm64
 8
 8589934592
-/dev/disk2s5   228Gi   145Gi    55Gi    73%    1.0M  572M    0%   /System/Volumes/Data
+/dev/disk2s5   228Gi   146Gi    54Gi    74%    1.0M  563M    0%   /System/Volumes/Data
 
 == Tools ==
 verilator              /opt/homebrew/bin/verilator
@@ -29,7 +33,7 @@ NAME     STATUS     SSH                VMTYPE    ARCH       CPUS    MEMORY    DI
 brian    Running    127.0.0.1:50603    vz        aarch64    2       4GiB      20GiB    ~/.lima/brian
 guest: Linux aarch64
 cpus: 2
-toolchain: MISSING
+toolchain: riscv64-linux-musl-gcc (GCC) 9.4.0
 
 == Build output ==
-880K	build
+892K	build

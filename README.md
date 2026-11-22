@@ -8,11 +8,11 @@ modified by a human. That constrains the design as much as the ISA does.
 
 ## Status
 
-**M0 in progress. No CPU/pipeline RTL has been written. The only simulation is
-the non-pipeline M0 toy smoke harness.** The planning baseline is commit
-`0ba0359`; M0 work is in local commits. M0 has not been formally accepted; its
-report and gate remain. Milestone gates and evidence rules are defined in
-[docs/03-milestones.md](docs/03-milestones.md).
+**M0 gate passed; awaiting user review. No CPU/pipeline RTL has been written.
+The only simulation is the non-pipeline M0 toy smoke harness.** The planning
+baseline is commit `0ba0359`; M0 evidence is in local commits. See the
+[M0 report](docs/reports/m0/README.md). M1 has not started. Milestone gates
+and evidence rules are defined in [docs/03-milestones.md](docs/03-milestones.md).
 
 Start here for a cold handoff: [AGENTS.md](AGENTS.md).
 
@@ -27,16 +27,16 @@ free disk):
 | `riscv64-elf-gcc` | **16.2.0** (bare-metal; not Linux) | firmware, bare-metal/ISA tests |
 | Spike | **1.1.1-dev** (built from source) | architectural golden model |
 | Lima | **2.3.0**, Debian 13 VM running | Linux kernel/BusyBox build |
-| Linux-capable `rv64ima`/`lp64` toolchain | **missing** | kernel, BusyBox, musl |
+| Linux-capable `rv64ima`/`lp64` toolchain | **GCC 9.4.0 musl toolchain**, static smoke verified | kernel, BusyBox, musl |
 | Yosys | **missing** | optional synthesis check |
 
-The installed `riscv64-elf-*` toolchain is a bare-metal ELF toolchain. It is
-intended for firmware and ISA tests with `-nostdlib`; it is not a proven Linux
-toolchain, and its libc is not a proven `rv64ima`/`lp64` runtime. Spike is
-built from source because Homebrew's `spike` formula is the LEGO SPIKE cask,
-not the RISC-V ISA simulator. The Linux `rv64ima`/`lp64` musl toolchain is
-building in the Lima VM and is the remaining M0 environment risk. See
-[docs/04-risks.md](docs/04-risks.md) and [AGENTS.md](AGENTS.md).
+The installed `riscv64-elf-*` toolchain is a bare-metal ELF toolchain used for
+firmware/ISA tests with `-nostdlib`. The Linux build uses a separate
+musl-cross-make `rv64ima`/`lp64` toolchain in the Lima VM; its static userspace
+smoke passes. Spike is built from source because Homebrew's `spike` formula is
+the LEGO SPIKE cask, not the RISC-V ISA simulator. See the
+[M0 report](docs/reports/m0/README.md),
+[docs/04-risks.md](docs/04-risks.md), and [AGENTS.md](AGENTS.md).
 
 ## Fixed contract
 
@@ -62,6 +62,7 @@ building in the Lima VM and is the remaining M0 environment risk. See
 | [docs/04-risks.md](docs/04-risks.md) | Ranked risks and retirement plans |
 | [docs/05-repository-and-docs.md](docs/05-repository-and-docs.md) | Proposed tree, conventions, CI, documentation rules |
 | [docs/06-open-questions.md](docs/06-open-questions.md) | Resolved pre-M0 questions and answers |
+| [docs/reports/m0/README.md](docs/reports/m0/README.md) | M0 gate evidence and logs |
 | [docs/07-verification-plan.md](docs/07-verification-plan.md) | Verification levels, golden models, evidence rules |
 | [docs/08-style-guide.md](docs/08-style-guide.md) | RTL/repository style rules |
 | [docs/adr/](docs/adr/) | Architecture Decision Records (0001-0008 accepted) |

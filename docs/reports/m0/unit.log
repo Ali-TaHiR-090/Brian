@@ -7,7 +7,7 @@ c++  -Wl,-U,__Z15vl_time_stamp64v,-U,__Z13sc_time_stampv,-U,_vlog_startup_routin
 rm Vtoy_top__ALL.verilator_deplist.tmp
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
 - Verilator: Built from 0.144 MB sources in 8 modules, into 0.080 MB in 6 C++ files needing 0.000 MB
-- Verilator: Walltime 5.953 s (elab=0.002, cvt=0.009, bld=5.934); cpu 0.019 s on 1 threads; allocated 12.156 MB
+- Verilator: Walltime 4.769 s (elab=0.001, cvt=0.008, bld=4.755); cpu 0.014 s on 1 threads; allocated 12.172 MB
 M0 toy cycles: 41
 M0 UART transcript: M0 hello\n
 PASS: M0 toy smoke (memory, UART, finisher)

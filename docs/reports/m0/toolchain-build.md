@@ -1,6 +1,7 @@
 # M0 environment: Spike and Linux toolchain build notes
 
-Status: in progress. The Linux toolchain is building; no pass is claimed.
+Status: PASS. The Linux toolchain is installed and the static userspace smoke
+passes; see the M0 report and logs.
 
 ## Spike
 
@@ -31,17 +32,30 @@ Build system: `richfelker/musl-cross-make`, shallow clone in the VM.
 ```text
 TARGET = riscv64-linux-musl
 OUTPUT = /home/foen.guest/toolchain
-GCC_CONFIG = --with-arch=rv64ima --with-abi=lp64 --enable-languages=c
-MUSL_CONFIG = --disable-shared --enable-static
+GCC_CONFIG = --with-arch=rv64ima --with-abi=lp64 --enable-languages=c --disable-shared
+MUSL_CONFIG =
 ```
 
 Versions selected by that revision: binutils 2.44, GCC 9.4.0, musl 1.2.6,
 GMP 6.3.0, MPC 1.3.1, MPFR 4.2.2, Linux headers 4.19.88.
 
-The first attempt used `--with-arch=rv64ima_zicsr_zifencei`; GCC 9.4 rejected
-the multi-letter suffix (`unsupported ISA subset 'z'`). The rebuild uses plain
-`rv64ima`. CSR/fence instructions are base assembler features; the kernel and
-BusyBox use the ISA the core implements.
+Build history that matters for reproducibility:
+
+1. The first configuration used
+   `--with-arch=rv64ima_zicsr_zifencei`; GCC 9.4 rejected the multi-letter
+   suffix (`unsupported ISA subset 'z'`). The final config uses plain
+   `rv64ima`. CSR/fence instructions are handled by the assembler; the core's
+   ISA subset is unchanged.
+2. A static-only musl configuration (`--disable-shared`) made GCC attempt a
+   shared `libgcc_s.so` from non-PIC objects and fail with R_RISCV_HI20/JAL
+   relocation errors. The final config builds musl with its normal shared and
+   static libraries, and disables GCC's shared libgcc (`--disable-shared`).
+   Static BusyBox linking remains available.
+3. `make` builds the tree; `make install` installs it to the prefix. The first
+   completed build was missing only the install step.
+
+The installed compiler reports GCC 9.4.0 and the static smoke ELF reports
+`soft-float ABI`, `Tag_RISCV_arch` with I/M/A only.
 
 The VM's GNU mirror path was very slow (~5 KB/s). Sources were downloaded on
 the host, SHA-256 checked, and copied into the VM's `sources/` directory.
@@ -62,10 +76,15 @@ The build runs with `make -j2` and logs to `~/musl-build.log` in the VM.
 `rv64ima`/`lp64` static ELF with no C/F/D attributes and run it under
 `qemu-riscv64-static`.
 
-## Remaining steps
+## Verification
 
-- Wait for the build to finish; verify the toolchain prefix and version.
-- Run `make linux-toolchain-smoke` and `make bootstrap-check`.
-- Record the exact toolchain version and hashes in the M0 report.
-- If GCC 9.4 cannot build the chosen Linux kernel at M4, rebuild a newer GCC
-  with a new ADR; do not silently change the ISA/ABI.
+- `make bootstrap-check` passes.
+- `make linux-toolchain-smoke` passes: static `rv64ima`/`lp64` hello runs under
+  `qemu-riscv64-static` and prints `linux hello`.
+- M0 report: [README.md](README.md); logs are beside it.
+
+## Residual risk
+
+GCC 9.4 must be proven against the pinned Linux LTS at M4. If it cannot build
+the chosen kernel, rebuild a newer GCC with a new ADR; do not silently change
+the ISA/ABI.

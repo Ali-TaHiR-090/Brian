@@ -11,7 +11,7 @@ is what remains after the action.
 
 | ID | Risk | Likelihood | Impact | Retire by |
 |---|---|---|---|---|
-| R-01 | No RISC-V toolchain, Spike, or Linux build host; macOS arm64 cannot build the kernel natively | H | H | Before M0 closes |
+| R-01 | Toolchain/host availability (retired for M0; residual kernel-toolchain compatibility) | L | M | M0 gate; re-check M4 |
 | R-02 | Linux requires ISA/platform behavior beyond the plan (C/F/D, Sstc/Svade, misaligned, DT/SBI details) | M | H | M2-M4 |
 | R-03 | Rename/free-list/undo bugs corrupt architectural state | H | H | M5 |
 | R-04 | Speculative side effects from MMIO, atomics, or CSR writes | M | H | M3-M5 |
@@ -32,14 +32,13 @@ is what remains after the action.
 
 ### R-01 — Toolchain and Linux build host
 
-**Why it is first:** the host has Verilator 5.054, QEMU 11.1.3, dtc 1.8.1,
-Spike 1.1.1-dev, Lima 2.3.0 with a running Debian VM, and a bare-metal
-`riscv64-elf` GCC 16.2.0. It still lacks a verified Linux-capable
-`rv64ima`/`lp64` libc/toolchain; the musl-cross-make build is in progress.
-Yosys is absent and optional. The kernel and BusyBox build on Linux; macOS
-arm64 is not a supported kernel build environment for this project. The
-installed ELF toolchain is not a substitute for a Linux libc/userspace
-toolchain. Without the Linux toolchain, M4's image cannot be produced.
+**Status: retired for M0.** The host has Verilator 5.054, QEMU 11.1.3,
+dtc 1.8.1, Spike 1.1.1-dev, Lima 2.3.0 with a running Debian 13 VM, a
+bare-metal `riscv64-elf` GCC 16.2.0, and a verified musl-cross-make
+`rv64ima`/`lp64` toolchain (GCC 9.4.0). `make bootstrap-check` and the Linux
+static-userspace smoke pass; see `docs/reports/m0/`. Yosys is absent and
+optional. The residual risk is GCC 9.4/kernel compatibility at M4, recorded
+below; the first-order availability risk is closed.
 
 **Retirement**
 

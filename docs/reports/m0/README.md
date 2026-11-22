@@ -1,80 +1,96 @@
 # M0 report — Contracts, DSE, and scaffolding
 
-**Status: IN PROGRESS — NOT YET ACCEPTED.** Do not treat this as an M0 pass.
+**Status: PASSED (gate executed; user review pending).** M1 has not started.
+No CPU/pipeline RTL has been written; the only simulation is the non-pipeline
+toy smoke.
 
 - Date: 2026-11-22
-- Baseline commit: `0ba0359`
-- Current M0 work commit: `acdb2c2` (report commit to be added at the gate)
+- Planning baseline: `0ba0359`
+- Gate run from code commit: `16f782f`
+- Evidence is committed with this report (latest HEAD)
 - Owner: Ali Tahir
 - Reviewer: user (pending)
 
-## Evidence
+## 1. Gate commands and results
 
-| Gate | Result | Log |
+Run from a clean build (`make clean` first). Logs are in this directory.
+
+| Command | Result | Evidence |
 |---|---|---|
-| `make lint` | PASS, zero warnings | [lint.log](lint.log) |
-| `make test-unit` | PASS, `M0 hello\n`, 41 toy cycles | [unit.log](unit.log) |
-| `make spike-smoke` | PASS, startup + HTIF exit | [spike-smoke.log](spike-smoke.log) |
-| `make bootstrap-check` | PENDING (Linux toolchain build) | — |
-| `make linux-toolchain-smoke` | PENDING (Linux toolchain build) | — |
-| `make env-report` | captured; toolchain pending | [env-report.log](env-report.log) |
-| Docs, DSE, ADRs, license | present | `docs/`, `LICENSE`, `LICENSE-APACHE` |
-| No pipeline RTL | confirmed at review: no `rtl/core` implementation | — |
+| `make lint` | PASS — Verilator 5.054, zero warnings | [lint.log](lint.log) |
+| `make test-unit` | PASS — 41 cycles, transcript `M0 hello\n` | [unit.log](unit.log) |
+| `make spike-smoke` | PASS — startup PC + HTIF exit | [spike-smoke.log](spike-smoke.log) |
+| `make bootstrap-check` | PASS — all checked host/VM prerequisites | [bootstrap-check.log](bootstrap-check.log) |
+| `make linux-toolchain-smoke` | PASS — static `rv64ima`/`lp64` ELF runs | [linux-toolchain-smoke.log](linux-toolchain-smoke.log) |
+| `make env-report` | captured | [env-report.log](env-report.log) |
+| `make m0-gate` | PASS — combined lint/unit/Spike/VM-toolchain/env gate | [m0-gate.log](m0-gate.log) |
+| No pipeline RTL | PASS — `rtl/core` absent | [no-pipeline-rtl.log](no-pipeline-rtl.log) |
+| Docs/ADRs/license | PASS by review — DSE, ADRs 0001-0008, architecture, milestones, risks, repository guide, verification/style, license texts | `docs/`, `LICENSE`, `LICENSE-APACHE` |
 
-Environment observed:
+The Linux userspace smoke produced:
 
-- Verilator 5.054
-- QEMU system-riscv64 11.1.3
-- dtc 1.8.1
-- `riscv64-elf-gcc` 16.2.0 (bare-metal; `-nostdlib` smoke)
-- Spike 1.1.1-dev, built from a shallow source clone because Homebrew's
-  `spike` formula is the LEGO SPIKE cask
-- Lima 2.3.0, Debian 13 aarch64 VM, 2 CPUs, 4 GiB, 20 GiB disk, no Docker
-- Linux `rv64ima`/`lp64` musl toolchain: building in the VM (GCC 9.4,
-  musl 1.2.6, binutils 2.44, Linux headers 4.19.88)
+```text
+ELF 64-bit LSB executable, UCB RISC-V, soft-float ABI, statically linked
+Tag_RISCV_arch: "rv64i2p1_m2p0_a2p1_zmmul1p0_zaamo1p0_zalrsc1p0"
+linux hello
+```
 
-## What was built
+The `rv64ima` core target is represented by the I/M/A subsets; no C, F, or D
+attribute is present.
 
-- Planning baseline: DSE, architecture/platform spec, milestones, risks,
-  repository guide, resolved questions, license, accepted ADRs 0001-0008.
-- M0 non-pipeline harness: behavioral RAM, 16550-lite UART, finisher, toy
-  controller, Verilator C++ self-checking smoke.
-- Toolchain checks: bare-metal Spike smoke and Linux static-userspace smoke
-  (the latter pending).
-- Verification/style/traceability documents and a minimal CI skeleton.
+## 2. Environment
 
-The only simulation is the non-pipeline toy smoke. No CPU/pipeline RTL exists.
+| Item | Version / state |
+|---|---|
+| Host | macOS arm64, 8 cores, 8 GiB RAM, ~54 GiB free |
+| Verilator | 5.054 |
+| QEMU system | 11.1.3 |
+| dtc | 1.8.1 |
+| Bare-metal GCC | `riscv64-elf-gcc` 16.2.0; `-nostdlib` smoke verified |
+| Spike | 1.1.1-dev, built from shallow source; `/opt/homebrew/bin/spike` |
+| Lima | 2.3.0; Debian 13 aarch64 VM `brian`; 2 CPUs, 4 GiB, 20 GiB; no Docker |
+| Linux toolchain | musl-cross-make: GCC 9.4.0, binutils 2.44, musl 1.2.6, headers 4.19.88; static/shared musl; static libgcc |
+| Yosys | absent; optional under Q-03 |
 
-## Why
+Toolchain build notes and source hashes: [toolchain-build.md](toolchain-build.md).
 
-The harness proves the model interfaces and transcript capture before any
-pipeline work. The fixed 2-wide fetch and OoO baseline are recorded in ADRs so
-later work does not drift. The Linux toolchain is proven early because it is
-the top integration risk.
+## 3. What was built and why
 
-## Deviations and limitations
+- **Contracts and decisions:** DSE with alternatives and analytic sizing,
+  accepted ADRs 0001-0008, architecture/platform spec, milestone/risk docs,
+  resolved questions, Solderpad 2.1 license, third-party manifest.
+- **Harness:** behavioral RAM, 16550-lite UART, finisher, and a
+  non-pipeline toy controller. The toy proves model handshakes, transcript
+  capture, and a self-checking Verilator run before any CPU work.
+- **Toolchain confidence:** the bare-metal ELF proves Spike and the ELF/HTIF
+  path; the Linux static hello proves a `rv64ima`/`lp64` libc/toolchain can be
+  produced and run. This retires the top M0 environment risk.
+- **Guardrails:** Makefile gate targets, bootstrap/env checks, CI skeleton,
+  style guide, module README template, test catalog, traceability matrix, and
+  M0 logs.
 
-- CLINT and PLIC behavioral models are scheduled with M2 platform work. The
-  project brief's M0 minimum is memory and UART; the M0 gate was adjusted
-  accordingly and the test catalog records it.
-- The Linux toolchain is GCC 9.4 from musl-cross-make, chosen for build time.
-  Kernel compatibility is validated at M4; a newer GCC can replace it by ADR
-  if needed.
-- Spike is a source build; its exact revision must be pinned in the M1 report.
-- No full Spike ISA runner/commit diff exists yet (M1).
-- No pipeline RTL, caches, predictor, xv6, or Linux images yet.
+## 4. Scope notes and limitations
 
-## To close M0
+- **CLINT/PLIC behavioral models are M2 work.** The brief's M0 minimum is
+  memory and UART; the M0 gate was adjusted accordingly. The architecture and
+  milestone docs state this explicitly.
+- The toy controller is simulation scaffolding, not a CPU and not a template
+  for the core. No fetch/decode/rename/execute/commit logic exists.
+- The Linux toolchain uses GCC 9.4 because it was the musl-cross-make default.
+  Kernel compatibility with the pinned Linux LTS is validated at M4; if needed,
+  a newer GCC is a new ADR. No kernel build has been attempted yet.
+- Homebrew's `spike` formula is the LEGO SPIKE cask; the RISC-V Spike was built
+  from a shallow source clone. The exact revision is recorded by the build
+  directory; pin it formally when the M1 runner is written.
+- No full Spike ISA runner/commit diff, xv6, Linux images, or caches/predictor.
+- No frequency/area/IPC claim: functional simulation only (Q-13).
 
-1. Finish and verify the Linux `rv64ima`/`lp64` toolchain build.
-2. Run `make bootstrap-check` and `make linux-toolchain-smoke`; save logs.
-3. Rerun all gate commands from clean and update this report.
-4. Commit the report and logs; stop for user review before M1.
+## 5. What to read next
 
-## What to read next
+- `docs/01-design-space-exploration.md` — sizing rationale and alternatives.
+- `docs/02-architecture.md` — the contract for M1-M6.
+- `docs/03-milestones.md` M1 — the in-order core gate.
+- `verif/toy/README.md` — exactly what the only executed simulation proves.
+- `AGENTS.md` — current handoff state.
 
-- `docs/01-design-space-exploration.md` for why the sizes and policies were
-  chosen.
-- `docs/02-architecture.md` for the contract.
-- `docs/03-milestones.md` M1 for the in-order core tests.
-- `verif/toy/README.md` for what the only executed simulation actually proves.
+M1 must not start until the user reviews this report.

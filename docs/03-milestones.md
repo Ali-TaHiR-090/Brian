@@ -76,7 +76,8 @@ M7 is optional and cannot be used to excuse a missing M0-M6 gate.
   Linux/BusyBox build environment. The current host has the bare-metal
   `riscv64-elf` GCC 16.2.0, Spike 1.1.1-dev, Lima, and a running Debian VM.
   Yosys is absent and optional. The Linux-capable `rv64ima`/`lp64` musl
-  toolchain is building in the VM; M0 cannot close until it is verified.
+  toolchain is installed in the VM and its static userspace smoke passes; all
+  M0 gate commands have been run and logged.
 - Behavioral simulation models: sparse memory (read/write, error response),
   UART (THR/LSR/IER/LCR/MCR/SCR basics), and test finisher. A toy non-pipeline
   top exercises them. CLINT and PLIC behavioral models are part of the M2

@@ -8,9 +8,9 @@ at M0. Do not re-ask these unless a new fact contradicts an answer.
 Host re-check on 2026-11-22: Verilator 5.054, QEMU 11.1.3, dtc 1.8.1,
 `riscv64-elf-gcc` 16.2.0, Spike 1.1.1-dev, Lima 2.3.0, and a running Debian 13
 VM are present. The installed `riscv64-elf` GCC is a **bare-metal ELF**
-toolchain, not a Linux toolchain; a `rv64ima`/`lp64` musl toolchain is building
-in the VM. Yosys is missing and optional. The machine is macOS arm64 with 8
-cores, 8 GiB RAM, and ~55 GiB free disk.
+toolchain; a separate `rv64ima`/`lp64` musl toolchain (GCC 9.4.0) is installed
+in the VM and its static userspace smoke passes. Yosys is missing and optional.
+The machine is macOS arm64 with 8 cores, 8 GiB RAM, and ~54 GiB free disk.
 
 ## Answers
 

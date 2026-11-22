@@ -9,11 +9,10 @@
   `origin/main` currently tracks. M0 scaffolding (license, ADRs, scripts,
   non-pipeline models) is in local commits ahead of `origin/main` (see
   `git log`).
-- **Phase:** M0 in progress. No CPU/pipeline RTL. The M0 non-pipeline smoke
-  harness has run locally; M0 has not been formally accepted and its report is
-  pending.
-- **Working tree:** branch `main`. Do not push further without explicit
-  approval.
+- **Phase:** M0 gate passed 2026-11-22; awaiting user review. No CPU/pipeline
+  RTL. M1 has not started. The M0 non-pipeline smoke and all environment gates
+  are logged in `docs/reports/m0/`.
+- **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
 The detailed contract is in the docs linked below; this file records the
@@ -76,18 +75,19 @@ What exists:
 - `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, `LICENSE-APACHE`,
   `docs/` (design docs, ADRs 0001-0008, verification plan, style guide,
   preserved brief).
-- `Makefile`, `scripts/` (`bootstrap`, `env_report`, `lint`, `run_unit`),
-  `include/core_pkg.sv`, behavioral memory/UART/finisher models, and the
-  non-pipeline `verif/toy` smoke harness.
+- `Makefile`, `scripts/` (`bootstrap`, `env_report`, `lint`, `run_unit`,
+  `spike_smoke`, `linux_toolchain_smoke`), `include/core_pkg.sv`, behavioral
+  memory/UART/finisher models, and the non-pipeline `verif/toy` smoke harness.
+- `docs/reports/m0/` with the M0 report, raw logs, source hashes, and toolchain
+  build notes. All M0 gate commands pass.
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
   tracks. M0 work is in local commits ahead of `origin/main` (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
 What does not exist yet: CPU/pipeline RTL, CLINT/PLIC behavioral models (M2),
-full Spike ISA runner/commit diff, xv6/Linux images, Linux toolchain
-completion, M0 report/gate. The M0 non-pipeline toy smoke and a bare-metal
-Spike startup smoke have run; no CPU RTL has been simulated.
+full Spike ISA runner/commit diff, xv6/Linux images, M1. The only simulation is
+the M0 non-pipeline toy smoke; no CPU RTL has been simulated.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
 after installing build tools, Spike, Lima, and the VM):
@@ -104,8 +104,8 @@ after installing build tools, Spike, Lima, and the VM):
 | Docker / Podman | deliberately absent | user does not want Docker |
 | `qemu-riscv64` user-mode | missing on host | optional; `qemu-user-static` is installed in the VM |
 | Yosys | missing | optional; synthesis is not a v1 gate (Q-03 default) |
-| `riscv64-linux-gnu-gcc` | missing | not used; a musl-cross-make `rv64ima`/`lp64` toolchain is building in the VM |
-| Linux rv64ima/lp64 musl toolchain | **building** | `~/toolchain` inside the `brian` Lima VM; not yet verified |
+| `riscv64-linux-gnu-gcc` | not used | the musl-cross-make toolchain is the Linux build toolchain |
+| Linux rv64ima/lp64 musl toolchain | **GCC 9.4.0**, installed | `~/toolchain` in the `brian` Lima VM; static userspace smoke passes |
 
 **Toolchain nuance:** `riscv64-elf-gcc` is a bare-metal toolchain. Its multilib
 list contains `rv64imac/lp64` and `rv64imafdc/lp64d`, not `rv64ima/lp64`. It is
@@ -126,11 +126,11 @@ failing tests. A 4 GiB VM alongside Verilator is safer than a large VM.
 
 These answers are binding. `docs/06-open-questions.md` keeps the original
 question framing; this table is authoritative. ADRs 0002-0008 are written and
-accepted; M0 still needs its environment checks and report.
+accepted; M0 gates and the report are complete and awaiting user review.
 
 | Q | Answer | Implication / action |
 |---|---|---|
-| Q-01 | May use **Colima and Lima, not Docker**; `riscv64-elf-*` toolchain is already installed via Homebrew; may install Spike via brew or source; may install other packages; network downloads allowed; preserve disk. | Earlier check used the wrong prefix (`riscv64-unknown-elf-*`). Use `riscv64-elf-*`. Prefer a small Lima Linux VM (no Docker) for kernel/BusyBox/musl; bare-metal GCC is already available. **Homebrew's `spike` formula is the LEGO SPIKE cask, not RISC-V Spike**; the real Spike was built from a shallow source clone. Keep disk use low. |
+| Q-01 | May use **Colima and Lima, not Docker**; `riscv64-elf-*` toolchain is already installed via Homebrew; may install Spike via brew or source; may install other packages; network downloads allowed; preserve disk. | Completed: bare-metal GCC, real Spike, Lima VM, and a musl-cross-make Linux `rv64ima`/`lp64` toolchain are installed. **Homebrew's `spike` formula is the LEGO SPIKE cask**; real Spike is a shallow source build. Keep disk use low. |
 | Q-02 | Use **Solderpad Hardware License 2.1**; **no `brian_` module prefix**; module names unprefixed (unique). | `LICENSE` and `LICENSE-APACHE` are present; `third_party/THIRD_PARTY.md` is the manifest. Choose unique module names without a prefix. |
 | Q-03 | Default: **simulation-first**, lint gate, optional Yosys synthesis smoke check when available. | No FPGA/ASIC timing or PPA gate; no Yosys requirement for M0. |
 | Q-04 | Default: **8250 UART + PLIC console**, minimal SBI. | Do not make an SBI console a boot dependency; SBI DBCN optional. |
@@ -213,57 +213,33 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 M7 is optional. Do not skip gates or mark a milestone passed without the exact
 commands and raw logs under `docs/reports/mN/`.
 
-## 7. Immediate next actions (M0)
+## 7. M0 complete; next actions
 
-Do these in order. Stop at the M0 gate and report; do not begin M1 RTL before
-M0 is accepted.
+**M0 is complete; stop for user review. Do not start M1 RTL before approval.**
 
-1. **Environment**
-   - **Done:** real Spike 1.1.1-dev built from a shallow source clone and
-     installed at `/opt/homebrew/bin/spike`; a bare-metal ELF executes and HTIF
-     exits. Homebrew's `spike` cask is LEGO SPIKE, not this tool.
-   - **Done:** Lima 2.3.0 with Debian 13 aarch64 VM `brian` (2 CPUs, 4 GiB,
-     20 GiB disk). No Docker.
-   - **In progress:** musl-cross-make `riscv64-linux-musl` toolchain with
-     `--with-arch=rv64ima --with-abi=lp64` in `~/toolchain` in the VM. GCC
-     9.4's default config rejected `_zicsr_zifencei`; the rebuild uses plain
-     `rv64ima`. Prove the ABI with `readelf` and compile a static userspace
-     hello. This is the biggest open technical risk (R-01).
-   - Verify `riscv64-elf-gcc -march=rv64ima -mabi=lp64 -nostdlib` output with
-     `objdump`: no compressed instructions and no FP. Do not link its libc
-     blindly.
-   - `dtc` and QEMU system-riscv64 are already present. Yosys is optional
-     (Q-03). QEMU user-mode is optional but useful in the VM.
-   - Record every command/version with `scripts/bootstrap.sh --check`
-     (already present) and in the M0 report.
+Completed M0 items:
 
-2. **License and naming**
-   - **Done:** Solderpad 2.1 `LICENSE` plus `LICENSE-APACHE`, and
-     `third_party/THIRD_PARTY.md` are in the repository.
-   - Unprefixed, unique module names are the rule (Q-02).
+1. **Environment (done)**
+   - Spike 1.1.1-dev built from shallow source; bare-metal ELF executes and
+     HTIF exits (`make spike-smoke`).
+   - Lima 2.3.0 Debian 13 aarch64 VM, 2 CPUs, 4 GiB, 20 GiB, no Docker.
+   - musl-cross-make Linux `rv64ima`/`lp64` toolchain, GCC 9.4.0, installed in
+     `~/toolchain`; static userspace smoke passes (`make linux-toolchain-smoke`).
+   - `make bootstrap-check` passes; `make env-report` records versions.
+2. **License and naming (done):** Solderpad 2.1 + Apache base, third-party
+   manifest, unprefixed module names.
+3. **Decisions (done):** ADRs 0001-0008 accepted; docs/06 resolved; README,
+   risks, milestones, ADR index updated.
+4. **Scaffolding (done):** Makefile/scripts, style guide, module template,
+   verification plan, test catalog, traceability, CI skeleton, behavioral
+   memory/UART/finisher models, non-pipeline toy harness.
+5. **M0 report (done):** `docs/reports/m0/README.md` and raw logs. The report
+   is awaiting user review.
 
-3. **Ratify decisions**
-   - **Done:** ADRs 0002-0008 are accepted; `docs/06` is resolved; README,
-     risks, milestones, and the ADR index are updated.
-   - The architecture doc remains marked provisional until the M0 report is
-     accepted; do not silently rewrite its contract.
-
-4. **Scaffolding**
-   - Makefile and scripts for `env-report`, `lint`, `test-unit`, `test-isa`,
-     `test-soc`, `test-linux`, `run-hello`, `run-linux`, `spike-diff`.
-   - Style guide, module README template, verification plan, test catalog,
-     ISA support matrix, memory map, CSR map, trap/interrupt table,
-     traceability matrix, CI skeleton (lint/unit now; ISA/Linux later).
-   - Behavioral memory (sparse, error response), UART (THR/LSR/IER/LCR/MCR/
-     SCR), test finisher, and a toy non-pipeline top. CLINT/PLIC are M2.
-   - `make lint` must be zero-warning; `make test-unit` must self-check the
-     models and toy transcript.
-   - **No pipeline RTL in M0.**
-
-5. **M0 report**
-   - Save exact commands, versions, raw logs, and results under
-     `docs/reports/m0/`; commit locally; do not push.
-   - Ask the user to review the M0 gate before starting M1.
+Next milestone (after approval): M1 in-order RV64I bring-up. Build only the
+2-wide-fetch, 1-wide-backend reference core, boot ROM, UART hello, commit trace,
+Spike runner/diff, and the pinned ISA tests. Do not start until the user
+reviews M0.
 
 ## 8. Operating rules
 
@@ -319,9 +295,9 @@ See [docs/04-risks.md](docs/04-risks.md) for the full register. Highest:
 - [ ] Do not push; commit locally and report.
 - [ ] Verify the environment with the commands in section 3/7 before installing
       anything; report versions and disk use.
-- [ ] Start with M0 only; no pipeline RTL.
+- [ ] M0 gate has passed; review `docs/reports/m0/README.md`.
 - [ ] Preserve the fixed 2-wide fetch and the learning-first rules.
-- [ ] When M0 is complete, write the report, commit, and stop for user review.
+- [ ] Do not start M1 RTL until the user reviews M0.
 
 ## 11. Useful commands
 
