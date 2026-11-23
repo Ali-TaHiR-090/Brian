@@ -8,11 +8,13 @@ modified by a human. That constrains the design as much as the ISA does.
 
 ## Status
 
-**M0 gate passed; awaiting user review. No CPU/pipeline RTL has been written.
-The only simulation is the non-pipeline M0 toy smoke harness.** The planning
-baseline is commit `0ba0359`; M0 evidence is in local commits. See the
-[M0 report](docs/reports/m0/README.md). M1 has not started. Milestone gates
-and evidence rules are defined in [docs/03-milestones.md](docs/03-milestones.md).
+**M0 accepted. M1 is in progress and is not yet accepted.** The in-order
+RV64I reference core boots hello, passes all 54 pinned `rv64ui` tests, and
+matches Spike on all 54 commit traces. Selected `riscv-arch-test` cases and
+module-level unit benches remain open. See the
+[M1 report](docs/reports/m1/README.md); M0 evidence is in
+[docs/reports/m0/README.md](docs/reports/m0/README.md). Milestone gates and
+evidence rules are in [docs/03-milestones.md](docs/03-milestones.md).
 
 Start here for a cold handoff: [AGENTS.md](AGENTS.md).
 
@@ -63,6 +65,7 @@ the LEGO SPIKE cask, not the RISC-V ISA simulator. See the
 | [docs/05-repository-and-docs.md](docs/05-repository-and-docs.md) | Proposed tree, conventions, CI, documentation rules |
 | [docs/06-open-questions.md](docs/06-open-questions.md) | Resolved pre-M0 questions and answers |
 | [docs/reports/m0/README.md](docs/reports/m0/README.md) | M0 gate evidence and logs |
+| [docs/reports/m1/README.md](docs/reports/m1/README.md) | M1 in-order core evidence and open items |
 | [docs/07-verification-plan.md](docs/07-verification-plan.md) | Verification levels, golden models, evidence rules |
 | [docs/08-style-guide.md](docs/08-style-guide.md) | RTL/repository style rules |
 | [docs/adr/](docs/adr/) | Architecture Decision Records (0001-0008 accepted) |

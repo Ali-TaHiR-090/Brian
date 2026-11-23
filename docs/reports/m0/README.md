@@ -1,8 +1,8 @@
 # M0 report — Contracts, DSE, and scaffolding
 
-**Status: PASSED (gate executed; user review pending).** M1 has not started.
-No CPU/pipeline RTL has been written; the only simulation is the non-pipeline
-toy smoke.
+**Status: PASSED and accepted by the user on 2026-11-22; M1 authorized.**
+At the time of this report no CPU/pipeline RTL existed; the only simulation was
+the non-pipeline toy smoke.
 
 - Date: 2026-11-22
 - Planning baseline: `0ba0359`

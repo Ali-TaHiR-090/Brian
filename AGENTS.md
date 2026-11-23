@@ -9,9 +9,11 @@
   `origin/main` currently tracks. M0 scaffolding (license, ADRs, scripts,
   non-pipeline models) is in local commits ahead of `origin/main` (see
   `git log`).
-- **Phase:** M0 gate passed 2026-11-22; awaiting user review. No CPU/pipeline
-  RTL. M1 has not started. The M0 non-pipeline smoke and all environment gates
-  are logged in `docs/reports/m0/`.
+- **Phase:** M0 accepted. M1 is in progress and not accepted. The in-order
+  RV64I reference core boots hello, passes 54/54 pinned `rv64ui` tests, and
+  matches Spike on 54/54 commit traces. Selected `riscv-arch-test` cases and
+  module-level unit benches are open. The M1 report is
+  `docs/reports/m1/README.md`.
 - **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
@@ -80,14 +82,18 @@ What exists:
   memory/UART/finisher models, and the non-pipeline `verif/toy` smoke harness.
 - `docs/reports/m0/` with the M0 report, raw logs, source hashes, and toolchain
   build notes. All M0 gate commands pass.
+- M1 in-order core RTL (`rtl/in_order/`), boot ROM, M1 SoC (`verif/soc/`),
+  hello firmware, ELF loader, commit trace, ISA runner, and
+  `docs/reports/m1/` evidence. `make run-hello` and `make test-isa` pass
+  (54/54 tests, 54/54 Spike trace matches).
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
-  tracks. M0 work is in local commits ahead of `origin/main` (see `git log`).
+  tracks. M0/M1 work is in local commits ahead of `origin/main` (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
-What does not exist yet: CPU/pipeline RTL, CLINT/PLIC behavioral models (M2),
-full Spike ISA runner/commit diff, xv6/Linux images, M1. The only simulation is
-the M0 non-pipeline toy smoke; no CPU RTL has been simulated.
+What does not exist yet: selected `riscv-arch-test` ELFs, module-level M1 unit
+benches, privilege/MMU/A (M2/M3), CLINT/PLIC behavioral models (M2), xv6/Linux
+images, and the OoO backend. M1 is not accepted.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
 after installing build tools, Spike, Lima, and the VM):
@@ -203,7 +209,7 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 | Milestone | Must produce | Pass means |
 |---|---|---|
 | M0 | Docs/ADRs, license, toolchain/env check, lint/unit harness, behavioral memory/UART/finisher models, toy non-pipeline top | `make lint` zero warnings; `make test-unit` passes; environment check passes; **no pipeline RTL**; report with logs. CLINT/PLIC are M2 |
-| M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; pinned riscv-tests + selected riscv-arch-test pass; zero Spike mismatches |
+| M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; pinned riscv-tests pass; selected riscv-arch-test pending; unit benches pending; zero Spike mismatches on riscv-tests |
 | M2 | M/S/U, CSRs, traps, PMP, CLINT, PLIC, UART IRQ, minimal SBI, firmware | Directed tests pass; timer/UART interrupts; SBI works; no hangs |
 | M3 | Sv39/PTW/TLB, A extension, fences, misaligned traps, xv6 | MMU/atomic/fence tests; xv6 shell and scripted command; QEMU comparison |
 | M4 | Linux Image, DTB, BusyBox initramfs, firmware, build/run scripts | Kernel banner to BusyBox shell; `uname -a`, `cat /proc/cpuinfo`, `poweroff`; QEMU control; boot budget |
@@ -233,13 +239,18 @@ Completed M0 items:
 4. **Scaffolding (done):** Makefile/scripts, style guide, module template,
    verification plan, test catalog, traceability, CI skeleton, behavioral
    memory/UART/finisher models, non-pipeline toy harness.
-5. **M0 report (done):** `docs/reports/m0/README.md` and raw logs. The report
-   is awaiting user review.
+5. **M0 report (done):** `docs/reports/m0/README.md` and raw logs. The user
+   reviewed and accepted M0 on 2026-11-22; M1 was authorized.
 
-Next milestone (after approval): M1 in-order RV64I bring-up. Build only the
-2-wide-fetch, 1-wide-backend reference core, boot ROM, UART hello, commit trace,
-Spike runner/diff, and the pinned ISA tests. Do not start until the user
-reviews M0.
+**M1 current state:** the 2-wide-fetch, 1-wide-backend reference core, boot
+ROM, hello, commit trace, ELF loader, and pinned `rv64ui` suite pass. Remaining
+items before acceptance:
+
+- selected `riscv-arch-test` cases: ACT4 needs mise/uv, Ruby/UDB, and Sail,
+  none installed; user must approve installing or deferring;
+- module-level unit benches for ALU/decoder/regfile/branch/FIB/fetch alignment.
+
+Do not start M2 until M1 is accepted.
 
 ## 8. Operating rules
 

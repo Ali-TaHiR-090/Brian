@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff clean help
 
 all: lint test-unit
 
@@ -39,6 +39,18 @@ linux-toolchain-smoke:
 m0-gate: lint test-unit spike-smoke linux-toolchain-smoke bootstrap-check
 	@printf 'M0 environment/code gates completed; review the M0 report.\n'
 
+m1-sim:
+	@scripts/build_m1.sh
+
+run-hello:
+	@scripts/run_hello.sh
+
+test-isa: m1-sim
+	@scripts/run_isa.sh
+
+spike-diff: test-isa
+	@printf 'Spike diff completed by test-isa.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -52,4 +64,8 @@ help:
 		'make spike-smoke      Compile/run a bare-metal ELF on Spike' \
 		'make linux-toolchain-smoke  Build/run a static rv64ima/lp64 hello in the VM' \
 		'make m0-gate          Run lint, smoke, Spike, VM toolchain, env checks' \
+		'make m1-sim           Build the M1 in-order simulator' \
+		'make run-hello        Build/run the M1 UART hello' \
+		'make test-isa         Build/run RV64I tests and Spike trace diff' \
+		'make spike-diff       Alias for test-isa' \
 		'make clean            Remove generated build output'

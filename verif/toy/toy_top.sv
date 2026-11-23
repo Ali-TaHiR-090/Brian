@@ -13,6 +13,9 @@ module toy_top (
 
   import core_pkg::*;
 
+  localparam int unsigned TOY_MEM_BYTES = 4096;
+  localparam logic [63:0] TOY_RAM_END = RAM_BASE + 64'h1000;
+
   logic ctrl_req_valid;
   logic ctrl_req_write;
   logic [63:0] ctrl_req_addr;
@@ -42,7 +45,7 @@ module toy_top (
   logic ctrl_pass;
 
   assign mem_sel  = (ctrl_req_addr >= RAM_BASE) &&
-                    (ctrl_req_addr < RAM_END);
+                    (ctrl_req_addr < TOY_RAM_END);
   assign uart_sel = (ctrl_req_addr >= UART_BASE) &&
                     (ctrl_req_addr <= (UART_BASE + 64'h7));
   assign fin_sel  = (ctrl_req_addr >= FINISHER_BASE) &&

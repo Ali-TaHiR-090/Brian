@@ -10,3 +10,17 @@ verilator --lint-only -Wall -Iinclude --top-module toy_top \
   verif/models/finisher_model.sv \
   verif/toy/toy_controller.sv \
   verif/toy/toy_top.sv
+
+verilator --lint-only -Wall -Iinclude --top-module m1_soc \
+  include/core_pkg.sv \
+  rtl/in_order/decoder.sv \
+  rtl/in_order/alu.sv \
+  rtl/in_order/regfile.sv \
+  rtl/in_order/csr_file.sv \
+  rtl/in_order/fetch_unit.sv \
+  rtl/in_order/core_m1.sv \
+  rtl/platform/boot_rom.sv \
+  verif/models/mem_model_dual.sv \
+  verif/models/uart_model.sv \
+  verif/models/finisher_model.sv \
+  verif/soc/m1_soc.sv
