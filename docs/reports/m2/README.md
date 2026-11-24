@@ -8,6 +8,7 @@ reviews this report and its logs.
 - Owner: Ali Tahir
 - Entry baseline: M1 accepted under ADR 0009; last accepted code commit
   `4bda374` (M1 acceptance + M2 platform models)
+- M2 implementation/evidence commit: `6f94006`
 - M2 design record: [ADR 0010](../../adr/0010-m2-reference-privilege-mechanics.md)
 - Test sources:
   - riscv-tests commit `3df703cd52d5f0d8224e3c50bf03c6cb70efff98`
