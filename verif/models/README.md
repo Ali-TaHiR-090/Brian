@@ -42,9 +42,33 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
 - Tests: toy top requires `pass_o` and the expected UART transcript; lint.
 - Limitations: M0 model only; the eventual platform finisher is separate.
 
+## clint_model (M2)
+
+- Purpose: one-hart CLINT behavior: `msip`, `mtimecmp`, `mtime`, with
+  `mtip_o`/`msip_o` outputs.
+- Timing: mtime increments every core clock; reads are combinational; writes
+  are synchronous; mtimecmp resets to all ones.
+- Test: `make test-platform` checks mtime, MTIP after programming mtimecmp,
+  and MSIP set/clear.
+- Limitation: simulation timebase only; no real-time pacing.
+
+## plic_model (M2)
+
+- Purpose: 31-source PLIC with M and S contexts for one hart; source 10 is
+  reserved for UART0. Priority/enable/threshold/claim/complete registers,
+  pending gateway, and M/S external-interrupt outputs.
+- Timing: reads are combinational; claim reads and completes have their
+  effects at the next clock edge.
+- Test: `make test-platform` programs source 10, observes SEIP, claims source
+  10, and completes it.
+- Limitation: priority selection scans sources in index order; with the
+  UART-only platform this is sufficient. A multi-source priority selector is
+  future work.
+
 ## Test command
 
 ```text
 make lint
 make test-unit
+make test-platform
 ```

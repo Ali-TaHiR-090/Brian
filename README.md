@@ -8,11 +8,12 @@ modified by a human. That constrains the design as much as the ISA does.
 
 ## Status
 
-**M0 accepted. M1 is in progress and is not yet accepted.** The in-order
-RV64I reference core boots hello, passes all 54 pinned `rv64ui` tests, and
-matches Spike on all 54 commit traces. Selected `riscv-arch-test` cases and
-module-level unit benches remain open. See the
-[M1 report](docs/reports/m1/README.md); M0 evidence is in
+**M0 and M1 accepted. M2 is in progress.** The in-order RV64I reference core
+boots hello, passes all 54 pinned `rv64ui` tests, and matches Spike on all 54
+commit traces. ACT4 and separate unit benches are waived by
+[ADR 0009](docs/adr/0009-m1-acceptance-scope.md); M1 was accepted 2026-11-24.
+M2 is adding privilege, traps, PMP, CLINT/PLIC interrupts, and minimal SBI.
+See the [M1 report](docs/reports/m1/README.md); M0 evidence is in
 [docs/reports/m0/README.md](docs/reports/m0/README.md). Milestone gates and
 evidence rules are in [docs/03-milestones.md](docs/03-milestones.md).
 

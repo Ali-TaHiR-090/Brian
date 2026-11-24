@@ -14,6 +14,8 @@ corresponding milestone report. This catalog is the index, not the evidence.
 | M1-ALIGN | unit | M1 | Fetch alignment at PC offsets 0/4 mod 8 | TBD | Correct 1/2-instruction delivery |
 | M1-HELLO | soc | M1 | Bare-metal UART hello | `make run-hello` | Exact transcript, exit 0 |
 | M1-ISA-I | ISA | M1 | Pinned RV64I riscv-tests + selected riscv-arch-test | `make test-isa` | All pass, zero Spike mismatches |
+| M2-CLINT | unit | M2 | CLINT mtime/mtimecmp/msip behavior | `make test-platform` | MTIP/MSIP checks pass |
+| M2-PLIC | unit | M2 | PLIC source 10 claim/complete | `make test-platform` | SEIP/claim 10/complete pass |
 | M2-PRIV | ISA | M2 | M/S/U, CSR, delegation, PMP, traps | TBD | Directed tests pass |
 | M2-TIMER | soc | M2 | CLINT timer to trap handler | TBD | Expected interrupt count |
 | M2-UART-IRQ | soc | M2 | UART RX through PLIC | TBD | Expected transcript and claim/complete |

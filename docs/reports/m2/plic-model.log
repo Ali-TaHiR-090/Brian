@@ -1,0 +1,3 @@
+PLIC dbg priority=1 enable=0x400 threshold=0 pending=0x400
+PLIC seip=1 claim=10 cleared=1
+PASS: PLIC model

@@ -24,3 +24,9 @@ verilator --lint-only -Wall -Iinclude --top-module m1_soc \
   verif/models/uart_model.sv \
   verif/models/finisher_model.sv \
   verif/soc/m1_soc.sv
+
+verilator --lint-only -Wall -Iinclude --top-module clint_model \
+  verif/models/clint_model.sv
+
+verilator --lint-only -Wall -Iinclude --top-module plic_model \
+  verif/models/plic_model.sv

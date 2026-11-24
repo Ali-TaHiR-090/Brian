@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform clean help
 
 all: lint test-unit
 
@@ -51,6 +51,9 @@ test-isa: m1-sim
 spike-diff: test-isa
 	@printf 'Spike diff completed by test-isa.\n'
 
+test-platform:
+	@scripts/test_platform.sh
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -68,4 +71,5 @@ help:
 		'make run-hello        Build/run the M1 UART hello' \
 		'make test-isa         Build/run RV64I tests and Spike trace diff' \
 		'make spike-diff       Alias for test-isa' \
+		'make test-platform    M2 CLINT/PLIC model smoke tests' \
 		'make clean            Remove generated build output'

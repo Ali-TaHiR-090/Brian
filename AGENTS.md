@@ -9,11 +9,10 @@
   `origin/main` currently tracks. M0 scaffolding (license, ADRs, scripts,
   non-pipeline models) is in local commits ahead of `origin/main` (see
   `git log`).
-- **Phase:** M0 accepted. M1 is in progress and not accepted. The in-order
-  RV64I reference core boots hello, passes 54/54 pinned `rv64ui` tests, and
-  matches Spike on 54/54 commit traces. Selected `riscv-arch-test` cases and
-  module-level unit benches are open. The M1 report is
-  `docs/reports/m1/README.md`.
+- **Phase:** M0 accepted; M1 accepted 2026-11-24 under ADR 0009 (ACT4 and
+  separate unit benches waived by the user; Spike diff is the functional
+  gate). M2 is now active. The in-order RV64I reference core boots hello,
+  passes 54/54 pinned `rv64ui` tests, and matches Spike on 54/54 commit traces.
 - **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
@@ -86,14 +85,17 @@ What exists:
   hello firmware, ELF loader, commit trace, ISA runner, and
   `docs/reports/m1/` evidence. `make run-hello` and `make test-isa` pass
   (54/54 tests, 54/54 Spike trace matches).
+- M2 platform models: `clint_model` and `plic_model` with directed smoke
+  tests (`make test-platform`); see `docs/reports/m2/`.
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
   tracks. M0/M1 work is in local commits ahead of `origin/main` (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
-What does not exist yet: selected `riscv-arch-test` ELFs, module-level M1 unit
-benches, privilege/MMU/A (M2/M3), CLINT/PLIC behavioral models (M2), xv6/Linux
-images, and the OoO backend. M1 is not accepted.
+What does not exist yet: M2 privilege/trap implementation, PMP enforcement,
+UART RX/IRQ integration, core interrupt wiring, minimal SBI/firmware, selected
+riscv-arch-test (waived), module-level M1 unit benches (waived), MMU/A
+(M3), xv6/Linux images, and the OoO backend. M1 is accepted under ADR 0009.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
 after installing build tools, Spike, Lima, and the VM):
@@ -209,7 +211,7 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 | Milestone | Must produce | Pass means |
 |---|---|---|
 | M0 | Docs/ADRs, license, toolchain/env check, lint/unit harness, behavioral memory/UART/finisher models, toy non-pipeline top | `make lint` zero warnings; `make test-unit` passes; environment check passes; **no pipeline RTL**; report with logs. CLINT/PLIC are M2 |
-| M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; pinned riscv-tests pass; selected riscv-arch-test pending; unit benches pending; zero Spike mismatches on riscv-tests |
+| M1 | In-order RV64I, boot ROM, UART hello, commit trace, Spike diff | Exact hello; 54/54 riscv-tests; zero Spike mismatches; ACT4/unit benches waived by ADR 0009 (accepted) |
 | M2 | M/S/U, CSRs, traps, PMP, CLINT, PLIC, UART IRQ, minimal SBI, firmware | Directed tests pass; timer/UART interrupts; SBI works; no hangs |
 | M3 | Sv39/PTW/TLB, A extension, fences, misaligned traps, xv6 | MMU/atomic/fence tests; xv6 shell and scripted command; QEMU comparison |
 | M4 | Linux Image, DTB, BusyBox initramfs, firmware, build/run scripts | Kernel banner to BusyBox shell; `uname -a`, `cat /proc/cpuinfo`, `poweroff`; QEMU control; boot budget |
@@ -242,15 +244,24 @@ Completed M0 items:
 5. **M0 report (done):** `docs/reports/m0/README.md` and raw logs. The user
    reviewed and accepted M0 on 2026-11-22; M1 was authorized.
 
-**M1 current state:** the 2-wide-fetch, 1-wide-backend reference core, boot
-ROM, hello, commit trace, ELF loader, and pinned `rv64ui` suite pass. Remaining
-items before acceptance:
+**M1 accepted (ADR 0009). M2 is active.** M2 progress: CLINT and PLIC
+behavioral models and their `make test-platform` smoke tests pass. M2
+sequence:
 
-- selected `riscv-arch-test` cases: ACT4 needs mise/uv, Ruby/UDB, and Sail,
-  none installed; user must approve installing or deferring;
-- module-level unit benches for ALU/decoder/regfile/branch/FIB/fetch alignment.
+1. Refactor the reference core for privilege/trap precision: commit-stage
+   stores and system effects, M/S/U state, proper CSR access checks,
+   delegation, MRET/SRET, interrupts, and PMP enforcement. The existing M1
+   ISA suite must remain green.
+2. Add CLINT and PLIC behavioral models, UART RX/IRQ, timer and external
+   interrupt wiring.
+3. Build the minimal M-mode firmware/SBI (BASE/TIME/IPI/SRST; UART console)
+   and an S-mode test payload.
+4. Add directed M2 tests for modes, CSRs, traps, PMP, timer, UART IRQ, and
+   SBI; run the M1 regression suite; write the M2 report and stop for review.
 
-Do not start M2 until M1 is accepted.
+Do not start M3 until M2 is accepted. The M1 unit-bench/ACT4 waiver does not
+change the evidence rules for M2: every new mechanism needs directed tests
+and logs.
 
 ## 8. Operating rules
 

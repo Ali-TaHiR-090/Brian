@@ -1,14 +1,16 @@
 # M1 report — In-order RV64I bring-up core
 
-**Status: PARTIAL — NOT YET ACCEPTED.** The in-order core, hello, the full
-pinned RV64I riscv-tests suite, and the Spike commit diff pass. Two M1
-acceptance items remain open:
+**Status: ACCEPTED 2026-11-24 with the exceptions in ADR 0009.** The in-order
+core, hello, the full pinned RV64I riscv-tests suite, and the Spike commit
+diff pass. The user explicitly waived:
 
 1. selected `riscv-arch-test` cases — the ACT4 framework needs mise/uv,
    Ruby/UDB, and Sail; none are installed;
-2. module-level unit benches for ALU/decoder/regfile/branch/FIB/fetch
-   alignment — the ISA suite covers these behaviors, but the M1 unit-test
-   gate is not yet separately implemented.
+2. module-level unit benches — the ISA suite and Spike diff are the chosen M1
+   functional gate.
+
+No architectural-certification or per-module coverage claim is made. See
+[ADR 0009](../adr/0009-m1-acceptance-scope.md).
 
 - Date: 2026-11-23
 - Code baseline before M1: `6e131a3` (M0 evidence)
@@ -30,8 +32,8 @@ acceptance items remain open:
 | Trace detail | 54 `TRACE_MATCH` results | [trace-diff-summary.log](trace-diff-summary.log) |
 | Test revisions | pinned | [revisions.txt](revisions.txt) |
 | Test manifest | 54 RV64I tests | [manifest.txt](manifest.txt) |
-| Selected riscv-arch-test | **PENDING** — ACT4 toolchain absent | — |
-| Module unit benches | **PENDING** — see section 6 | — |
+| Selected riscv-arch-test | **WAIVED by user** — ACT4 toolchain absent (ADR 0009) | — |
+| Module unit benches | **WAIVED by user** — ISA + Spike diff accepted (ADR 0009) | — |
 
 The trace diff compares PC, instruction bits, destination/value when Spike
 logs one, and committed memory effect. Boot-ROM PCs below `0x80000000` are
@@ -90,12 +92,10 @@ and Spike comparison before the OoO backend. The full `rv64ui` suite and trace
 diff exercise all RV64I instruction classes, branches, loads/stores, CSR setup,
 traps used by the test environment, and self-modifying `fence.i` code.
 
-## 6. Remaining M1 work before acceptance
+## 6. Acceptance record
 
-1. Decide whether to install the ACT4 prerequisites and generate a selected
-   RV64I `riscv-arch-test` set, or record a user-approved deferral.
-2. Add module-level unit benches for ALU, decoder, regfile, branch unit, FIB,
-   and explicit fetch alignment at PC offsets 0 and 4 mod 8.
-3. Rerun the M1 gate and update this report; then request review.
+The user reviewed the M1 report and directed on 2026-11-24 that ACT4 and
+separate unit benches be skipped, relying on the Spike diff as the functional
+gate. M1 is accepted under ADR 0009. M2 is the active milestone.
 
-Do not start M2 until M1 is accepted.
+Risks and mitigations for the waived coverage are recorded in ADR 0009.

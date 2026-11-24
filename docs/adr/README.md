@@ -31,6 +31,7 @@ The DSE outline maps each axis to an ADR. The user settled the choices on
 | 0006 | ROB/PRF/queue sizing and CSR/atomic commit policy | Accepted 2026-11-22 |
 | 0007 | Branch prediction staging (none through M5; BTB/BHT/RAS in M6) | Accepted 2026-11-22 |
 | 0008 | Cache staging (none through M5; I then I+D write-through in M6) | Accepted 2026-11-22 |
+| 0009 | M1 acceptance without ACT4 or separate unit benches | Accepted 2026-11-24 |
 
 The numbering in the DSE table is indicative. If a decision splits or merges,
 the DSE and this index are updated together; existing ADR numbers never move.
@@ -45,3 +46,4 @@ the DSE and this index are updated together; existing ADR numbers never move.
 - [0006 — Sizes and commit-stage system operations](0006-sizes-and-commit-stage-system-ops.md)
 - [0007 — Prediction staging](0007-branch-prediction-staging.md)
 - [0008 — Cache staging](0008-cache-staging.md)
+- [0009 — M1 acceptance scope](0009-m1-acceptance-scope.md)
