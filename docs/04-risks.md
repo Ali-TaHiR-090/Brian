@@ -1,7 +1,8 @@
 # 04 — Technical risks and retirement plans
 
-**Status: PLANNED.** These are risks, not findings. The only observed facts are
-the host environment checks in README and section R-01.
+**Status: LIVING.** M0/M1 are accepted and M2 gates pass pending review; the
+register remains active for M3-M6. Observed facts and retirement evidence are
+in the milestone reports under `docs/reports/`.
 
 Scoring: Likelihood and impact are H/M/L judgments. "Retirement" means a
 concrete action whose result can be shown in a milestone report. Residual risk

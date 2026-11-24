@@ -11,8 +11,10 @@
   `git log`).
 - **Phase:** M0 accepted; M1 accepted 2026-11-24 under ADR 0009 (ACT4 and
   separate unit benches waived by the user; Spike diff is the functional
-  gate). M2 is now active. The in-order RV64I reference core boots hello,
-  passes 54/54 pinned `rv64ui` tests, and matches Spike on 54/54 commit traces.
+  gate). M2 gates are complete and awaiting user review; M3 has not started.
+  The M2 in-order reference boots firmware into S-mode, passes 7/7 directed
+  tests, 13/13 RV64M tests with Spike trace matches, and keeps the 54/54 M1
+  regression green. See `docs/reports/m2/README.md` and ADR 0010.
 - **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
@@ -74,28 +76,34 @@ architecture section 10.
 What exists:
 
 - `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, `LICENSE-APACHE`,
-  `docs/` (design docs, ADRs 0001-0008, verification plan, style guide,
+  `docs/` (design docs, ADRs 0001-0010, verification plan, style guide,
   preserved brief).
 - `Makefile`, `scripts/` (`bootstrap`, `env_report`, `lint`, `run_unit`,
-  `spike_smoke`, `linux_toolchain_smoke`), `include/core_pkg.sv`, behavioral
-  memory/UART/finisher models, and the non-pipeline `verif/toy` smoke harness.
+  `spike_smoke`, `linux_toolchain_smoke`, M1/M2 build and test runners),
+  `include/core_pkg.sv`, behavioral memory/UART/finisher/CLINT/PLIC models,
+  and the non-pipeline `verif/toy` smoke harness.
 - `docs/reports/m0/` with the M0 report, raw logs, source hashes, and toolchain
   build notes. All M0 gate commands pass.
 - M1 in-order core RTL (`rtl/in_order/`), boot ROM, M1 SoC (`verif/soc/`),
   hello firmware, ELF loader, commit trace, ISA runner, and
   `docs/reports/m1/` evidence. `make run-hello` and `make test-isa` pass
   (54/54 tests, 54/54 Spike trace matches).
-- M2 platform models: `clint_model` and `plic_model` with directed smoke
-  tests (`make test-platform`); see `docs/reports/m2/`.
+- M2 RTL: `core_m2`, `csr_m2`, `pmp`, `mdu`, M2 SoC (`verif/soc/m2_soc.sv`),
+  UART RX/IRQ, CLINT/PLIC integration, firmware/SBI (`sw/m2/`), directed
+  tests, and `docs/reports/m2/` evidence. `make test-m2`, `make test-um`, and
+  `make test-isa` pass; `make lint` is zero-warning. M2 design is recorded in
+  ADR 0010.
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
-  tracks. M0/M1 work is in local commits ahead of `origin/main` (see `git log`).
+  tracks. M0/M1/M2 work is in local commits ahead of `origin/main` (see
+  `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
-What does not exist yet: M2 privilege/trap implementation, PMP enforcement,
-UART RX/IRQ integration, core interrupt wiring, minimal SBI/firmware, selected
-riscv-arch-test (waived), module-level M1 unit benches (waived), MMU/A
-(M3), xv6/Linux images, and the OoO backend. M1 is accepted under ADR 0009.
+What does not exist yet: Sv39/MMU, A extension, xv6/Linux images (M3/M4),
+the OoO backend (M5), selected riscv-arch-test (waived), and module-level M1
+unit benches (waived). M2 has no MMU, atomics, caches, or final commit-stage
+system effects; see its report for the exact limitations. M1 is accepted under
+ADR 0009; M2 is awaiting review.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
 after installing build tools, Spike, Lima, and the VM):
@@ -221,47 +229,50 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 M7 is optional. Do not skip gates or mark a milestone passed without the exact
 commands and raw logs under `docs/reports/mN/`.
 
-## 7. M0 complete; next actions
+## 7. M0/M1 accepted; M2 complete pending review
 
-**M0 is complete; stop for user review. Do not start M1 RTL before approval.**
+**Do not start M3 until the user reviews and accepts M2.**
 
-Completed M0 items:
+Accepted and verified:
 
-1. **Environment (done)**
-   - Spike 1.1.1-dev built from shallow source; bare-metal ELF executes and
-     HTIF exits (`make spike-smoke`).
-   - Lima 2.3.0 Debian 13 aarch64 VM, 2 CPUs, 4 GiB, 20 GiB, no Docker.
-   - musl-cross-make Linux `rv64ima`/`lp64` toolchain, GCC 9.4.0, installed in
-     `~/toolchain`; static userspace smoke passes (`make linux-toolchain-smoke`).
-   - `make bootstrap-check` passes; `make env-report` records versions.
-2. **License and naming (done):** Solderpad 2.1 + Apache base, third-party
-   manifest, unprefixed module names.
-3. **Decisions (done):** ADRs 0001-0008 accepted; docs/06 resolved; README,
-   risks, milestones, ADR index updated.
-4. **Scaffolding (done):** Makefile/scripts, style guide, module template,
-   verification plan, test catalog, traceability, CI skeleton, behavioral
-   memory/UART/finisher models, non-pipeline toy harness.
-5. **M0 report (done):** `docs/reports/m0/README.md` and raw logs. The user
-   reviewed and accepted M0 on 2026-11-22; M1 was authorized.
+- **M0 (accepted 2026-11-22):** environment, license/naming, ADRs 0001-0008,
+  scaffolding, behavioral memory/UART/finisher, non-pipeline toy, reports.
+- **M1 (accepted 2026-11-24 under ADR 0009):** in-order RV64I core, boot ROM,
+  hello, ELF loader, commit trace, 54/54 `rv64ui`, 54/54 Spike trace matches.
+  ACT4 and separate unit benches are waived; the Spike diff is the functional
+  gate.
+- **M2 (gates complete 2026-11-24, awaiting review):**
+  `core_m2` + `csr_m2` + `pmp` + `mdu`, M/S/U privilege, precise traps,
+  delegation, CLINT/PLIC/UART interrupts, PMP with lock, RV64M, boot
+  firmware, and minimal SBI. Evidence:
+  `docs/reports/m2/README.md`, `directed.log`, `rv64um.log`,
+  `m1-regression.log`, `lint.log`. Design: ADR 0010.
 
-**M1 accepted (ADR 0009). M2 is active.** M2 progress: CLINT and PLIC
-behavioral models and their `make test-platform` smoke tests pass. M2
-sequence:
+Final M2 commands (all pass; logs committed):
 
-1. Refactor the reference core for privilege/trap precision: commit-stage
-   stores and system effects, M/S/U state, proper CSR access checks,
-   delegation, MRET/SRET, interrupts, and PMP enforcement. The existing M1
-   ISA suite must remain green.
-2. Add CLINT and PLIC behavioral models, UART RX/IRQ, timer and external
-   interrupt wiring.
-3. Build the minimal M-mode firmware/SBI (BASE/TIME/IPI/SRST; UART console)
-   and an S-mode test payload.
-4. Add directed M2 tests for modes, CSRs, traps, PMP, timer, UART IRQ, and
-   SBI; run the M1 regression suite; write the M2 report and stop for review.
+```text
+make lint
+make test-m2
+make test-um
+make test-isa
+make test-platform
+make run-hello
+make test-unit
+```
 
-Do not start M3 until M2 is accepted. The M1 unit-bench/ACT4 waiver does not
-change the evidence rules for M2: every new mechanism needs directed tests
-and logs.
+M2 limitations are listed in the report; the important ones for M3/M5 are:
+no MMU/atomics/caches, same-cycle platform timing, and EX/MEM (not final
+commit-stage) CSR/device effects. The M2 reference core is permitted to
+serialize these; the OoO core must follow ADR 0006.
+
+Next actions after M2 review:
+
+1. M3: Sv39 walker/TLB, A extension, fences, misaligned trap policy, xv6.
+2. Keep the M1 and M2 regression commands green at every step.
+3. Do not push; commit locally and report.
+
+The M1 unit-bench/ACT4 waiver does not change the evidence rules: every new
+mechanism needs directed tests and logs.
 
 ## 8. Operating rules
 
@@ -312,14 +323,15 @@ See [docs/04-risks.md](docs/04-risks.md) for the full register. Highest:
 ## 10. Handoff checklist
 
 - [ ] Read this file and the docs in section 1.
-- [ ] Confirm `git status` is clean and `git log` shows `0ba0359`.
+- [ ] Confirm `git status` is clean and inspect `git log` for the baseline.
 - [ ] Do not re-ask Q-01..Q-19; they are resolved in section 4.
 - [ ] Do not push; commit locally and report.
 - [ ] Verify the environment with the commands in section 3/7 before installing
       anything; report versions and disk use.
-- [ ] M0 gate has passed; review `docs/reports/m0/README.md`.
+- [ ] M0/M1 are accepted; review `docs/reports/m0/` and `docs/reports/m1/`.
+- [ ] M2 gates are complete; review `docs/reports/m2/README.md` and ADR 0010.
 - [ ] Preserve the fixed 2-wide fetch and the learning-first rules.
-- [ ] Do not start M1 RTL until the user reviews M0.
+- [ ] Do not start M3 until the user reviews M2.
 
 ## 11. Useful commands
 
@@ -332,6 +344,6 @@ riscv64-elf-gcc -print-multi-lib
 df -h .
 ```
 
-Remote: `git@github.com:Ali-TaHiR-090/Brian.git`. At handoff, `origin/main`
-is `0ba0359`; local `main` is ahead with the handoff commits. Do not push
-without explicit approval.
+Remote: `git@github.com:Ali-TaHiR-090/Brian.git`. `origin/main` is
+`0ba0359` unless the user has pushed since; local `main` is ahead with the
+M0/M1/M2 commits. Do not push without explicit approval.

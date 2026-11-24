@@ -196,6 +196,17 @@ module decoder (
             3'b101: dec_o.alu_op = ALU_SRA;
             default: dec_o.illegal = 1'b1;
           endcase
+        end else if (funct7 == 7'b0000001) begin
+          case (funct3)
+            3'b000: dec_o.mdu_op = MDU_MUL;
+            3'b001: dec_o.mdu_op = MDU_MULH;
+            3'b010: dec_o.mdu_op = MDU_MULHSU;
+            3'b011: dec_o.mdu_op = MDU_MULHU;
+            3'b100: dec_o.mdu_op = MDU_DIV;
+            3'b101: dec_o.mdu_op = MDU_DIVU;
+            3'b110: dec_o.mdu_op = MDU_REM;
+            3'b111: dec_o.mdu_op = MDU_REMU;
+          endcase
         end else begin
           dec_o.illegal = 1'b1;
         end
@@ -215,6 +226,15 @@ module decoder (
           case (funct3)
             3'b000: dec_o.alu_op = ALU_SUB;
             3'b101: dec_o.alu_op = ALU_SRA;
+            default: dec_o.illegal = 1'b1;
+          endcase
+        end else if (funct7 == 7'b0000001) begin
+          case (funct3)
+            3'b000: dec_o.mdu_op = MDU_MULW;
+            3'b100: dec_o.mdu_op = MDU_DIVW;
+            3'b101: dec_o.mdu_op = MDU_DIVUW;
+            3'b110: dec_o.mdu_op = MDU_REMW;
+            3'b111: dec_o.mdu_op = MDU_REMUW;
             default: dec_o.illegal = 1'b1;
           endcase
         end else begin

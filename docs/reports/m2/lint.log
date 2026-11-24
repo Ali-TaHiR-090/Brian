@@ -1,12 +1,15 @@
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
-- Verilator: Built from 0.158 MB sources in 8 modules, into 0.062 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.035 s (elab=0.011, cvt=0.012, bld=0.000); cpu 0.017 s on 1 threads; allocated 11.938 MB
+- Verilator: Built from 0.164 MB sources in 8 modules, into 0.067 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.030 s (elab=0.008, cvt=0.009, bld=0.000); cpu 0.019 s on 1 threads; allocated 12.125 MB
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
-- Verilator: Built from 0.513 MB sources in 14 modules, into 0.213 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.032 s (elab=0.004, cvt=0.017, bld=0.000); cpu 0.030 s on 1 threads; allocated 17.250 MB
+- Verilator: Built from 0.533 MB sources in 14 modules, into 0.222 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.035 s (elab=0.004, cvt=0.018, bld=0.000); cpu 0.033 s on 1 threads; allocated 17.672 MB
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
 - Verilator: Built from 0.036 MB sources in 3 modules, into 0.036 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.005 s (elab=0.000, cvt=0.002, bld=0.000); cpu 0.005 s on 1 threads; allocated 10.594 MB
+- Verilator: Walltime 0.008 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.007 s on 1 threads; allocated 10.531 MB
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
 - Verilator: Built from 0.038 MB sources in 3 modules, into 0.109 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.010 s (elab=0.001, cvt=0.006, bld=0.000); cpu 0.010 s on 1 threads; allocated 12.094 MB
+- Verilator: Walltime 0.018 s (elab=0.001, cvt=0.012, bld=0.000); cpu 0.013 s on 1 threads; allocated 12.125 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
+- Verilator: Built from 0.992 MB sources in 18 modules, into 1.202 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.119 s (elab=0.007, cvt=0.089, bld=0.000); cpu 0.118 s on 1 threads; allocated 46.750 MB

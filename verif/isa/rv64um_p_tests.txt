@@ -1,0 +1,13 @@
+mul
+mulh
+mulhsu
+mulhu
+div
+divu
+rem
+remu
+mulw
+divw
+divuw
+remw
+remuw

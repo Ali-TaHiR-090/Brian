@@ -1,9 +1,12 @@
 # 03 — Milestone plan and acceptance criteria
 
-**Status: PLANNED.** No milestone has been executed. Everything below defines
-what evidence will be required; it is not evidence. Commands shown are the
-intended gate commands. If a command does not exist yet, the milestone cannot
-pass.
+**Status: M0 and M1 ACCEPTED; M2 gates COMPLETE awaiting user review.**
+M3-M7 remain planned. The M0 evidence is in
+[docs/reports/m0/README.md](reports/m0/README.md), M1 in
+[docs/reports/m1/README.md](reports/m1/README.md), and M2 in
+[docs/reports/m2/README.md](reports/m2/README.md). Everything below defines
+what evidence will be required; a milestone is not passed without its exact
+commands and raw logs.
 
 ## 1. How a milestone passes
 

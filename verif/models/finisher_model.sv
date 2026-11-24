@@ -24,19 +24,18 @@ module finisher_model (
   logic hit;
   assign hit = (req_addr_i >= FINISHER_BASE) &&
                (req_addr_i <= (FINISHER_BASE + 64'h3));
+  assign resp_valid_o = req_valid_i && hit;
+  assign resp_error_o = req_valid_i && !hit;
+
+  always_comb begin
+    resp_rdata_o = 64'h0;
+  end
 
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
-      resp_valid_o <= 1'b0;
-      resp_rdata_o <= 64'h0;
-      resp_error_o <= 1'b0;
       pass_o <= 1'b0;
       fail_o <= 1'b0;
     end else begin
-      resp_valid_o <= req_valid_i;
-      resp_rdata_o <= 64'h0;
-      resp_error_o <= req_valid_i && !hit;
-
       if (req_valid_i && req_write_i && hit && (|req_wstrb_i)) begin
         pass_o <= (req_wdata_i == FINISHER_PASS);
         fail_o <= (req_wdata_i == FINISHER_FAIL);

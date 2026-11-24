@@ -1,6 +1,7 @@
-# ISA test harness (M1)
+# ISA test harness (M1/M2)
 
 The M1 manifest is `rv64ui_p_tests.txt`: 54 RV64I tests from riscv-tests.
+The M2 multiply/divide manifest is `rv64um_p_tests.txt`: 13 RV64M tests.
 
 Pinned sources (shallow, outside this repository per Q-19):
 
@@ -37,7 +38,10 @@ Notes:
 - The core trace stops at the first committed store to the ELF's `tohost`
   symbol. Spike's post-`tohost` loop is truncated by the comparator.
 - The p-tests enter U-mode after MRET; M1 does not model privilege and uses
-  ECALL cause 8 to match the test trap vector. Full privilege is M2.
+  ECALL cause 8 to match the test trap vector. M2 implements privilege
+  correctly and is exercised by the directed M2 tests instead.
+- M2 runs the RV64M tests on `core_m2` with the same comparator
+  (`make test-um`).
 
 `make test-isa` is the gate; transient ELFs/logs live under `build/isa/` and
 are not committed. The M1 report records the summary and revisions.

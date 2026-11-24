@@ -28,6 +28,23 @@ package core_pkg;
     BR_GEU = 3'd5
   } branch_op_t;
 
+  typedef enum logic [3:0] {
+    MDU_NONE  = 4'd0,
+    MDU_MUL   = 4'd1,
+    MDU_MULH  = 4'd2,
+    MDU_MULHSU= 4'd3,
+    MDU_MULHU = 4'd4,
+    MDU_DIV   = 4'd5,
+    MDU_DIVU  = 4'd6,
+    MDU_REM   = 4'd7,
+    MDU_REMU  = 4'd8,
+    MDU_MULW  = 4'd9,
+    MDU_DIVW  = 4'd10,
+    MDU_DIVUW = 4'd11,
+    MDU_REMW  = 4'd12,
+    MDU_REMUW = 4'd13
+  } mdu_op_t;
+
   typedef struct packed {
     logic [4:0] rs1;
     logic [4:0] rs2;
@@ -57,6 +74,7 @@ package core_pkg;
     logic fence_i;
     logic word_op;
     logic illegal;
+    mdu_op_t mdu_op;
   } decoded_t;
 
   typedef struct packed {

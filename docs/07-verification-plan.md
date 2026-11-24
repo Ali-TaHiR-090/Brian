@@ -1,8 +1,8 @@
 # 07 — Verification plan (M0 baseline)
 
-**Status: PROPOSED/INITIAL.** This is the M0 plan. It will grow at each
-milestone. No CPU RTL exists yet; the only executed test is the M0 non-pipeline
-toy smoke, recorded in the M0 report when the gate is run.
+**Status: LIVING; M0-M2 executed.** M0 and M1 gates are accepted, and the M2
+directed/platform/RV64M gates pass pending review. The plan grows at each
+milestone; M3 adds MMU/atomic/fence and xv6 coverage.
 
 ## 1. Principles
 
@@ -27,20 +27,17 @@ toy smoke, recorded in the M0 report when the gate is run.
 | Linux | End-to-end OS/userspace | Boot transcript, shell commands, QEMU control |
 | Performance | Counters and IPC | Pinned benchmarks, boot time, configuration reported |
 
-## 3. M0 scope
+## 3. Current simulated scope (M0-M2)
 
-Simulated at M0:
+- Behavioral sparse/dual-port RAM, 16550-lite UART with RX/IRQ, finisher,
+  CLINT, and PLIC models.
+- M0 non-pipeline toy smoke; M1 RV64I in-order core and Spike diff.
+- M2 in-order privilege/interrupt core, M2 SoC, M/S/U firmware, minimal SBI,
+  directed exception/timer/UART/PMP/SBI tests, and RV64M Spike diff.
+- M0/M1/M2 logs are under `docs/reports/`.
 
-- Behavioral sparse RAM (byte-mask writes, 8-byte reads, error response).
-- 16550-lite UART (THR/LSR/IER/LCR/MCR/SCR subset), with a TX character
-  stream captured by the harness.
-- Test finisher (pass/fail writes).
-- A non-pipeline toy controller that writes/reads RAM, emits `M0 hello\n`
-  through the UART model, and requests the finisher. It is not a CPU.
-
-Not yet present: CLINT and PLIC behavioral models (M2 platform work), any
-pipeline RTL, Spike runner, Linux/xv6 images. The M0 brief requires memory and
-UART models; CLINT/PLIC are scheduled with the M2 platform.
+Not yet present: MMU/atomics/fences and the xv6/Linux images (M3/M4), the OoO
+backend (M5), and selected riscv-arch-test (waived for M1; ADR 0009).
 
 ## 4. Commit trace
 
@@ -83,15 +80,20 @@ status ports only.
 - Linux boot is nightly/manual where practical, not a PR gate initially.
 - A skipped environment-gated job does not count as milestone evidence.
 
-## 9. Current M0 test commands
+## 9. Current gate commands
 
 ```text
 make lint
 make test-unit
+make test-platform
+make test-m2
+make test-um
+make test-isa
+make run-hello
 make env-report
 make bootstrap-check
 ```
 
-The M0 report must contain the raw output and the git commit. If a command is
-not available (for example, the Linux toolchain is still building), M0 does not
-pass; the report states exactly what is missing.
+Each milestone report must contain the raw output and the code baseline. If a
+required command is not available, the milestone does not pass; the report
+states exactly what is missing.

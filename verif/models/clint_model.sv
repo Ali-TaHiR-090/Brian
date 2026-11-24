@@ -16,7 +16,8 @@ module clint_model (
   output logic resp_error_o,
 
   output logic mtip_o,
-  output logic msip_o
+  output logic msip_o,
+  output logic [63:0] mtime_o
 );
 
   localparam logic [63:0] CLINT_BASE = 64'h0000_0000_0200_0000;
@@ -45,6 +46,7 @@ module clint_model (
   assign resp_error_o = req_valid_i && !hit;
   assign mtip_o = (mtime_q >= mtimecmp_q);
   assign msip_o = msip_q[0];
+  assign mtime_o = mtime_q;
 
   always_comb begin
     resp_rdata_o = 64'h0;

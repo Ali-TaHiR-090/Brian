@@ -17,7 +17,10 @@ module fetch_unit (
   output logic fib_valid_o,
   output logic [31:0] fib_instr_o,
   output logic [63:0] fib_pc_o,
-  input logic fib_pop_i
+  input logic fib_pop_i,
+  output logic [63:0] fetch_pc_o,
+  output logic fetch_fault_o,
+  output logic [63:0] fetch_fault_pc_o
 );
 
   import core_pkg::*;
@@ -65,6 +68,9 @@ module fetch_unit (
   assign fib_valid_o = (count_q != 4'd0);
   assign fib_instr_o = fib_instr_q[head_q];
   assign fib_pc_o = fib_pc_q[head_q];
+  assign fetch_pc_o = fetch_pc_q;
+  assign fetch_fault_o = i_req_valid_o && i_resp_error_i;
+  assign fetch_fault_pc_o = fetch_pc_q;
 
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin

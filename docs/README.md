@@ -11,7 +11,10 @@ These words are used precisely throughout the repository:
 - **Verified** — named tests ran, and their logs are committed. Only then may a
   document say a feature works.
 
-The repository is currently in the **proposed** state. No RTL exists.
+The repository is currently in the **M2-complete, review-pending** state:
+M0 and M1 are accepted, the M2 reference privilege/interrupt gates pass, and
+the out-of-order backend has not started. See the
+[M2 report](reports/m2/README.md).
 
 ## Normative documents
 

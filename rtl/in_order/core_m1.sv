@@ -44,6 +44,9 @@ module core_m1 (
   logic [31:0] fib_instr;
   logic [63:0] fib_pc;
   logic fib_pop;
+  logic [63:0] fetch_pc_unused;
+  logic fetch_fault_unused;
+  logic [63:0] fetch_fault_pc_unused;
   logic fetch_flush;
   logic [63:0] fetch_flush_pc;
 
@@ -60,7 +63,10 @@ module core_m1 (
     .fib_valid_o(fib_valid),
     .fib_instr_o(fib_instr),
     .fib_pc_o(fib_pc),
-    .fib_pop_i(fib_pop)
+    .fib_pop_i(fib_pop),
+    .fetch_pc_o(fetch_pc_unused),
+    .fetch_fault_o(fetch_fault_unused),
+    .fetch_fault_pc_o(fetch_fault_pc_unused)
   );
 
   // ---------------------------------------------------------------
@@ -81,7 +87,10 @@ module core_m1 (
   // Pipeline registers
   // ---------------------------------------------------------------
   logic id_ex_valid_q;
+  // M1 does not implement RV64M; the mdu_op field added for M2 is unused here.
+  /* verilator lint_off UNUSEDSIGNAL */
   decoded_t id_ex_dec_q;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic [63:0] id_ex_pc_q;
   logic [31:0] id_ex_instr_q;
   logic [63:0] id_ex_rs1_q;
@@ -347,8 +356,12 @@ module core_m1 (
   assign fib_pop = id_fire;
 
   assign fetch_flush = flush_wb || trap_ex || redirect_ex;
-  assign fetch_flush_pc = flush_wb ? (mem_wb_pc_q + 64'h4) :
-                          trap_ex ? csr_mtvec : redirect_pc;
+  always_comb begin
+    fetch_flush_pc = fetch_fault_unused ? fetch_fault_pc_unused : fetch_pc_unused;
+    if (flush_wb) fetch_flush_pc = mem_wb_pc_q + 64'h4;
+    else if (trap_ex) fetch_flush_pc = csr_mtvec;
+    else fetch_flush_pc = redirect_pc;
+  end
 
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
@@ -459,6 +472,7 @@ module core_m1 (
                             ? mem_wb_mem_addr_q : 64'h0;
   assign trace_mem_wdata_o = mem_wb_mem_we_q ? trace_store_data : 64'h0;
   assign trace_mem_rdata_o = mem_wb_mem_re_q ? mem_wb_mem_rdata_q : 64'h0;
-  assign trace_exception_o = mem_wb_illegal_q || mem_wb_mem_fault_q;
+  assign trace_exception_o = mem_wb_illegal_q || mem_wb_mem_fault_q ||
+                             fetch_fault_unused;
 
 endmodule

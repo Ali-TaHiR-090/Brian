@@ -1,8 +1,8 @@
-# 05 — Proposed repository and documentation structure
+# 05 — Repository and documentation structure
 
-**Status: PROPOSED.** Only `README.md`, `docs/`, and the moved brief exist
-today. Directories are created as their first real content arrives; empty
-scaffolding is not committed.
+**Status: LIVING.** The M0-M2 tree exists (docs, RTL reference cores, models,
+firmware, tests, scripts, reports). Future directories are created as their
+first real content arrives; empty scaffolding is not committed.
 
 ## 1. Repository tree
 

@@ -1,12 +1,11 @@
 # 02 — Architecture and platform specification
 
-**Status: PROVISIONAL v0.1 (M0 acceptance pending).** This document describes
-the intended contract. No CPU/pipeline RTL exists. "MUST/SHOULD" here means the
-future implementation must match; it is not evidence that it does.
-Descriptions use the present tense as specification, not as a report that a
-behavior exists or has been tested. ADRs 0002-0008 are accepted (2026-11-22);
-the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`. The architecture
-text itself is accepted with the M0 gate.
+**Status: ACCEPTED with M0 (2026-11-22); implemented through the M2
+reference core, with M2 review pending.** The in-order reference and M2
+privilege/interrupt path exist and are tested; the OoO backend is still
+specification. "MUST/SHOULD" here means the implementation must match; it is
+not evidence beyond the linked reports. ADRs 0001-0010 record the decisions;
+the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`.
 
 ## 1. Scope
 
@@ -987,6 +986,6 @@ Known limitations to document with tests:
 ## 11. Change control
 
 Any change to this contract requires an ADR that states the old behavior, the
-new behavior, the affected tests, and the milestone impact. Sizes and policies
-chosen here are provisional until the M0 ADRs are accepted. The DSE is the
+new behavior, the affected tests, and the milestone impact. The M0 decisions
+are accepted; M2 reference-core mechanics are in ADR 0010. The DSE is the
 place to compare alternatives; this document records the chosen contract.

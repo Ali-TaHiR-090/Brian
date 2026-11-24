@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all clean help
 
 all: lint test-unit
 
@@ -54,6 +54,18 @@ spike-diff: test-isa
 test-platform:
 	@scripts/test_platform.sh
 
+m2-sim:
+	@scripts/build_m2.sh
+
+test-m2: m2-sim
+	@scripts/run_m2.sh
+
+test-um: m2-sim
+	@scripts/run_um.sh
+
+test-m2-all: lint test-unit test-platform test-isa test-m2 test-um
+	@printf 'M2 directed, platform, RV64M, and M1 regression gates completed.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -72,4 +84,8 @@ help:
 		'make test-isa         Build/run RV64I tests and Spike trace diff' \
 		'make spike-diff       Alias for test-isa' \
 		'make test-platform    M2 CLINT/PLIC model smoke tests' \
+		'make m2-sim           Build the M2 privilege/interrupt simulator' \
+		'make test-m2          Build/run M2 directed privilege/PMP/timer/UART/SBI tests' \
+		'make test-um          Run RV64M tests with Spike trace diff' \
+		'make test-m2-all      lint + unit + platform + M1 + directed + RV64M gates' \
 		'make clean            Remove generated build output'

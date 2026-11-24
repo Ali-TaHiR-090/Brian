@@ -1,4 +1,4 @@
-# M0 behavioral models
+# Behavioral simulation models
 
 These models are **simulation-only**. They are not synthesizable platform RTL
 and are not part of the final SoC implementation. The eventual synthesizable
@@ -6,8 +6,8 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
 
 ## mem_model
 
-- Purpose: sparse-behavior RAM for M0 smoke tests; 8-byte reads, byte-mask
-  writes, error response for out-of-range accesses.
+- Purpose: small behavioral RAM for the M0 toy smoke test; 8-byte reads,
+  byte-mask writes, error response for out-of-range accesses.
 - Interface: request (valid/write/address/data/strobe) and a one-cycle
   registered response (valid/read data/error). The address must remain stable
   through the response cycle for the toy top's response mux.
@@ -20,36 +20,51 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
 - Limitations: not sparse (small fixed array), no ELF loader, no write
   response data, no cache behavior.
 
+## mem_model_dual (M1/M2)
+
+- Purpose: byte-addressed RAM with independent instruction and data ports plus
+  a testbench loader port.
+- Timing: reads are combinational within the 8-byte window; writes are
+  synchronous. This matches the reference cores, which have no wait states.
+- Tests: M1 hello/ISA suite and the M2 directed suite.
+- Limitations: fixed 256 KiB, same-cycle reads, no cache or timing model.
+
 ## uart_model
 
-- Purpose: 16550-lite register subset for the M0 smoke transcript.
-- Interface: same request/response shape; 8-bit data and one-byte write strobe;
-  `tx_valid_o/tx_data_o` emits one byte per THR write.
-- State: IER, LCR, MCR, SCR. LSR reports THRE/TEMT set and DR clear.
-- Invariants: a response is returned one cycle after a hit; a write to THR
-  emits exactly one byte; out-of-range accesses error.
-- Tests: toy transcript `M0 hello\n`; lint.
-- Limitations: no RX, FIFO, baud timing, interrupt line, or modem status. These
-  arrive with the M2/M4 platform work.
+- Purpose: 16550-lite register subset for M0-M2. It supports THR writes,
+  one-byte RX with data-ready/overrun status, IER, IIR, LSR, LCR/MCR/SCR
+  storage, and a receive-interrupt output.
+- Interface: request/response with an 8-bit data write and one-byte write
+  strobe; `rx_valid_i/rx_data_i` inject one byte; `irq_o` is the receive
+  interrupt; `tx_valid_o/tx_data_o` emits one byte per THR write.
+- Timing: register reads are combinational; register state and RX/TX effects
+  update on the clock. This is required by the no-wait-state M2 reference SoC.
+- Invariants: a THR write emits exactly one byte; reading RBR clears the
+  data-ready state; `irq_o = rx_ready && IER[0]`; out-of-range accesses error.
+- Tests: toy transcript `M0 hello\n`; M1 hello; M2 UART/PLIC directed test
+  injects `A`, observes the S-mode handler, and echoes `A`.
+- Limitations: no FIFO, baud timing, or full modem behavior. These are not
+  required before the Linux console milestone.
 
 ## finisher_model
 
 - Purpose: pass/fail test finisher.
-- Interface: 32-bit write data and 4-bit strobe; response one cycle later;
+- Interface: 32-bit write data and 4-bit strobe; response is combinational;
   `pass_o`/`fail_o` reflect the last write.
 - Invariants: only the pass value sets `pass_o`; the fail value sets `fail_o`;
   reads return zero; out-of-range accesses error.
-- Tests: toy top requires `pass_o` and the expected UART transcript; lint.
-- Limitations: M0 model only; the eventual platform finisher is separate.
+- Tests: toy top, M1 hello, and all M2 directed ELFs use it as the exit.
+- Limitations: M0-M2 model only; the eventual platform finisher is separate.
 
 ## clint_model (M2)
 
 - Purpose: one-hart CLINT behavior: `msip`, `mtimecmp`, `mtime`, with
-  `mtip_o`/`msip_o` outputs.
+  `mtip_o`/`msip_o`/`mtime_o` outputs.
 - Timing: mtime increments every core clock; reads are combinational; writes
   are synchronous; mtimecmp resets to all ones.
 - Test: `make test-platform` checks mtime, MTIP after programming mtimecmp,
-  and MSIP set/clear.
+  and MSIP set/clear. The M2 timer test uses MTIP -> STIP injection through
+  firmware and an S-mode handler.
 - Limitation: simulation timebase only; no real-time pacing.
 
 ## plic_model (M2)
@@ -60,15 +75,17 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
 - Timing: reads are combinational; claim reads and completes have their
   effects at the next clock edge.
 - Test: `make test-platform` programs source 10, observes SEIP, claims source
-  10, and completes it.
+  10, and completes it. The M2 UART test exercises the same path from S-mode.
 - Limitation: priority selection scans sources in index order; with the
   UART-only platform this is sufficient. A multi-source priority selector is
   future work.
 
-## Test command
+## Test commands
 
 ```text
 make lint
 make test-unit
 make test-platform
+make test-m2
+make test-um
 ```

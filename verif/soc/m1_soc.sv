@@ -11,6 +11,7 @@ module m1_soc (
 
   output logic uart_tx_valid_o,
   output logic [7:0] uart_tx_data_o,
+  output logic uart_irq_o,
 
   output logic finisher_pass_o,
   output logic finisher_fail_o,
@@ -191,6 +192,9 @@ module m1_soc (
     .resp_valid_o(uart_resp_valid),
     .resp_rdata_o(uart_resp_rdata),
     .resp_error_o(uart_resp_error),
+    .rx_valid_i(1'b0),
+    .rx_data_i(8'h0),
+    .irq_o(uart_irq_o),
     .tx_valid_o(uart_tx_valid_o),
     .tx_data_o(uart_tx_data_o)
   );
