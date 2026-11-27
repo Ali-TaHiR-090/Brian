@@ -2,6 +2,7 @@
 
 The M1 manifest is `rv64ui_p_tests.txt`: 54 RV64I tests from riscv-tests.
 The M2 multiply/divide manifest is `rv64um_p_tests.txt`: 13 RV64M tests.
+The M3 atomic manifest is `rv64ua_p_tests.txt`: 18 AMO tests and `lrsc`.
 
 Pinned sources (shallow, outside this repository per Q-19):
 
@@ -42,6 +43,9 @@ Notes:
   correctly and is exercised by the directed M2 tests instead.
 - M2 runs the RV64M tests on `core_m2` with the same comparator
   (`make test-um`).
+- M3 runs 18 AMO Spike diffs and a functional `lrsc` pass (`make test-m3`);
+  `ma_data` is omitted from the M3 RV64I subset because M3 intentionally traps
+  misaligned accesses.
 
 `make test-isa` is the gate; transient ELFs/logs live under `build/isa/` and
 are not committed. The M1 report records the summary and revisions.

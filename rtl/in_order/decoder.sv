@@ -11,6 +11,7 @@ module decoder (
   logic [2:0] funct3;
   logic [6:0] funct7;
   logic [5:0] funct6;
+  logic [4:0] funct5;
   logic [11:0] imm_i;
   logic [11:0] imm_s;
   logic [12:0] imm_b;
@@ -21,6 +22,7 @@ module decoder (
   assign funct3 = instr_i[14:12];
   assign funct7 = instr_i[31:25];
   assign funct6 = instr_i[31:26];
+  assign funct5 = instr_i[31:27];
   assign imm_i = instr_i[31:20];
   assign imm_s = {instr_i[31:25], instr_i[11:7]};
   assign imm_b = {instr_i[31], instr_i[7], instr_i[30:25], instr_i[11:8], 1'b0};
@@ -241,6 +243,38 @@ module decoder (
           dec_o.illegal = 1'b1;
         end
       end
+      7'b0101111: begin  // A extension: LR/SC and AMO
+        dec_o.illegal = 1'b0;
+        dec_o.reg_write = 1'b1;
+        dec_o.imm = 64'h0;
+        dec_o.alu_op = ALU_ADD;
+        dec_o.alu_b_imm = 1'b1;
+        case (funct3)
+          3'b010: dec_o.mem_size = 2'd2;  // .W
+          3'b011: dec_o.mem_size = 2'd3;  // .D
+          default: dec_o.illegal = 1'b1;
+        endcase
+        case (funct5)
+          5'b00010: begin  // LR
+            dec_o.lr = 1'b1;
+            dec_o.mem_read = 1'b1;
+            dec_o.amo_op = funct5;
+          end
+          5'b00011: begin  // SC
+            dec_o.sc = 1'b1;
+            dec_o.mem_write = 1'b1;
+            dec_o.amo_op = funct5;
+          end
+          5'b00000, 5'b00001, 5'b00100, 5'b01000,
+          5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: begin
+            dec_o.amo = 1'b1;
+            dec_o.mem_read = 1'b1;
+            dec_o.mem_write = 1'b1;
+            dec_o.amo_op = funct5;
+          end
+          default: dec_o.illegal = 1'b1;
+        endcase
+      end
       7'b0001111: begin  // FENCE / FENCE.I
         if (funct3 == 3'b000) begin
           dec_o.illegal = 1'b0;  // fence is a no-op on this single-hart core
@@ -255,16 +289,25 @@ module decoder (
         dec_o.reg_write = (instr_i[11:7] != 5'd0);
         case (funct3)
           3'b000: begin
-            if ((funct7 == 7'b0011000) && (instr_i[19:15] == 5'd0)) begin
+            if ((funct7 == 7'b0001001) && (instr_i[11:7] == 5'd0)) begin
+              dec_o.illegal = 1'b0;
+              dec_o.sfence_vma = 1'b1;
+            end else if ((funct7 == 7'b0011000) && (instr_i[19:15] == 5'd0) &&
+                         (instr_i[24:20] == 5'b00010)) begin
               dec_o.illegal = 1'b0;
               dec_o.mret = 1'b1;
               dec_o.csr_read = 1'b1;
               dec_o.csr_addr = 12'h341;  // mepc
-            end else if ((funct7 == 7'b0001000) && (instr_i[19:15] == 5'd0)) begin
+            end else if ((funct7 == 7'b0001000) && (instr_i[19:15] == 5'd0) &&
+                         (instr_i[24:20] == 5'b00010)) begin
               dec_o.illegal = 1'b0;
               dec_o.sret = 1'b1;
               dec_o.csr_read = 1'b1;
               dec_o.csr_addr = 12'h141;  // sepc
+            end else if ((funct7 == 7'b0001000) && (instr_i[19:15] == 5'd0) &&
+                         (instr_i[24:20] == 5'b00101) &&
+                         (instr_i[11:7] == 5'd0)) begin
+              dec_o.illegal = 1'b0;  // WFI is a no-op in simulation
             end else if ((funct7 == 7'b0000000) && (instr_i[19:15] == 5'd0) &&
                          (instr_i[11:7] == 5'd0)) begin
               if (instr_i[20] == 1'b0) begin

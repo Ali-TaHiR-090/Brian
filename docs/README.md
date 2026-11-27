@@ -11,10 +11,10 @@ These words are used precisely throughout the repository:
 - **Verified** — named tests ran, and their logs are committed. Only then may a
   document say a feature works.
 
-The repository is currently in the **M2-complete, review-pending** state:
-M0 and M1 are accepted, the M2 reference privilege/interrupt gates pass, and
-the out-of-order backend has not started. See the
-[M2 report](reports/m2/README.md).
+The repository is currently in the **M3-complete, review-pending** state:
+M0, M1, and M2 are accepted, and the M3 Sv39/atomic/fence/xv6 gates pass.
+The out-of-order backend has not started. See the
+[M3 report](reports/m3/README.md).
 
 ## Normative documents
 

@@ -193,6 +193,16 @@ module m2_soc (
     .trace_priv_o(trace_priv_o)
   );
 
+  /* verilator lint_off UNUSEDSIGNAL */
+  logic [63:0] ptw_i_r0_unused;
+  logic [63:0] ptw_i_r1_unused;
+  logic [63:0] ptw_i_r2_unused;
+  logic [63:0] ptw_d_r0_unused;
+  logic [63:0] ptw_d_r1_unused;
+  logic [63:0] ptw_d_r2_unused;
+  logic [63:0] amo_old_unused;
+  /* verilator lint_on UNUSEDSIGNAL */
+
   mem_model_dual #(
     .DEPTH_BYTES(M2_RAM_BYTES)
   ) u_ram (
@@ -213,7 +223,31 @@ module m2_soc (
     .d_req_wstrb_i(core_d_req_wstrb),
     .d_resp_valid_o(mem_d_resp_valid),
     .d_resp_rdata_o(mem_d_resp_rdata),
-    .d_resp_error_o(mem_d_resp_error)
+    .d_resp_error_o(mem_d_resp_error),
+    .ptw_i_addr0_i(64'h0),
+    .ptw_i_addr1_i(64'h0),
+    .ptw_i_addr2_i(64'h0),
+    .ptw_i_rdata0_o(ptw_i_r0_unused),
+    .ptw_i_rdata1_o(ptw_i_r1_unused),
+    .ptw_i_rdata2_o(ptw_i_r2_unused),
+    .ptw_i_we_i(1'b0),
+    .ptw_i_waddr_i(64'h0),
+    .ptw_i_wdata_i(64'h0),
+    .ptw_d_addr0_i(64'h0),
+    .ptw_d_addr1_i(64'h0),
+    .ptw_d_addr2_i(64'h0),
+    .ptw_d_rdata0_o(ptw_d_r0_unused),
+    .ptw_d_rdata1_o(ptw_d_r1_unused),
+    .ptw_d_rdata2_o(ptw_d_r2_unused),
+    .ptw_d_we_i(1'b0),
+    .ptw_d_waddr_i(64'h0),
+    .ptw_d_wdata_i(64'h0),
+    .amo_valid_i(1'b0),
+    .amo_size_i(2'd0),
+    .amo_op_i(5'd0),
+    .amo_addr_i(64'h0),
+    .amo_src_i(64'h0),
+    .amo_old_o(amo_old_unused)
   );
 
   boot_rom u_rom (

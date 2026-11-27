@@ -1,8 +1,8 @@
 # 07 — Verification plan (M0 baseline)
 
-**Status: LIVING; M0-M2 executed.** M0 and M1 gates are accepted, and the M2
-directed/platform/RV64M gates pass pending review. The plan grows at each
-milestone; M3 adds MMU/atomic/fence and xv6 coverage.
+**Status: LIVING; M0-M3 executed.** M0-M2 are accepted, and the M3 MMU/atomic/
+fence/xv6 gates pass pending review. The plan grows at each milestone; M4 adds
+Linux, DTB, and initramfs coverage.
 
 ## 1. Principles
 
@@ -27,17 +27,19 @@ milestone; M3 adds MMU/atomic/fence and xv6 coverage.
 | Linux | End-to-end OS/userspace | Boot transcript, shell commands, QEMU control |
 | Performance | Counters and IPC | Pinned benchmarks, boot time, configuration reported |
 
-## 3. Current simulated scope (M0-M2)
+## 3. Current simulated scope (M0-M3)
 
 - Behavioral sparse/dual-port RAM, 16550-lite UART with RX/IRQ, finisher,
   CLINT, and PLIC models.
 - M0 non-pipeline toy smoke; M1 RV64I in-order core and Spike diff.
 - M2 in-order privilege/interrupt core, M2 SoC, M/S/U firmware, minimal SBI,
   directed exception/timer/UART/PMP/SBI tests, and RV64M Spike diff.
-- M0/M1/M2 logs are under `docs/reports/`.
+- M3 Sv39/PTW/TLB, A extension, fences, M3 SoC, directed MMU/atomic tests,
+  RV64A/RV64I Spike subsets, and xv6 shell/`ls`.
+- M0-M3 logs are under `docs/reports/`.
 
-Not yet present: MMU/atomics/fences and the xv6/Linux images (M3/M4), the OoO
-backend (M5), and selected riscv-arch-test (waived for M1; ADR 0009).
+Not yet present: the Linux/DTB/initramfs image (M4), the OoO backend (M5),
+and selected riscv-arch-test (waived; ADR 0009).
 
 ## 4. Commit trace
 
@@ -88,6 +90,8 @@ make test-unit
 make test-platform
 make test-m2
 make test-um
+make test-m3
+make test-xv6
 make test-isa
 make run-hello
 make env-report

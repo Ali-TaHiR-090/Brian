@@ -94,7 +94,10 @@ module core_m2 (
   // Pipeline registers
   // ---------------------------------------------------------------
   logic id_ex_valid_q;
+  // The accepted M2 core does not use the M3 A-extension/sfence fields.
+  /* verilator lint_off UNUSEDSIGNAL */
   decoded_t id_ex_dec_q;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic [63:0] id_ex_pc_q;
   logic [31:0] id_ex_instr_q;
   logic [63:0] id_ex_rs1_q;
@@ -178,6 +181,12 @@ module core_m2 (
   logic [1:0] csr_priv;
   logic [63:0] pmpcfg;
   logic [511:0] pmpaddr;
+  /* verilator lint_off UNUSEDSIGNAL */
+  logic [63:0] csr_satp_unused;
+  logic [63:0] csr_menvcfg_unused;
+  logic csr_sum_unused;
+  logic csr_mxr_unused;
+  /* verilator lint_on UNUSEDSIGNAL */
 
   logic trap_i;
   logic trap_is_interrupt;
@@ -227,7 +236,11 @@ module core_m2 (
     .irq_cause_o(irq_cause),
     .priv_o(csr_priv),
     .pmpcfg_o(pmpcfg),
-    .pmpaddr_o(pmpaddr)
+    .pmpaddr_o(pmpaddr),
+    .satp_o(csr_satp_unused),
+    .mstatus_sum_o(csr_sum_unused),
+    .mstatus_mxr_o(csr_mxr_unused),
+    .menvcfg_o(csr_menvcfg_unused)
   );
 
   // ---------------------------------------------------------------

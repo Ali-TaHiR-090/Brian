@@ -110,7 +110,10 @@ module plic_model (
     end else begin
       // Gateway: latch a source while it is high and not claimed.
       for (int unsigned s = 1; s <= NUM_SOURCES; s++) begin
-        if (src_irq_i[s] && !claimed_q[s]) pending_q[s] <= 1'b1;
+        if (src_irq_i[s] && !claimed_q[s]) begin
+
+          pending_q[s] <= 1'b1;
+        end
       end
 
       if (req_valid_i && req_write_i && hit) begin

@@ -1,0 +1,7 @@
+smoke    PASS: finisher
+priv     PASS: finisher
+timer    PASS: finisher
+uart     PASS: finisher
+sbi      PASS: finisher
+traps    PASS: finisher
+pmp      PASS: finisher

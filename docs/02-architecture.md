@@ -1,10 +1,10 @@
 # 02 — Architecture and platform specification
 
-**Status: ACCEPTED with M0 (2026-11-22); implemented through the M2
-reference core, with M2 review pending.** The in-order reference and M2
-privilege/interrupt path exist and are tested; the OoO backend is still
-specification. "MUST/SHOULD" here means the implementation must match; it is
-not evidence beyond the linked reports. ADRs 0001-0010 record the decisions;
+**Status: ACCEPTED with M0 (2026-11-22); implemented through the M3
+reference core, with M3 review pending.** The in-order reference, M2
+privilege/interrupt path, and M3 MMU/atomic/xv6 path exist and are tested;
+the OoO backend is still specification. "MUST/SHOULD" here means the implementation must match; it is
+not evidence beyond the linked reports. ADRs 0001-0011 record the decisions;
 the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`.
 
 ## 1. Scope

@@ -38,9 +38,11 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
   strobe; `rx_valid_i/rx_data_i` inject one byte; `irq_o` is the receive
   interrupt; `tx_valid_o/tx_data_o` emits one byte per THR write.
 - Timing: register reads are combinational; register state and RX/TX effects
-  update on the clock. This is required by the no-wait-state M2 reference SoC.
+  update on the clock. This is required by the no-wait-state reference SoCs.
 - Invariants: a THR write emits exactly one byte; reading RBR clears the
-  data-ready state; `irq_o = rx_ready && IER[0]`; out-of-range accesses error.
+  data-ready state; RX and THR-empty interrupt bits are modeled; out-of-range
+  accesses error. xv6 uses polled TX/console input because its full TX/RX
+  interrupt timing is a documented simulation-platform patch.
 - Tests: toy transcript `M0 hello\n`; M1 hello; M2 UART/PLIC directed test
   injects `A`, observes the S-mode handler, and echoes `A`.
 - Limitations: no FIFO, baud timing, or full modem behavior. These are not

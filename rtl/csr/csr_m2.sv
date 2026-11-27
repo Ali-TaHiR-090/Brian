@@ -40,7 +40,11 @@ module csr_m2 (
   output logic [1:0] priv_o,
 
   output logic [63:0] pmpcfg_o,
-  output logic [511:0] pmpaddr_o
+  output logic [511:0] pmpaddr_o,
+  output logic [63:0] satp_o,
+  output logic mstatus_sum_o,
+  output logic mstatus_mxr_o,
+  output logic [63:0] menvcfg_o
 );
 
   localparam logic [11:0] CSR_SSTATUS   = 12'h100;
@@ -61,6 +65,7 @@ module csr_m2 (
   localparam logic [11:0] CSR_MTVEC     = 12'h305;
   localparam logic [11:0] CSR_MCOUNTEREN= 12'h306;
   localparam logic [11:0] CSR_MENVCFG   = 12'h30A;
+  localparam logic [11:0] CSR_STIMECMP  = 12'h14D;
   localparam logic [11:0] CSR_MSCRATCH  = 12'h340;
   localparam logic [11:0] CSR_MEPC      = 12'h341;
   localparam logic [11:0] CSR_MCAUSE    = 12'h342;
@@ -108,6 +113,8 @@ module csr_m2 (
   logic [511:0] pmpaddr_q;
   logic [63:0] mcycle_q;
   logic [63:0] minstret_q;
+  logic [63:0] menvcfg_q;
+  logic [63:0] stimecmp_q;
 
   logic [15:0] mip_all;
   logic trap_to_s;
@@ -134,9 +141,15 @@ module csr_m2 (
   assign priv_o = priv_q;
   assign pmpcfg_o = pmpcfg_q;
   assign pmpaddr_o = pmpaddr_q;
+  assign satp_o = satp_q;
+  assign mstatus_sum_o = mstatus_q[18];
+  assign mstatus_mxr_o = mstatus_q[19];
+  assign menvcfg_o = menvcfg_q;
 
   assign mip_all = {4'h0, meip_i, 1'b0, seip_i, 1'b0, mtip_i, 1'b0,
-                    mip_stip_q, 1'b0, msip_i, 1'b0, mip_ssip_q, 1'b0};
+                    (mip_stip_q ||
+                     (menvcfg_q[63] && (mtime_i >= stimecmp_q))),
+                    1'b0, msip_i, 1'b0, mip_ssip_q, 1'b0};
 
   // Highest-priority enabled interrupt. M-level interrupts are taken in M;
   // S-level interrupts require delegation for S, otherwise they target M.
@@ -216,8 +229,8 @@ module csr_m2 (
       CSR_SSTATUS, CSR_SIE, CSR_STVEC, CSR_SCOUNTEREN, CSR_SSCRATCH,
       CSR_SEPC, CSR_SCAUSE, CSR_STVAL, CSR_SIP, CSR_SATP,
       CSR_MSTATUS, CSR_MISA, CSR_MEDELEG, CSR_MIDELEG, CSR_MIE, CSR_MTVEC,
-      CSR_MCOUNTEREN, CSR_MENVCFG, CSR_MSCRATCH, CSR_MEPC, CSR_MCAUSE,
-      CSR_MTVAL, CSR_MIP, CSR_PMPCFG0, CSR_PMPCFG1,
+      CSR_MCOUNTEREN, CSR_MENVCFG, CSR_STIMECMP, CSR_MSCRATCH, CSR_MEPC,
+      CSR_MCAUSE, CSR_MTVAL, CSR_MIP, CSR_PMPCFG0, CSR_PMPCFG1,
       CSR_MCYCLE, CSR_MINSTRET, CSR_MVENDORID, CSR_MARCHID,
       CSR_MIMPID, CSR_MHARTID: begin
         csr_access_ok = (priv_q == 2'b11) ||
@@ -281,7 +294,8 @@ module csr_m2 (
       CSR_MIE: csr_old = {48'h0, mie_q};
       CSR_MTVEC: csr_old = mtvec_q;
       CSR_MCOUNTEREN: csr_old = {32'h0, mcounteren_q};
-      CSR_MENVCFG: csr_old = 64'h0;
+      CSR_MENVCFG: csr_old = menvcfg_q;
+      CSR_STIMECMP: csr_old = stimecmp_q;
       CSR_MSCRATCH: csr_old = mscratch_q;
       CSR_MEPC: csr_old = mepc_q;
       CSR_MCAUSE: csr_old = mcause_q;
@@ -340,6 +354,8 @@ module csr_m2 (
       pmpaddr_q <= 512'h0;
       mcycle_q <= 64'h0;
       minstret_q <= 64'h0;
+      menvcfg_q <= 64'h0;
+      stimecmp_q <= 64'hFFFFFFFFFFFFFFFF;
     end else begin
       mcycle_q <= mcycle_q + 64'h1;
       if (commit_i) minstret_q <= minstret_q + 64'h1;
@@ -392,6 +408,8 @@ module csr_m2 (
           CSR_MIE: mie_q <= csr_new[15:0] & 16'h0AAA;
           CSR_MTVEC: mtvec_q <= {csr_new[63:2], 2'b00} | {62'h0, csr_new[1:0]};
           CSR_MCOUNTEREN: mcounteren_q <= csr_new[31:0];
+          CSR_MENVCFG: menvcfg_q <= csr_new & 64'hA000_0000_0000_0000;
+          CSR_STIMECMP: stimecmp_q <= csr_new;
           CSR_MSCRATCH: mscratch_q <= csr_new;
           CSR_MEPC: mepc_q <= {csr_new[63:2], 2'b00};
           CSR_MCAUSE: mcause_q <= csr_new;

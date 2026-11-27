@@ -1,8 +1,7 @@
 # M2 report — Privilege, interrupts, and platform firmware
 
-**Status: COMPLETE — awaiting user review.** All M2 gate commands pass in the
-working tree; no M3 work has started. M2 is not marked accepted until the user
-reviews this report and its logs.
+**Status: ACCEPTED by the user on 2026-11-27.** All M2 gate commands pass;
+M3 is now active.
 
 - Date: 2026-11-24
 - Owner: Ali Tahir
@@ -14,7 +13,7 @@ reviews this report and its logs.
   - riscv-tests commit `3df703cd52d5f0d8224e3c50bf03c6cb70efff98`
   - env submodule `6de71edb142be36319e380ce782c3d1830c65d68`
   - checkout outside the repository, shallow (Q-19)
-- Reviewer: user (pending)
+- Reviewer: user (accepted 2026-11-27)
 
 ## 1. Gate evidence
 

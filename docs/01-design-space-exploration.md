@@ -1,9 +1,9 @@
 # 01 — Design-space exploration (outline)
 
-**Status: OUTLINE / SETTLED BY USER (2026-11-22).** M0/M1 are accepted and
-the M2 reference privilege path is implemented; the OoO backend is still
+**Status: OUTLINE / SETTLED BY USER (2026-11-22).** M0/M1/M2 are accepted and
+the M3 MMU/atomic/xv6 reference path is implemented; the OoO backend is still
 specification. Ratings remain engineering judgments, not measurements. ADRs
-0002-0010 record the accepted choices; M5 occupancy and IPC counters are the
+0002-0011 record the accepted choices; M5 occupancy and IPC counters are the
 first quantitative evidence for sizing.
 
 The user fixes one constraint: **instruction fetch is 2-wide**. It is not an

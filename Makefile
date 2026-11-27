@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all m3-sim test-m3 test-xv6 test-m3-all clean help
 
 all: lint test-unit
 
@@ -66,6 +66,20 @@ test-um: m2-sim
 test-m2-all: lint test-unit test-platform test-isa test-m2 test-um
 	@printf 'M2 directed, platform, RV64M, and M1 regression gates completed.\n'
 
+m3-sim:
+	@scripts/build_m3.sh
+
+test-m3: m3-sim
+	@scripts/run_m3.sh
+	@scripts/run_m3_ui.sh
+	@scripts/run_ua.sh
+
+test-xv6: m3-sim
+	@scripts/run_xv6.sh
+
+test-m3-all: lint test-unit test-platform test-isa test-m2 test-um test-m3 test-xv6
+	@printf 'M3 MMU/atomic/fence/xv6 gates and prior regressions completed.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -88,4 +102,8 @@ help:
 		'make test-m2          Build/run M2 directed privilege/PMP/timer/UART/SBI tests' \
 		'make test-um          Run RV64M tests with Spike trace diff' \
 		'make test-m2-all      lint + unit + platform + M1 + directed + RV64M gates' \
+		'make m3-sim           Build the M3 Sv39/atomic simulator' \
+		'make test-m3          M3 MMU, atomics, RV64A, and RV64I subset' \
+		'make test-xv6         Build/boot xv6 and compare ls with QEMU' \
+		'make test-m3-all      lint + prior regressions + M3 + xv6 gates' \
 		'make clean            Remove generated build output'

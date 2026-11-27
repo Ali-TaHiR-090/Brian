@@ -75,6 +75,11 @@ package core_pkg;
     logic word_op;
     logic illegal;
     mdu_op_t mdu_op;
+    logic lr;
+    logic sc;
+    logic amo;
+    logic [4:0] amo_op;
+    logic sfence_vma;
   } decoded_t;
 
   typedef struct packed {

@@ -1,6 +1,6 @@
 # 0010 — M2 reference-core privilege and interrupt mechanics
 
-- Status: Accepted for M2 implementation; M2 report review pending
+- Status: Accepted (M2 accepted by the user 2026-11-27)
 - Date: 2026-11-24
 - Owners: assistant (implementation and record), user (milestone direction)
 - Related: ADRs 0005/0006, M2 report, `docs/03-milestones.md` M2,

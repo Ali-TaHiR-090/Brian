@@ -1,0 +1,31 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ ls
+.              1 1 1024
+..             1 1 1024
+README         2 2 2441
+cat            2 3 37344
+echo           2 4 36160
+forktest       2 5 17864
+grep           2 6 40856
+init           2 7 36504
+kill           2 8 36064
+ln             2 9 35864
+ls             2 10 39400
+mkdir          2 11 36120
+rm             2 12 36104
+sh             2 13 59664
+stressfs       2 14 36944
+usertests      2 15 206944
+grind          2 16 51976
+wc             2 17 38344
+zombie         2 18 35400
+logstress      2 19 38112
+forphan        2 20 36864
+dorphan        2 21 36320
+sync           2 22 35496
+console        3 23 0
+$ QEMU: Terminated
+

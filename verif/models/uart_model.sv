@@ -36,6 +36,7 @@ module uart_model (
   logic [7:0] rbr_q;
   logic rx_ready_q;
   logic overrun_q;
+  logic tx_irq_q;
   logic [7:0] lsr_value;
 
   assign reg_off = req_addr_i[2:0];
@@ -45,7 +46,7 @@ module uart_model (
 
   assign lsr_value = {1'b0, UART_LSR_TEMT[6], UART_LSR_THRE[5], 3'b000,
                       overrun_q, rx_ready_q};
-  assign irq_o = rx_ready_q && ier_q[0];
+  assign irq_o = (rx_ready_q && ier_q[0]) || (tx_irq_q && ier_q[1]);
 
   always_comb begin
     resp_rdata_o = 64'h0;
@@ -76,6 +77,7 @@ module uart_model (
       rbr_q <= 8'h0;
       rx_ready_q <= 1'b0;
       overrun_q <= 1'b0;
+      tx_irq_q <= 1'b0;
     end else begin
       tx_valid_o <= 1'b0;
 
@@ -93,6 +95,7 @@ module uart_model (
           UART_RBR_THR_DLL: begin
             tx_valid_o <= 1'b1;
             tx_data_o <= req_wdata_i;
+            tx_irq_q <= 1'b1;
           end
           UART_IER_DLM: ier_q <= req_wdata_i[7:0];
           UART_LCR: lcr_q <= req_wdata_i[7:0];
@@ -108,6 +111,9 @@ module uart_model (
           UART_RBR_THR_DLL: begin
             rx_ready_q <= 1'b0;
             overrun_q <= 1'b0;
+          end
+          UART_IIR_FCR: begin
+            tx_irq_q <= 1'b0;
           end
           default: begin
           end

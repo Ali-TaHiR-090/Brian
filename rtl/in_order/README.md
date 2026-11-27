@@ -1,13 +1,15 @@
-# In-order reference cores (M1 and M2)
+# In-order reference cores (M1, M2, and M3)
 
-`core_m1` is the accepted M1 RV64I bring-up core. `core_m2` is the M2
-privilege/interrupt reference core. Neither is the final out-of-order core.
+`core_m1` is the accepted M1 RV64I bring-up core. `core_m2` is the accepted M2
+privilege/interrupt reference core. `core_m3` adds Sv39, TLB, atomics, and
+fences for the M3 reference. None is the final out-of-order core.
 
 ## Modules
 
 | File | Purpose |
 |---|---|
-| `fetch_unit.sv` | 2-wide, 8-byte-block fetch, 8-instruction FIB, redirect, fetch-fault reporting |
+| `fetch_unit.sv` | M1/M2 2-wide fetch, FIB, redirect, fetch-fault reporting |
+| `fetch_unit_m3.sv` | M3 virtual-PC fetch through translated physical blocks |
 | `decoder.sv` | RV64IMA + Zicsr/Zifencei decode, including M extension and privileged system instructions |
 | `alu.sv` | 64-bit integer ALU, branch compares, `*W` word operations |
 | `mdu.sv` | RV64M multiply/divide, including divide-by-zero and signed-overflow cases |
@@ -15,8 +17,10 @@ privilege/interrupt reference core. Neither is the final out-of-order core.
 | `csr_file.sv` | M1 minimal M-mode CSR storage and trap CSR writes |
 | `core_m1.sv` | M1 5-stage pipeline; M-mode-only bring-up reference |
 | `core_m2.sv` | M2 5-stage pipeline with M/S/U, precise traps, interrupts, PMP, and RV64M |
+| `core_m3.sv` | M3 M2-compatible pipeline with Sv39, atomics, and fences |
 | `../csr/csr_m2.sv` | M2 M/S CSR file, delegation, pending interrupts, `mret`/`sret`, PMP CSRs |
 | `../pmp/pmp.sv` | Eight-entry PMP checker (TOR/NA4/NAPOT, M/S/U, lock) |
+| `../mmu/mmu.sv` | Sv39 walker/TLB, A/D, SUM/MXR, PMP-checked walks |
 
 ## Widths and timing
 
@@ -51,6 +55,11 @@ privilege/interrupt reference core. Neither is the final out-of-order core.
 - M2 adds privilege, traps, PMP, CLINT/PLIC interrupts, RV64M, and minimal SBI,
   but still has no MMU, A extension, caches, or final commit-stage system
   effects. It is the serialized reference path permitted by the milestone.
+- M3 adds Sv39/PTW/TLB, A extension, fences, and an atomic port. The walker/TLB
+  are functional reference mechanisms, not final memory timing; no caches or
+  OoO backend yet.
+- M3 xv6 uses documented simulation-platform patches (16 MiB, ramdisk, polled
+  UART, skipped junk fill); QEMU control uses stock xv6.
 - M2 has same-cycle behavioral memory/device responses; there is no wait-state
   bus or speculative device access.
 - M2 device loads/stores and CSR effects occur in EX/MEM, not at the final
@@ -65,6 +74,8 @@ make run-hello
 make test-isa
 make test-m2
 make test-um
+make test-m3
+make test-xv6
 make lint
 ```
 

@@ -1,7 +1,7 @@
 # 04 — Technical risks and retirement plans
 
-**Status: LIVING.** M0/M1 are accepted and M2 gates pass pending review; the
-register remains active for M3-M6. Observed facts and retirement evidence are
+**Status: LIVING.** M0/M1/M2 are accepted and M3 gates pass pending review;
+the register remains active for M4-M6. Observed facts and retirement evidence are
 in the milestone reports under `docs/reports/`.
 
 Scoring: Likelihood and impact are H/M/L judgments. "Retirement" means a
