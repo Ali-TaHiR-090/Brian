@@ -7,7 +7,7 @@ M4 has not started. M3 is not marked accepted until the user reviews this report
 - Owner: Ali Tahir
 - Entry baseline: M2 accepted 2026-11-27; M2 evidence commit `6f94006` and
   report commit `d6be35d`
-- M3 implementation/evidence commit: pending this commit
+- M3 implementation/evidence commit: `5cb8b80`
 - Design record: [ADR 0011](../../adr/0011-m3-mmu-atomics-and-xv6.md)
 - xv6 source pin: `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
 - Tests: riscv-tests `3df703cd52d5f0d8224e3c50bf03c6cb70efff98`,
