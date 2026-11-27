@@ -80,6 +80,9 @@ by an intervening store, AMO read-modify-write, and misaligned AMO trapping.
   xv6 and directed tests use non-crossing code blocks.
 - No caches, no OoO backend, no commit-stage system effects. AMOs use a
   serialized RAM port; device atomics are not supported.
+- The M3 instruction PMP check currently uses the virtual PC while page-table
+  walks use physical PTEs; PMP-all platform tests hide this. M4 should check
+  fetch permissions on the translated physical address.
 - TLB ASID/global tags and SFENCE variants are implemented; the directed TLB
   test exercises zero/zero invalidation. ASID/global-specific invalidation is
   not separately covered by a directed test.
