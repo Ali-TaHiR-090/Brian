@@ -1,0 +1,10 @@
+scripts/kconfig/conf -s Config.in
+#
+# using defaults found in .config
+#
+Trying libraries: crypt m resolv rt
+ Library crypt is not needed, excluding it
+ Library m is not needed, excluding it
+ Library resolv is not needed, excluding it
+ Library rt is not needed, excluding it
+Final link with: <none>

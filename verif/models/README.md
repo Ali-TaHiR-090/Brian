@@ -31,22 +31,25 @@ UART/CLINT/PLIC live under `rtl/platform/` with their own tests.
 
 ## uart_model
 
-- Purpose: 16550-lite register subset for M0-M2. It supports THR writes,
+- Purpose: 16550-lite register subset for M0-M4. It supports THR writes,
   one-byte RX with data-ready/overrun status, IER, IIR, LSR, LCR/MCR/SCR
-  storage, and a receive-interrupt output.
+  storage, and RX/TX interrupt outputs.
 - Interface: request/response with an 8-bit data write and one-byte write
-  strobe; `rx_valid_i/rx_data_i` inject one byte; `irq_o` is the receive
-  interrupt; `tx_valid_o/tx_data_o` emits one byte per THR write.
+  strobe; `rx_valid_i/rx_data_i` inject one byte; `irq_o` covers the enabled
+  RX and THRE interrupts; `tx_valid_o/tx_data_o` emits one byte per THR write.
 - Timing: register reads are combinational; register state and RX/TX effects
   update on the clock. This is required by the no-wait-state reference SoCs.
 - Invariants: a THR write emits exactly one byte; reading RBR clears the
   data-ready state; RX and THR-empty interrupt bits are modeled; out-of-range
-  accesses error. xv6 uses polled TX/console input because its full TX/RX
-  interrupt timing is a documented simulation-platform patch.
+  accesses error. IIR reports 0x04 for RX, 0x02 for THRE, and 0x01 otherwise.
+  M4 uses the THRE path for the Linux tty; xv6 still uses its documented
+  polled TX/console simulation patch.
 - Tests: toy transcript `M0 hello\n`; M1 hello; M2 UART/PLIC directed test
-  injects `A`, observes the S-mode handler, and echoes `A`.
-- Limitations: no FIFO, baud timing, or full modem behavior. These are not
-  required before the Linux console milestone.
+  injects `A`, observes the S-mode handler, and echoes `A`; M4 boots Linux,
+  drives the BusyBox tty, and powers off.
+- Limitations: no FIFO or baud timing; THRE is always ready. These are
+  sufficient for the M4 simulation platform and are not a timing-accurate
+  UART.
 
 ## finisher_model
 

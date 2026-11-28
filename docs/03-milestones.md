@@ -1,7 +1,7 @@
 # 03 — Milestone plan and acceptance criteria
 
-**Status: M0, M1, and M2 ACCEPTED; M3 gates COMPLETE awaiting user review.**
-M4-M7 remain planned. The M0 evidence is in
+**Status: M0-M3 ACCEPTED; M4 gates COMPLETE awaiting user review.**
+M5-M7 remain planned. The M0 evidence is in
 [docs/reports/m0/README.md](reports/m0/README.md), M1 in
 [docs/reports/m1/README.md](reports/m1/README.md), and M2 in
 [docs/reports/m2/README.md](reports/m2/README.md). Everything below defines

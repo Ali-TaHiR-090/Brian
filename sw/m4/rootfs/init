@@ -1,0 +1,14 @@
+#!/bin/sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+PS1='brian# '
+export PS1
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+echo
+echo "Brian M4 Linux: initramfs ready"
+uname -a
+cat /proc/cpuinfo
+echo "M4 shell ready. Type poweroff to exit."
+trap 'poweroff -f' USR2
+/bin/sh -i

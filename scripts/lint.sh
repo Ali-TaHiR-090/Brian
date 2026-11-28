@@ -67,3 +67,22 @@ verilator --lint-only -Wall -Iinclude --top-module m3_soc \
   verif/models/clint_model.sv \
   verif/models/plic_model.sv \
   verif/soc/m3_soc.sv
+
+verilator --lint-only -Wall -Iinclude --top-module m4_soc \
+  include/core_pkg.sv \
+  rtl/in_order/decoder.sv \
+  rtl/in_order/alu.sv \
+  rtl/in_order/regfile.sv \
+  rtl/in_order/fetch_unit_m3.sv \
+  rtl/in_order/mdu.sv \
+  rtl/csr/csr_m2.sv \
+  rtl/pmp/pmp.sv \
+  rtl/mmu/mmu.sv \
+  rtl/in_order/core_m4.sv \
+  rtl/platform/boot_rom.sv \
+  verif/models/mem_model_dual.sv \
+  verif/models/uart_model.sv \
+  verif/models/finisher_model.sv \
+  verif/models/clint_model.sv \
+  verif/models/plic_model.sv \
+  verif/soc/m4_soc.sv

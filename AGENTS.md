@@ -10,9 +10,10 @@
   non-pipeline models) is in local commits ahead of `origin/main` (see
   `git log`).
 - **Phase:** M0 accepted; M1 accepted 2026-11-24 under ADR 0009; M2 accepted
-  2026-11-27. M3 gates are complete and awaiting user review: Sv39/PTW/TLB,
-  A extension, fences, and xv6 pass directed/RV64A/RV64I/xv6 checks; M4 has
-  not started. See `docs/reports/m3/README.md` and ADR 0011.
+  2026-11-27; M3 accepted 2026-11-27. M4 gates are complete 2026-11-28 and
+  awaiting user review: Linux Image, DTB, BusyBox initramfs, firmware/SBI,
+  and QEMU control. See `docs/reports/m4/README.md` and ADR 0012. Do not start
+  M5 until M4 is reviewed.
 - **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
@@ -74,7 +75,7 @@ architecture section 10.
 What exists:
 
 - `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, `LICENSE-APACHE`,
-  `docs/` (design docs, ADRs 0001-0010, verification plan, style guide,
+  `docs/` (design docs, ADRs 0001-0012, verification plan, style guide,
   preserved brief).
 - `Makefile`, `scripts/` (`bootstrap`, `env_report`, `lint`, `run_unit`,
   `spike_smoke`, `linux_toolchain_smoke`, M1/M2 build and test runners),
@@ -95,16 +96,23 @@ What exists:
   atomic tests, RV64A/RV64I subsets, xv6 build/run scripts and QEMU control.
   `make test-m3` and `make test-xv6` pass; M1/M2/RV64M regressions remain
   green. M3 design is ADR 0011.
+- M4 platform/tests: `sw/m4/` (minimal Linux 6.12.119 config, DTB, BusyBox
+  1.36.1 config and rootfs, M-mode firmware/SBI), `core_m4`/`m4_soc`,
+  `tb_m4.cpp`, and `docs/reports/m4/` evidence. `make m4-images`, `make
+  test-m4`, and `make test-linux` pass; M4 reaches BusyBox at 271,238,387
+  cycles and finishes a 368,283,115-cycle poweroff run in 252.74 s. M4 design
+  is ADR 0012.
 - Planning baseline commit `0ba0359`; it is also what `origin/main` currently
-  tracks. M0-M3 work is in local commits ahead of `origin/main` (see `git log`).
+  tracks. M0-M4 work is in local commits ahead of `origin/main` (see `git log`).
 - The original `Project_brief.txt` was moved unchanged to
   `docs/reference/project-brief.md`.
 
-What does not exist yet: Linux/DTB/initramfs images (M4), the OoO backend
-(M5), selected riscv-arch-test (waived), and module-level M1 unit benches
-(waived). M3 uses a combinational PTW/TLB and serialized RAM atomics, not final
-memory/cache/commit-stage behavior; see its report for the exact limitations.
-M1 and M2 are accepted; M3 is awaiting review.
+What does not exist yet: the OoO backend (M5), selected riscv-arch-test
+(waived), and module-level M1 unit benches (waived). M3 uses a combinational
+PTW/TLB and serialized RAM atomics, not final memory/cache/commit-stage
+behavior; see its report for the exact limitations. M4 uses the in-order
+`core_m4` reference plus the Linux-only fixes in ADR 0012, not the final OoO
+backend. M1-M3 are accepted; M4 gates are complete and pending review.
 
 Host snapshot (macOS arm64, Darwin, 8 cores, 8 GiB RAM, ~55 GiB free disk
 after installing build tools, Spike, Lima, and the VM):
@@ -230,9 +238,9 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 M7 is optional. Do not skip gates or mark a milestone passed without the exact
 commands and raw logs under `docs/reports/mN/`.
 
-## 7. M0-M2 accepted; M3 complete pending review
+## 7. M0-M3 accepted; M4 gates complete pending review
 
-**Do not start M4 until the user reviews and accepts M3.**
+**M4 gates are complete. Do not start M5 until the user reviews and accepts M4.**
 
 Accepted and verified:
 
@@ -243,10 +251,15 @@ Accepted and verified:
 - **M2 (accepted 2026-11-27):** M/S/U, precise traps, delegation, PMP,
   CLINT/PLIC/UART interrupts, RV64M, firmware, minimal SBI; 7/7 directed,
   13/13 RV64M, M1 regression green. Design: ADR 0010.
-- **M3 (gates complete 2026-11-27, awaiting review):** Sv39/PTW/TLB, 4K/2M/1G,
-  A/D, SUM/MXR, non-canonical/TLB faults, A extension, fences, xv6 shell/`ls`.
-  Evidence: `docs/reports/m3/README.md`, `m3.log`, `xv6.log`,
-  `m1-regression.log`, `m2-regression.log`, `lint.log`. Design: ADR 0011.
+- **M3 (accepted 2026-11-27):** Sv39/PTW/TLB, 4K/2M/1G, A/D, SUM/MXR,
+  non-canonical/TLB faults, A extension, fences, xv6 shell/`ls`. Evidence:
+  `docs/reports/m3/README.md`, `m3.log`, `xv6.log`, `m1-regression.log`,
+  `m2-regression.log`, `lint.log`. Design: ADR 0011.
+- **M4 (gates complete 2026-11-28, awaiting review):** minimal Linux 6.12.119,
+  DTB, BusyBox 1.36.1 static-musl initramfs, M-mode SBI firmware
+  (BASE/TIME/IPI/RFENCE/HSM/SRST plus legacy), QEMU/OpenSBI control. Evidence:
+  `docs/reports/m4/README.md`, `m4.log`, `qemu.log`, build/regression logs.
+  Design: ADR 0012.
 
 Final M3 commands (all pass; logs committed):
 
@@ -268,10 +281,27 @@ simulation patches (16 MiB, ramdisk, polled UART, skipped junk fill), `ma_data`
 excluded by the trap-only policy, and `lrsc` keeping functional evidence while
 its exact SC failure timing is not diffed. The QEMU control is stock xv6.
 
-Next actions after M3 review:
+Final M4 commands (all pass; logs committed):
 
-1. M4: Linux kernel, DTB, BusyBox initramfs, firmware/SBI, QEMU control.
-2. Keep M1/M2/M3 regression commands green at every step.
+```text
+make lint
+make m4-images
+make test-m4
+make test-linux
+make test-m3
+make test-xv6
+make test-isa
+make test-m2
+make test-um
+make test-platform
+make run-hello
+make test-unit
+```
+
+Next actions after M4 review:
+
+1. M5: OoO backend per the accepted baseline, recovery, tracing, counters.
+2. Keep M1/M2/M3/M4 regression commands green at every step.
 3. Do not push; commit locally and report.
 
 The M1 unit-bench/ACT4 waiver does not change the evidence rules: every new
@@ -334,8 +364,9 @@ See [docs/04-risks.md](docs/04-risks.md) for the full register. Highest:
 - [ ] M0/M1 are accepted; review `docs/reports/m0/` and `docs/reports/m1/`.
 - [ ] M2 is accepted; preserve its regression and use ADR 0010 as the baseline.
 - [ ] Preserve the fixed 2-wide fetch and the learning-first rules.
-- [ ] M3 gates are complete; review `docs/reports/m3/README.md` and ADR 0011.
-- [ ] Do not start M4 until the user reviews M3.
+- [ ] M3 is accepted; preserve its regression and use ADR 0011 as the baseline.
+- [ ] M4 gates are complete; review `docs/reports/m4/README.md` and ADR 0012.
+- [ ] Do not start M5 until the user reviews M4.
 
 ## 11. Useful commands
 

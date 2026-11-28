@@ -1,6 +1,6 @@
 # 05 — Repository and documentation structure
 
-**Status: LIVING.** The M0-M2 tree exists (docs, RTL reference cores, models,
+**Status: LIVING.** The M0-M4 tree exists (docs, RTL reference cores, models,
 firmware, tests, scripts, reports). Future directories are created as their
 first real content arrives; empty scaffolding is not committed.
 
@@ -38,8 +38,6 @@ Brian/
 │   │   ├── plan.md
 │   │   ├── test-catalog.md
 │   │   └── commit-trace.md
-│   ├── linux/                      # M4
-│   │   └── bringup.md
 │   ├── microarchitecture/          # M5
 │   │   ├── pipeline.md
 │   │   ├── queues.md
@@ -47,7 +45,8 @@ Brian/
 │   ├── adr/
 │   │   ├── README.md
 │   │   ├── 0000-template.md
-│   │   └── 0001-fixed-2-wide-fetch.md
+│   │   ├── 0001-fixed-2-wide-fetch.md
+│   │   └── 0012-m4-linux-platform.md
 │   ├── diagrams/                   # Mermaid sources for complex diagrams
 │   └── reports/                    # m0/ ... m6/ raw logs + summaries
 ├── include/                        # shared SystemVerilog package/types
@@ -72,16 +71,10 @@ Brian/
 │   ├── assertions/                 # bind files and invariant checkers
 │   └── common/                     # harness utilities; no DUT hierarchy refs
 ├── sw/
-│   ├── bootrom/
-│   ├── firmware/                   # M-mode init + minimal SBI
-│   ├── tests/                      # directed bare-metal tests
-│   └── common/                     # crt0, linker scripts
-├── linux/
-│   ├── configs/                    # pinned kernel/BusyBox configs
-│   ├── dts/                        # brian-virt.dts and includes
-│   ├── initramfs/                  # init script and build
-│   ├── vm/                         # Lima VM build environment (no Docker)
-│   └── patches/                    # minimal, documented, license-checked
+│   ├── m2/                         # M2 firmware/SBI and directed tests
+│   ├── m3/                         # M3 MMU/atomic directed tests
+│   ├── m4/                         # M4 firmware/SBI, DTS, Linux/BusyBox configs
+│   └── xv6/                        # xv6 simulation patches and runner
 ├── scripts/
 │   ├── bootstrap.sh                # tool checks; no secrets
 │   ├── env_report.sh
@@ -92,9 +85,11 @@ Brian/
 │   ├── spike_smoke.sh
 │   ├── linux_toolchain_smoke.sh
 │   ├── run_xv6.sh
-│   ├── build_linux.sh
-│   ├── run_linux.sh
-│   └── compare_transcript.py
+│   ├── build_m4_images.sh
+│   ├── build_m4.sh
+│   ├── run_m4.sh
+│   ├── run_m4_qemu.sh
+│   └── run_m4_qemu.exp
 ├── third_party/
 │   └── THIRD_PARTY.md              # manifest; nothing vendored by default
 └── build/                          # ignored generated artifacts

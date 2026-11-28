@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all m3-sim test-m3 test-xv6 test-m3-all clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all m3-sim test-m3 test-xv6 test-m3-all m4-images m4-sim test-m4 test-linux test-m4-all clean help
 
 all: lint test-unit
 
@@ -80,6 +80,21 @@ test-xv6: m3-sim
 test-m3-all: lint test-unit test-platform test-isa test-m2 test-um test-m3 test-xv6
 	@printf 'M3 MMU/atomic/fence/xv6 gates and prior regressions completed.\n'
 
+m4-images:
+	@scripts/build_m4_images.sh
+
+m4-sim:
+	@scripts/build_m4.sh
+
+test-m4: m4-sim
+	@scripts/run_m4.sh
+
+test-linux: m4-sim
+	@scripts/run_m4_qemu.sh
+
+test-m4-all: lint test-unit test-platform test-isa test-m2 test-um test-m3 test-xv6 test-m4 test-linux
+	@printf 'M4 Linux/DTB/initramfs/SBI, QEMU control, and prior regressions completed.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -106,4 +121,9 @@ help:
 		'make test-m3          M3 MMU, atomics, RV64A, and RV64I subset' \
 		'make test-xv6         Build/boot xv6 and compare ls with QEMU' \
 		'make test-m3-all      lint + prior regressions + M3 + xv6 gates' \
+		'make m4-images        Build Linux Image, BusyBox initramfs, DTB, firmware' \
+		'make m4-sim           Build the M4 Linux simulator' \
+		'make test-m4          Boot Linux to BusyBox, run commands, clean poweroff' \
+		'make test-linux       Run the QEMU control transcript with commands' \
+		'make test-m4-all      lint + prior regressions + M4 + QEMU control' \
 		'make clean            Remove generated build output'

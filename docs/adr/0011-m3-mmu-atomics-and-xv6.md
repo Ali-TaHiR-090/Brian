@@ -1,6 +1,6 @@
 # 0011 — M3 Sv39, atomics, fences, and xv6 reference mechanics
 
-- Status: Accepted for M3 implementation; M3 report review pending
+- Status: Accepted (M3 accepted by the user 2026-11-27)
 - Date: 2026-11-27
 - Owners: assistant (implementation and record), user (milestone direction)
 - Related: ADR 0010, M3 report, `rtl/mmu/mmu.sv`, `rtl/in_order/core_m3.sv`,

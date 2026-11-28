@@ -1,0 +1,484 @@
+miscutils/i2c_tools.c: In function ‘list_i2c_busses_and_exit’:
+miscutils/i2c_tools.c:1152:32: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1152 |   snprintf(path, NAME_MAX, "%s/%s/name",
+      |                                ^~
+miscutils/i2c_tools.c:1152:3: note: ‘snprintf’ output between 25 and 280 bytes into a destination of size 255
+ 1152 |   snprintf(path, NAME_MAX, "%s/%s/name",
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1153 |     i2cdev_path, de->d_name);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1157:10: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1157 |      "%s/%s/device/name",
+      |          ^~
+miscutils/i2c_tools.c:1156:4: note: ‘snprintf’ output between 32 and 287 bytes into a destination of size 255
+ 1156 |    snprintf(path, NAME_MAX,
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1157 |      "%s/%s/device/name",
+      |      ~~~~~~~~~~~~~~~~~~~~
+ 1158 |      i2cdev_path, de->d_name);
+      |      ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1165:10: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1165 |      "%s/%s/device/name",
+      |          ^~
+miscutils/i2c_tools.c:1164:4: note: ‘snprintf’ output between 32 and 287 bytes into a destination of size 255
+ 1164 |    snprintf(path, NAME_MAX,
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1165 |      "%s/%s/device/name",
+      |      ~~~~~~~~~~~~~~~~~~~~
+ 1166 |      i2cdev_path, de->d_name);
+      |      ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1177:12: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1177 |        "%s/%s/device/%s/name",
+      |            ^~
+miscutils/i2c_tools.c:1176:6: note: ‘snprintf’ output between 33 and 543 bytes into a destination of size 255
+ 1176 |      snprintf(path, NAME_MAX,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1177 |        "%s/%s/device/%s/name",
+      |        ~~~~~~~~~~~~~~~~~~~~~~~
+ 1178 |        i2cdev_path, de->d_name,
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~
+ 1179 |        subde->d_name);
+      |        ~~~~~~~~~~~~~~
+procps/powertop.c: In function ‘read_cstate_counts’:
+procps/powertop.c:181:20: warning: ‘%s’ directive writing up to 255 bytes into a region of size 171 [-Wformat-overflow=]
+  181 |   sprintf(buf, "%s/%s/power", "/proc/acpi/processor", d->d_name);
+      |                    ^~
+procps/powertop.c:181:3: note: ‘sprintf’ output between 28 and 283 bytes into a destination of size 192
+  181 |   sprintf(buf, "%s/%s/power", "/proc/acpi/processor", d->d_name);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   53 | static const CODE *const bb_prioritynames = prioritynames;
+      |                                             ^~~~~~~~~~~~~
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   54 | static const CODE *const bb_facilitynames = facilitynames;
+      |                                             ^~~~~~~~~~~~~
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+Trying libraries: crypt m resolv rt
+ Library crypt is not needed, excluding it
+ Library m is not needed, excluding it
+ Library resolv is not needed, excluding it
+ Library rt is not needed, excluding it
+Final link with: <none>
+  /home/foen.guest/m4-src/rootfs//bin/arch -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ash -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/base32 -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/base64 -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/cat -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/chattr -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/chgrp -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/chmod -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/chown -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/conspy -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/cp -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/cpio -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/cttyhack -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/date -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/dd -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/df -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/dmesg -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/dnsdomainname -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/echo -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ed -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/egrep -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/false -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/fatattr -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/fdflush -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/fgrep -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/fsync -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/getopt -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/grep -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/gunzip -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/gzip -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/hostname -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/hush -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ionice -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/iostat -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ipcalc -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/kill -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/link -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/linux32 -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/linux64 -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ln -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/login -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ls -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/lsattr -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/lzop -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/makemime -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mkdir -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mknod -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mktemp -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/more -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mount -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mountpoint -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mpstat -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mt -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/mv -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/netstat -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/nice -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/pidof -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ping -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ping6 -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/pipe_progress -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/printenv -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/ps -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/pwd -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/reformime -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/resume -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/rev -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/rm -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/rmdir -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/rpm -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/run-parts -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/scriptreplay -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/sed -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/setarch -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/setpriv -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/setserial -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/sh -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/sleep -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/stat -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/stty -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/su -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/sync -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/tar -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/touch -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/true -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/umount -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/uname -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/usleep -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/vi -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/watch -> busybox
+  /home/foen.guest/m4-src/rootfs//bin/zcat -> busybox
+  /home/foen.guest/m4-src/rootfs//sbin/acpid -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/adjtimex -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/arp -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/blkid -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/blockdev -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/bootchartd -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/depmod -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/devmem -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/fbsplash -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/fdisk -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/findfs -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/freeramdisk -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/fsck -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/fsck.minix -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/fstrim -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/getty -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/halt -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/hdparm -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/hwclock -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ifconfig -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ifdown -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ifenslave -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ifup -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/insmod -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ip -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ipaddr -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/iplink -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/ipneigh -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/iproute -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/iprule -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/iptunnel -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/klogd -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/logread -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/losetup -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/lsmod -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/makedevs -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mdev -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mkdosfs -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mke2fs -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mkfs.ext2 -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mkfs.minix -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mkfs.vfat -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/mkswap -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/modinfo -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/modprobe -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/nameif -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/pivot_root -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/poweroff -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/raidautorun -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/reboot -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/rmmod -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/route -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/run-init -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/runlevel -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/setconsole -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/slattach -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/start-stop-daemon -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/sulogin -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/swapoff -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/swapon -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/switch_root -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/sysctl -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/syslogd -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/tunctl -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/udhcpc -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/uevent -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/watchdog -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//sbin/zcip -> ../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/[ -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/[[ -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ascii -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/awk -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/basename -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/bc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/beep -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/blkdiscard -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/bunzip2 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/bzcat -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/bzip2 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/cal -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/chpst -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/chrt -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/cksum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/cmp -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/comm -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/crc32 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/crontab -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/cryptpw -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/cut -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/diff -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dirname -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dos2unix -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dpkg -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dpkg-deb -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/du -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/dumpleases -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/eject -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/env -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/envdir -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/envuidgid -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/expand -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/expr -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/factor -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/fallocate -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/find -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/flock -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/fold -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/free -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ftpget -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ftpput -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/fuser -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/groups -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/hd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/head -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/hexdump -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/hexedit -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/hostid -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/id -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/install -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ipcrm -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ipcs -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/killall -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/last -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/less -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/logger -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/logname -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lpq -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lpr -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lsof -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lspci -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lsscsi -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lsusb -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lzcat -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/lzma -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/man -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/md5sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/mesg -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/microcom -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/mkfifo -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/mkpasswd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nl -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nmeter -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nohup -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nproc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nsenter -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/nslookup -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/od -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/passwd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/paste -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/patch -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pgrep -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pkill -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pmap -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/printf -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pscan -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pstree -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/pwdx -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/readlink -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/realpath -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/renice -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/resize -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/rpm2cpio -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/runsv -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/runsvdir -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/rx -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/script -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/seq -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/setfattr -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/setsid -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/setuidgid -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sha1sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sha256sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sha3sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sha512sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/shred -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/shuf -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/smemcap -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/softlimit -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sort -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/split -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ssl_client -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/strings -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sum -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/sv -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/svc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/svok -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tac -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tail -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/taskset -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tcpsvd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tee -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/telnet -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/test -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tftp -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/time -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/timeout -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/top -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tr -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/traceroute -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/traceroute6 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tree -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/truncate -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ts -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tsort -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/tty -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/ttysize -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/udhcpc6 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/udpsvd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unexpand -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/uniq -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unix2dos -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unlink -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unlzma -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unshare -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unxz -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/unzip -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/uptime -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/users -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/uudecode -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/uuencode -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/vlock -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/volname -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/w -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/wall -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/wc -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/wget -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/which -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/who -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/whoami -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/whois -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/xargs -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/xxd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/xz -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/xzcat -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/bin/yes -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/add-shell -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/addgroup -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/adduser -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/arping -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/brctl -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/chat -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/chpasswd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/chroot -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/crond -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/delgroup -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/deluser -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/dhcprelay -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/dnsd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ether-wake -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/fakeidentd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/fbset -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/fdformat -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/fsfreeze -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ftpd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/httpd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/i2cdetect -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/i2cdump -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/i2cget -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/i2cset -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/i2ctransfer -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ifplugd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/inetd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/killall5 -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/lpd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/mim -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/nanddump -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/nandwrite -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/nbd-client -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/nologin -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ntpd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/partprobe -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/popmaildir -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/powertop -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/rdate -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/rdev -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/readahead -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/readprofile -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/remove-shell -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/rtcwake -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/seedrng -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/sendmail -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/svlogd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/telnetd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/tftpd -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubiattach -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubidetach -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubimkvol -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubirename -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubirmvol -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubirsvol -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/ubiupdatevol -> ../../bin/busybox
+  /home/foen.guest/m4-src/rootfs//usr/sbin/udhcpd -> ../../bin/busybox
+
+
+--------------------------------------------------
+You will probably need to make your busybox binary
+setuid root to ensure all configured applets will
+work properly.
+--------------------------------------------------
+

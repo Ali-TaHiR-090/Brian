@@ -4,7 +4,8 @@
 // ports so a 4K/2M/1G walk needs no pipeline stall. This is reference-core
 // timing, not final memory timing.
 module mmu #(
-  parameter int unsigned TLB_ENTRIES = 16
+  parameter int unsigned TLB_ENTRIES = 16,
+  parameter bit FLUSH_GLOBAL_ON_SFENCE = 1'b0
 ) (
   input logic clk_i,
   input logic rst_ni,
@@ -353,11 +354,11 @@ module mmu #(
             if ((sfence_va_i & ~tlb_mask_q[i]) == tlb_tag_q[i] &&
                 (sfence_asid_i == 16'h0 ||
                  sfence_asid_i == tlb_asid_q[i]) &&
-                !tlb_global_q[i]) begin
+                (!tlb_global_q[i] || FLUSH_GLOBAL_ON_SFENCE)) begin
               tlb_valid_q[i] <= 1'b0;
             end
           end else if ((sfence_asid_i == tlb_asid_q[i]) &&
-                       !tlb_global_q[i]) begin
+                       (!tlb_global_q[i] || FLUSH_GLOBAL_ON_SFENCE)) begin
             tlb_valid_q[i] <= 1'b0;
           end
         end

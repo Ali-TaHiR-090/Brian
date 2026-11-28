@@ -11,9 +11,9 @@ These words are used precisely throughout the repository:
 - **Verified** — named tests ran, and their logs are committed. Only then may a
   document say a feature works.
 
-The repository is currently in the **M3-complete, review-pending** state:
-M0, M1, and M2 are accepted, and the M3 Sv39/atomic/fence/xv6 gates pass.
-The out-of-order backend has not started. See the
+The repository is currently in the **M4-review** state: M0-M3 are accepted,
+and the M4 Linux/DTB/initramfs/SBI/QEMU gates are complete awaiting user
+review. See the [M4 report](reports/m4/README.md) and
 [M3 report](reports/m3/README.md).
 
 ## Normative documents

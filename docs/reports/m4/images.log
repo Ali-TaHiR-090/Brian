@@ -1,0 +1,6 @@
+/opt/homebrew/opt/riscv64-elf-binutils/bin/riscv64-elf-ld: warning: build/m4/firmware.elf has a LOAD segment with RWX permissions
+M4 images:
+-rwxrwxr-x  1 foen  staff   3.2M Nov 28 14:26 build/m4/Image
+-rwxr-xr-x  1 foen  staff   8.3K Nov 28 15:52 build/m4/firmware.elf
+-rw-rw-r--  1 foen  staff   804K Nov 28 15:52 build/m4/initramfs.cpio.gz
+-rw-r--r--  1 foen  staff   1.6K Nov 28 15:52 build/m4/linux.dtb

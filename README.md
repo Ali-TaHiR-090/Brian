@@ -8,18 +8,23 @@ modified by a human. That constrains the design as much as the ISA does.
 
 ## Status
 
-**M0, M1, and M2 accepted. M3 gates complete; awaiting user review.** The in-order
-RV64I reference core boots hello, passes all 54 pinned `rv64ui` tests, and
-matches Spike on all 54 commit traces. ACT4 and separate unit benches are
-waived by [ADR 0009](docs/adr/0009-m1-acceptance-scope.md); M1 was accepted
-2026-11-24.
-M2 adds M/S/U privilege, precise traps and delegation, PMP, CLINT/PLIC and
-UART interrupts, RV64M, boot firmware, and minimal SBI; it was accepted on
-2026-11-27. M3 adds Sv39/PTW/TLB, atomics, fences, and xv6; the directed MMU/atomic suite,
-RV64A/RV64I Spike subsets, xv6 shell/`ls`, and QEMU listing comparison pass.
-See the [M3 report](docs/reports/m3/README.md), [M2 report](docs/reports/m2/README.md),
-[M1 report](docs/reports/m1/README.md), and [M0 evidence](docs/reports/m0/README.md). Milestone gates and evidence
-rules are in [docs/03-milestones.md](docs/03-milestones.md). M4 (Linux/DTB/initramfs) is next after M3 review.
+**M0, M1, M2, and M3 are accepted. M4 gates are complete awaiting user
+review.** The in-order RV64I reference core boots hello, passes all 54 pinned
+`rv64ui` tests, and matches Spike on all 54 commit traces. ACT4 and separate
+unit benches are waived by [ADR 0009](docs/adr/0009-m1-acceptance-scope.md);
+M1 was accepted 2026-11-24. M2 adds M/S/U privilege, precise traps and
+delegation, PMP, CLINT/PLIC and UART interrupts, RV64M, boot firmware, and
+minimal SBI; it was accepted on 2026-11-27. M3 adds Sv39/PTW/TLB, atomics,
+fences, and xv6; the directed MMU/atomic suite, RV64A/RV64I Spike subsets,
+xv6 shell/`ls`, and QEMU listing comparison pass.
+M4 adds a minimal Linux 6.12.119 `Image`, DTB, BusyBox 1.36.1 initramfs,
+M-mode SBI firmware, and QEMU/OpenSBI control. It reaches the BusyBox shell,
+runs `uname -a` and `cat /proc/cpuinfo`, and exits through `poweroff` inside
+the 30-minute budget. See the [M4 report](docs/reports/m4/README.md),
+[M3 report](docs/reports/m3/README.md), [M2 report](docs/reports/m2/README.md),
+[M1 report](docs/reports/m1/README.md), and [M0 evidence](docs/reports/m0/README.md).
+Milestone gates and evidence rules are in
+[docs/03-milestones.md](docs/03-milestones.md). M5 is not started.
 
 Start here for a cold handoff: [AGENTS.md](AGENTS.md).
 
@@ -73,9 +78,10 @@ the LEGO SPIKE cask, not the RISC-V ISA simulator. See the
 | [docs/reports/m1/README.md](docs/reports/m1/README.md) | M1 in-order core evidence and open items |
 | [docs/reports/m2/README.md](docs/reports/m2/README.md) | M2 privilege/interrupt/firmware evidence |
 | [docs/reports/m3/README.md](docs/reports/m3/README.md) | M3 Sv39/atomics/fences/xv6 evidence |
+| [docs/reports/m4/README.md](docs/reports/m4/README.md) | M4 Linux/DTB/initramfs/SBI/QEMU evidence |
 | [docs/07-verification-plan.md](docs/07-verification-plan.md) | Verification levels, golden models, evidence rules |
 | [docs/08-style-guide.md](docs/08-style-guide.md) | RTL/repository style rules |
-| [docs/adr/](docs/adr/) | Architecture Decision Records (0001-0011) |
+| [docs/adr/](docs/adr/) | Architecture Decision Records (0001-0012) |
 
 ## Working rules
 

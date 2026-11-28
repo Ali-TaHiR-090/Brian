@@ -1,0 +1,154 @@
+spawn qemu-system-riscv64 -M virt -m 128M -smp 1 -nographic -kernel build/m4/Image -dtb build/m4/linux.dtb -initrd build/m4/initramfs.cpio.gz -append console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init no4lvl
+
+OpenSBI v1.8.1
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : brian,m4
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 1000000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : ---
+Platform Shutdown Device    : ---
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,pmu,dbcn,fwft,legacy,dbtr,sse
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region04            : 0x000000000c000000-0x000000000fffffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000087e00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,sdtrig
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+Linux version 6.12.119 (foen@lima-brian) (riscv64-linux-musl-gcc (GCC) 9.4.0, GNU ld (GNU Binutils) 2.44) #2 Sat Nov 28 14:26:00 PKT 2026
+Machine model: brian,m4
+SBI specification v3.0 detected
+SBI implementation ID=0x1 Version=0x10008
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI DBCN extension detected
+earlycon: uart8250 at MMIO 0x0000000010000000 (options '')
+printk: legacy bootconsole [uart8250] enabled
+Disabled 4-level and 5-level paging
+Disabled 4-level and 5-level paging
+OF: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+OF: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+Zone ranges:
+  DMA32    [mem 0x0000000080000000-0x0000000087ffffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000080000000-0x000000008005ffff]
+  node   0: [mem 0x0000000080060000-0x0000000087ffffff]
+Initmem setup node 0 [mem 0x0000000080000000-0x0000000087ffffff]
+riscv: base ISA extensions 
+riscv: ELF capabilities 
+Kernel command line: console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init no4lvl console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init no4lvl
+Dentry cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+Inode-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 32768
+mem auto-init: stack:__user(zero), heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+riscv-intc: 64 local interrupts mapped
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+sched_clock: 64 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=10000000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+ASID allocator using 16 bits (65536 entries)
+Memory: 123360K/131072K available (1915K kernel code, 616K rwdata, 513K rodata, 196K init, 302K bss, 6792K reserved, 0K cma-reserved)
+devtmpfs: initialized
+futex hash table entries: 256 (order: 1, 6144 bytes, linear)
+cpu0: Ratio of byte access time to unaligned word access is 8.00, unaligned accesses are fast
+clocksource: Switched to clocksource riscv_clocksource
+Unpacking initramfs...
+Freeing initrd memory: 800K
+workingset: timestamp_bits=62 max_order=15 bucket_order=0
+riscv-plic: interrupt-controller@c000000: mapped 31 interrupts with 1 handlers for 2 contexts.
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+printk: legacy console [ttyS0] disabled
+10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 1, base_baud = 230400) is a 16550A
+printk: legacy console [ttyS0] enabled
+printk: legacy console [ttyS0] enabled
+printk: legacy bootconsole [uart8250] disabled
+printk: legacy bootconsole [uart8250] disabled
+clk: Disabling unused clocks
+Freeing unused kernel image (initmem) memory: 196K
+Kernel memory protection not selected by kernel config.
+Run /init as init process
+
+Brian M4 Linux: initramfs ready
+Linux (none) 6.12.119 #2 Sat Nov 28 14:26:00 PKT 2026 riscv64 GNU/Linux
+processor	: 0
+hart		: 0
+isa		: rv64
+mmu		: sv39
+mvendorid	: 0x0
+marchid		: 0x2a
+mimpid		: 0x0
+hart isa	: rv64
+
+M4 shell ready. Type poweroff to exit.
+/bin/sh: can't access tty; job control turned off
+brian# uname -a
+Linux (none) 6.12.119 #2 Sat Nov 28 14:26:00 PKT 2026 riscv64 GNU/Linux
+brian# cat /proc/cpuinfo
+processor	: 0
+hart		: 0
+isa		: rv64
+mmu		: sv39
+mvendorid	: 0x0
+marchid		: 0x2a
+mimpid		: 0x0
+hart isa	: rv64
+
+brian# poweroff
+reboot: Power down
+QEMU: Terminated
+

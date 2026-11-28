@@ -1,6 +1,8 @@
 // RV64I + Zicsr/Zifencei decoder for the M1 in-order reference core.
 // No M, A, F, D, or compressed instructions at M1.
-module decoder (
+module decoder #(
+  parameter bit CSR_IMMEDIATE = 1'b0
+) (
   input logic [31:0] instr_i,
   output decoded_t dec_o
 );
@@ -286,6 +288,10 @@ module decoder (
       7'b1110011: begin  // Zicsr + MRET/SRET; ECALL/EBREAK are M2 work
         dec_o.csr_addr = instr_i[31:20];
         dec_o.csr_op = funct3;
+        if (CSR_IMMEDIATE) begin
+          // CSR immediate forms encode the 5-bit source in the rs1 field.
+          dec_o.imm = {59'h0, instr_i[19:15]};
+        end
         dec_o.reg_write = (instr_i[11:7] != 5'd0);
         case (funct3)
           3'b000: begin

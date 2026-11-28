@@ -1,10 +1,10 @@
 # 02 — Architecture and platform specification
 
 **Status: ACCEPTED with M0 (2026-11-22); implemented through the M3
-reference core, with M3 review pending.** The in-order reference, M2
+reference core and M4 Linux bring-up. M4 gates are complete pending review.** The in-order reference, M2
 privilege/interrupt path, and M3 MMU/atomic/xv6 path exist and are tested;
 the OoO backend is still specification. "MUST/SHOULD" here means the implementation must match; it is
-not evidence beyond the linked reports. ADRs 0001-0011 record the decisions;
+not evidence beyond the linked reports. ADRs 0001-0012 record the decisions;
 the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`.
 
 ## 1. Scope
@@ -772,11 +772,11 @@ QEMU where possible. The required nodes and properties are:
   model = "Brian RV64IMA Virt";
 
   chosen {
-    bootargs = "console=ttyS0 earlycon=uart8250,mmio,0x10000000 \
-                init=/sbin/init";
+    bootargs = "console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 \
+                rdinit=/init no4lvl";
     stdout-path = "/soc/serial@10000000";
     linux,initrd-start = <0x0 0x84000000>;
-    linux,initrd-end   = <0x0 0x84000000>; /* patched at build time */
+    linux,initrd-end   = <0x0 0x84800000>; /* fixed 8 MiB window */
   };
 
   memory@80000000 {
@@ -851,8 +851,9 @@ Notes:
 - The exact `riscv,isa`/`riscv,isa-extensions` properties accepted by the
   pinned Linux version are validated at M4. Both forms are provided so older
   and newer parsers can read the ISA string.
-- The DTB is a build artifact; the source-of-truth DTS lives under `linux/dts`
-  once M4 starts. Initrd start/end and bootargs are patched reproducibly.
+- The DTB is a build artifact; the source-of-truth DTS lives at
+  `sw/m4/linux.dts`. The initrd start/end is a fixed 8 MiB window; the current
+  BusyBox image uses 804 KiB and must stay within that window.
 - `riscv,ndev` reflects the implemented PLIC sources, not QEMU's full device
   set.
 

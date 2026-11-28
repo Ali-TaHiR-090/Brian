@@ -1,8 +1,8 @@
 # 04 — Technical risks and retirement plans
 
-**Status: LIVING.** M0/M1/M2 are accepted and M3 gates pass pending review;
-the register remains active for M4-M6. Observed facts and retirement evidence are
-in the milestone reports under `docs/reports/`.
+**Status: LIVING.** M0-M3 are accepted; M4 gates are complete pending review.
+The register remains active for M5-M6. Observed facts and retirement evidence
+are in the milestone reports under `docs/reports/`.
 
 Scoring: Likelihood and impact are H/M/L judgments. "Retirement" means a
 concrete action whose result can be shown in a milestone report. Residual risk
@@ -89,6 +89,11 @@ expanding ISA scope.
 **Pass signal:** M4 transcript plus QEMU control; documented list of every
 kernel-required feature and where it is implemented. No undeclared ISA
 expansion.
+
+**M4 result:** Linux 6.12.119 boots to BusyBox with `rv64ima`/`lp64`, no C/F/D,
+Sv39 through `no4lvl`, and the same kernel/DTB/initramfs reach the shell under
+QEMU/OpenSBI. The only L RTL changes found were CSR-immediate decoding and a
+Linux-fixmap global TLB flush; they are isolated in `core_m4` by ADR 0012.
 
 **Residual:** kernel behavior may differ from QEMU; mitigated by the boot log
 and the reference.
@@ -200,6 +205,10 @@ competes for RAM.
 **Pass signal:** an M1/M4 timing report with exact commands; M4 boot inside the
 agreed budget or an ADR for the remedy.
 
+**M4 result:** the M4 run reaches the shell at 271,238,387 cycles and
+finishes with poweroff at 368,283,115 cycles in 252.74 s wall time, inside the
+30-minute budget; see `docs/reports/m4/README.md`.
+
 ### R-08 — Performance without prediction
 
 **Why:** With static not-taken prediction, every taken branch, JAL, and JALR
@@ -266,12 +275,17 @@ interact. A DTB with stale initrd pointers is a silent boot failure.
   the image manifest.
 - Build scripts are non-interactive, use checksums, and keep sources/artifacts
   outside git.
-- Boot scripts regenerate/patch the DTB from the actual initramfs size and
-  record the SHA-256 of every image in the report.
+- The M4 DTB uses a fixed 8 MiB initramfs window (804 KiB currently used) and
+  records the SHA-256 of every image/config in the report. Regenerate the DTB
+  if the reserved window ever changes.
 - Rebuild from clean at least once per milestone.
 
 **Pass signal:** clean rebuild produces the recorded hashes (or documented
 nondeterminism) and boots; the report lists all versions.
+
+**M4 result:** pinned Linux/BusyBox versions, configs, source checksums, and
+image hashes are in `sw/m4/README.md` and
+`docs/reports/m4/artifacts.sha256`; `make m4-images` rebuilds the image set.
 
 ### R-12 — License and third-party contamination
 

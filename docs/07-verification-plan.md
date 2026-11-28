@@ -1,8 +1,7 @@
 # 07 — Verification plan (M0 baseline)
 
-**Status: LIVING; M0-M3 executed.** M0-M2 are accepted, and the M3 MMU/atomic/
-fence/xv6 gates pass pending review. The plan grows at each milestone; M4 adds
-Linux, DTB, and initramfs coverage.
+**Status: LIVING; M0-M3 executed and accepted; M4 gates complete awaiting review.**
+M5 is not started. The plan grows at each milestone.
 
 ## 1. Principles
 

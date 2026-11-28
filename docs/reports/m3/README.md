@@ -1,7 +1,7 @@
 # M3 report — Sv39, atomics, fences, and xv6
 
-**Status: COMPLETE — awaiting user review.** M3 gates pass in the working tree;
-M4 has not started. M3 is not marked accepted until the user reviews this report.
+**Status: ACCEPTED by the user on 2026-11-27.** M3 gates pass; M4 gates are
+complete and awaiting review.
 
 - Date: 2026-11-27
 - Owner: Ali Tahir
@@ -12,7 +12,7 @@ M4 has not started. M3 is not marked accepted until the user reviews this report
 - xv6 source pin: `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
 - Tests: riscv-tests `3df703cd52d5f0d8224e3c50bf03c6cb70efff98`,
   env `6de71edb142be36319e380ce782c3d1830c65d68`
-- Reviewer: user (pending)
+- Reviewer: user (accepted 2026-11-27)
 
 ## 1. Gate evidence
 

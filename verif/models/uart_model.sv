@@ -55,7 +55,8 @@ module uart_model (
         UART_RBR_THR_DLL: resp_rdata_o = {56'h0, rbr_q};
         UART_IER_DLM: resp_rdata_o = {56'h0, ier_q};
         UART_IIR_FCR: resp_rdata_o = {56'h0,
-                                      (rx_ready_q && ier_q[0]) ? 8'h04 : 8'h01};
+                                      (rx_ready_q && ier_q[0]) ? 8'h04 :
+                                      ((tx_irq_q && ier_q[1]) ? 8'h02 : 8'h01)};
         UART_LCR: resp_rdata_o = {56'h0, lcr_q};
         UART_MCR: resp_rdata_o = {56'h0, mcr_q};
         UART_LSR: resp_rdata_o = {56'h0, lsr_value};
@@ -97,7 +98,10 @@ module uart_model (
             tx_data_o <= req_wdata_i;
             tx_irq_q <= 1'b1;
           end
-          UART_IER_DLM: ier_q <= req_wdata_i[7:0];
+          UART_IER_DLM: begin
+            ier_q <= req_wdata_i[7:0];
+            tx_irq_q <= req_wdata_i[1];
+          end
           UART_LCR: lcr_q <= req_wdata_i[7:0];
           UART_MCR: mcr_q <= req_wdata_i[7:0];
           UART_SCR: scr_q <= req_wdata_i[7:0];
