@@ -218,7 +218,7 @@ module core_m2 (
     .csr_src_i(csr_src),
     .csr_rdata_o(csr_rdata),
     .csr_illegal_o(csr_illegal),
-    .commit_i(mem_wb_valid_q),
+    .commit_count_i({1'b0, mem_wb_valid_q}),
     .trap_i(trap_i),
     .trap_is_interrupt_i(trap_is_interrupt),
     .trap_pc_i(trap_pc),

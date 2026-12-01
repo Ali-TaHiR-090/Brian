@@ -67,6 +67,7 @@ module decoder #(
           dec_o.illegal = 1'b0;
           dec_o.imm = {{52{imm_i[11]}}, imm_i};
           dec_o.jalr = 1'b1;
+          dec_o.uses_rs1 = 1'b1;
           dec_o.reg_write = 1'b1;
           dec_o.alu_op = ALU_ADD;
         end
@@ -84,12 +85,15 @@ module decoder #(
         if (!dec_o.illegal) begin
           dec_o.imm = {{51{imm_b[12]}}, imm_b};
           dec_o.branch = 1'b1;
+          dec_o.uses_rs1 = 1'b1;
+          dec_o.uses_rs2 = 1'b1;
         end
       end
       7'b0000011: begin  // loads
         dec_o.illegal = 1'b0;
         dec_o.imm = {{52{imm_i[11]}}, imm_i};
         dec_o.mem_read = 1'b1;
+        dec_o.uses_rs1 = 1'b1;
         dec_o.reg_write = 1'b1;
         dec_o.alu_op = ALU_ADD;
         dec_o.alu_b_imm = 1'b1;
@@ -108,6 +112,8 @@ module decoder #(
         dec_o.illegal = 1'b0;
         dec_o.imm = {{52{imm_s[11]}}, imm_s};
         dec_o.mem_write = 1'b1;
+        dec_o.uses_rs1 = 1'b1;
+        dec_o.uses_rs2 = 1'b1;
         dec_o.alu_op = ALU_ADD;
         dec_o.alu_b_imm = 1'b1;
         case (funct3)
@@ -120,6 +126,7 @@ module decoder #(
       end
       7'b0010011: begin  // OP-IMM
         dec_o.illegal = 1'b0;
+        dec_o.uses_rs1 = 1'b1;
         dec_o.alu_b_imm = 1'b1;
         dec_o.reg_write = 1'b1;
         case (funct3)
@@ -153,6 +160,7 @@ module decoder #(
       end
       7'b0011011: begin  // OP-IMM-32
         dec_o.illegal = 1'b0;
+        dec_o.uses_rs1 = 1'b1;
         dec_o.alu_b_imm = 1'b1;
         dec_o.reg_write = 1'b1;
         dec_o.word_op = 1'b1;
@@ -182,6 +190,8 @@ module decoder #(
       end
       7'b0110011: begin  // OP
         dec_o.illegal = 1'b0;
+        dec_o.uses_rs1 = 1'b1;
+        dec_o.uses_rs2 = 1'b1;
         dec_o.reg_write = 1'b1;
         if (funct7 == 7'b0000000) begin
           case (funct3)
@@ -217,6 +227,8 @@ module decoder #(
       end
       7'b0111011: begin  // OP-32
         dec_o.illegal = 1'b0;
+        dec_o.uses_rs1 = 1'b1;
+        dec_o.uses_rs2 = 1'b1;
         dec_o.reg_write = 1'b1;
         dec_o.word_op = 1'b1;
         if (funct7 == 7'b0000000) begin
@@ -259,17 +271,22 @@ module decoder #(
         case (funct5)
           5'b00010: begin  // LR
             dec_o.lr = 1'b1;
+            dec_o.uses_rs1 = 1'b1;
             dec_o.mem_read = 1'b1;
             dec_o.amo_op = funct5;
           end
           5'b00011: begin  // SC
             dec_o.sc = 1'b1;
+            dec_o.uses_rs1 = 1'b1;
+            dec_o.uses_rs2 = 1'b1;
             dec_o.mem_write = 1'b1;
             dec_o.amo_op = funct5;
           end
           5'b00000, 5'b00001, 5'b00100, 5'b01000,
           5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: begin
             dec_o.amo = 1'b1;
+            dec_o.uses_rs1 = 1'b1;
+            dec_o.uses_rs2 = 1'b1;
             dec_o.mem_read = 1'b1;
             dec_o.mem_write = 1'b1;
             dec_o.amo_op = funct5;
@@ -279,7 +296,8 @@ module decoder #(
       end
       7'b0001111: begin  // FENCE / FENCE.I
         if (funct3 == 3'b000) begin
-          dec_o.illegal = 1'b0;  // fence is a no-op on this single-hart core
+          dec_o.illegal = 1'b0;
+          dec_o.fence = 1'b1;
         end else if (funct3 == 3'b001) begin
           dec_o.illegal = 1'b0;
           dec_o.fence_i = 1'b1;
@@ -298,6 +316,8 @@ module decoder #(
             if ((funct7 == 7'b0001001) && (instr_i[11:7] == 5'd0)) begin
               dec_o.illegal = 1'b0;
               dec_o.sfence_vma = 1'b1;
+              dec_o.uses_rs1 = 1'b1;
+              dec_o.uses_rs2 = 1'b1;
             end else if ((funct7 == 7'b0011000) && (instr_i[19:15] == 5'd0) &&
                          (instr_i[24:20] == 5'b00010)) begin
               dec_o.illegal = 1'b0;
@@ -327,9 +347,9 @@ module decoder #(
               dec_o.csr_addr = 12'h305;  // mtvec
             end
           end
-          3'b001: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = 1'b1; end
-          3'b010: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end
-          3'b011: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end
+          3'b001: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.uses_rs1 = 1'b1; dec_o.csr_write = 1'b1; end
+          3'b010: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.uses_rs1 = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end
+          3'b011: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.uses_rs1 = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end
           3'b101: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = 1'b1; end
           3'b110: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end
           3'b111: begin dec_o.illegal = 1'b0; dec_o.csr_read = 1'b1; dec_o.csr_write = (instr_i[19:15] != 5'd0); end

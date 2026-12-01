@@ -1,9 +1,10 @@
 # 02 — Architecture and platform specification
 
 **Status: ACCEPTED with M0 (2026-11-22); implemented through the M3
-reference core and M4 Linux bring-up. M4 gates are complete pending review.** The in-order reference, M2
-privilege/interrupt path, and M3 MMU/atomic/xv6 path exist and are tested;
-the OoO backend is still specification. "MUST/SHOULD" here means the implementation must match; it is
+reference core, M4 Linux bring-up, and M5 OoO backend. M5 gates are complete
+and awaiting review (see `docs/reports/m5/`).** The in-order reference, M2
+privilege/interrupt path, M3 MMU/atomic/xv6 path, M4 Linux path, and M5 OoO
+core exist and are tested. "MUST/SHOULD" here means the implementation must match; it is
 not evidence beyond the linked reports. ADRs 0001-0012 record the decisions;
 the fixed 2-wide fetch is in `adr/0001-fixed-2-wide-fetch.md`.
 

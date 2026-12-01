@@ -64,14 +64,16 @@
  // in both user and kernel space.
 --- a/kernel/uart.c
 +++ b/kernel/uart.c
-@@ -68,8 +68,8 @@
+@@ -68,8 +68,10 @@
    // reset and enable FIFOs.
    WriteReg(FCR, FCR_FIFO_ENABLE | FCR_FIFO_CLEAR);
  
 -  // enable transmit and receive interrupts.
 -  WriteReg(IER, IER_TX_ENABLE | IER_RX_ENABLE);
-+  // Simulation-core patch: RX interrupt only; TX is polled above.
-+  WriteReg(IER, IER_RX_ENABLE);
++  // Simulation-core patch: console input is polled (consoleread polls
++  // uartgetc); leaving RX interrupts enabled races the poller for RBR.
++  // The M2 directed test still covers the UART/PLIC interrupt path.
++  WriteReg(IER, 0);
  
    initlock(&tx_lock, "uart");
  }

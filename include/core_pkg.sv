@@ -71,6 +71,7 @@ package core_pkg;
     logic csr_write;
     logic [2:0] csr_op;
     logic [11:0] csr_addr;
+    logic fence;
     logic fence_i;
     logic word_op;
     logic illegal;
@@ -80,6 +81,8 @@ package core_pkg;
     logic amo;
     logic [4:0] amo_op;
     logic sfence_vma;
+    logic uses_rs1;
+    logic uses_rs2;
   } decoded_t;
 
   typedef struct packed {

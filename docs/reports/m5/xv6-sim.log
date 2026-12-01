@@ -1,0 +1,4 @@
+UART: \nxv6 kernel is booting\n\ninit: starting sh\n$ .              1 1 1024\n..             1 1 1024\nREADME         2 2 2441\ncat            2 3 37280\necho           2 4 36096\nforktest       2 5 18376\ngrep           2 6 44896\ninit           2 7 36440\nkill           2 8 36000\nln             2 9 35800\nls             2 10 43448\nmkdir          2 11 36064\nrm             2 12 36040\nsh             2 13 59600\nstressfs       2 14 36880\nusertests      2 15 215088\ngrind          2 16 51920\nwc             2 17 38280\nzombie         2 18 35344\nlogstress      2 19 38056\nforphan        2 20 36800\ndorphan        2 21 36256\nsync           2 22 35432\nconsole        3 23 0\n$ 
+TRAPS: 0
+PERF cycles=100000001 commits=69477130 redirects=16730511 recovery=19195498 undo=31044821 iqfull=24 lsufull=44996 sqfull=0 branches=19234271 mispredicts=16729643
+PASS: xv6 transcript

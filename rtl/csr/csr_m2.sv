@@ -14,7 +14,7 @@ module csr_m2 (
   input logic [63:0] csr_src_i,
   output logic [63:0] csr_rdata_o,
   output logic csr_illegal_o,
-  input logic commit_i,
+  input logic [1:0] commit_count_i,
 
   // Trap entry: exceptions are taken at EX/MEM; interrupts at WB.
   input logic trap_i,
@@ -358,7 +358,7 @@ module csr_m2 (
       stimecmp_q <= 64'hFFFFFFFFFFFFFFFF;
     end else begin
       mcycle_q <= mcycle_q + 64'h1;
-      if (commit_i) minstret_q <= minstret_q + 64'h1;
+      minstret_q <= minstret_q + {62'h0, commit_count_i};
 
       if (trap_i) begin
         if (trap_to_s) begin

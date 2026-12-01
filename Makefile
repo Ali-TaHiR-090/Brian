@@ -12,7 +12,7 @@ SV_SRCS := \
 	verif/toy/toy_controller.sv \
 	verif/toy/toy_top.sv
 
-.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all m3-sim test-m3 test-xv6 test-m3-all m4-images m4-sim test-m4 test-linux test-m4-all clean help
+.PHONY: all lint test-unit test env-report bootstrap-check spike-smoke linux-toolchain-smoke m0-gate m1-sim run-hello test-isa spike-diff test-platform m2-sim test-m2 test-um test-m2-all m3-sim test-m3 test-xv6 test-m3-all m4-images m4-sim test-m4 test-linux test-m4-all m5-sim test-m5-isa test-m5-xv6 test-m5-linux test-m5 test-m5-all clean help
 
 all: lint test-unit
 
@@ -95,6 +95,24 @@ test-linux: m4-sim
 test-m4-all: lint test-unit test-platform test-isa test-m2 test-um test-m3 test-xv6 test-m4 test-linux
 	@printf 'M4 Linux/DTB/initramfs/SBI, QEMU control, and prior regressions completed.\n'
 
+m5-sim:
+	@scripts/build_m5.sh
+
+test-m5-isa: m5-sim
+	@scripts/run_m5_isa.sh
+
+test-m5-xv6: m5-sim
+	@scripts/run_m5_xv6.sh
+
+test-m5-linux: m5-sim
+	@scripts/run_m5_linux.sh
+
+test-m5: test-m5-isa test-m5-xv6 test-m5-linux
+	@printf 'M5 OoO ISA, xv6, and Linux gates completed.\n'
+
+test-m5-all: lint test-unit test-platform test-isa test-m2 test-um test-m3 test-xv6 test-m4 test-linux test-m5
+	@printf 'M5 OoO backend and all prior milestone regressions completed.\n'
+
 clean:
 	rm -rf $(BUILD_DIR)
 
@@ -126,4 +144,10 @@ help:
 		'make test-m4          Boot Linux to BusyBox, run commands, clean poweroff' \
 		'make test-linux       Run the QEMU control transcript with commands' \
 		'make test-m4-all      lint + prior regressions + M4 + QEMU control' \
+		'make m5-sim           Build the M5 out-of-order simulator' \
+		'make test-m5-isa      M5 RV64I/RV64M/RV64A suites with Spike trace diffs' \
+		'make test-m5-xv6      Boot xv6 on the M5 OoO core' \
+		'make test-m5-linux    Boot Linux/BusyBox on the M5 OoO core' \
+		'make test-m5          M5 ISA, xv6, and Linux gates' \
+		'make test-m5-all      lint + all prior regressions + M5 gates' \
 		'make clean            Remove generated build output'
