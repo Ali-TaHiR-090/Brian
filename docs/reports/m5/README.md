@@ -1,6 +1,6 @@
 # M5 — out-of-order backend
 
-**Status: gates complete 2026-12-01, awaiting user review.** The OoO core
+**Status: accepted 2026-12-01.** The OoO core
 passes the ISA suites and Spike diffs, the recovery soak, xv6, and
 Linux/BusyBox. Commit-gated CSR writes are retained as the correct policy.
 

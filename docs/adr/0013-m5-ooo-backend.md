@@ -1,6 +1,6 @@
 # ADR 0013 — M5 out-of-order backend and conservative memory policy
 
-- **Status:** Proposed (M5 gates complete 2026-12-01; awaiting user review)
+- **Status:** Accepted 2026-12-01
 - **Date:** 2026-11-30
 - **Supersedes:** none
 - **Related:** ADR 0001 (fixed 2-wide fetch), ADR 0005 (branch recovery),

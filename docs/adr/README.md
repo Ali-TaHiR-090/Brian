@@ -34,6 +34,8 @@ The DSE outline maps each axis to an ADR. The user settled the choices on
 | 0009 | M1 acceptance without ACT4 or separate unit benches | Accepted 2026-11-24 |
 | 0010 | M2 reference-core privilege/interrupt mechanics | Accepted 2026-11-27 |
 | 0011 | M3 Sv39, atomics, fences, and xv6 mechanics | Accepted for M3 implementation 2026-11-27 |
+| 0012 | M4 Linux platform, SBI firmware, and QEMU control | Accepted |
+| 0013 | M5 out-of-order backend and conservative memory policy | Accepted 2026-12-01 |
 
 The numbering in the DSE table is indicative. If a decision splits or merges,
 the DSE and this index are updated together; existing ADR numbers never move.
@@ -51,3 +53,5 @@ the DSE and this index are updated together; existing ADR numbers never move.
 - [0009 — M1 acceptance scope](0009-m1-acceptance-scope.md)
 - [0010 — M2 reference privilege/interrupt mechanics](0010-m2-reference-privilege-mechanics.md)
 - [0011 — M3 Sv39, atomics, fences, and xv6](0011-m3-mmu-atomics-and-xv6.md)
+- [0012 — M4 Linux platform](0012-m4-linux-platform.md)
+- [0013 — M5 out-of-order backend](0013-m5-ooo-backend.md)

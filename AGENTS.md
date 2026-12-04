@@ -9,12 +9,10 @@
   `origin/main` currently tracks. M0 scaffolding (license, ADRs, scripts,
   non-pipeline models) is in local commits ahead of `origin/main` (see
   `git log`).
-- **Phase:** M0 accepted; M1 accepted 2026-11-24 under ADR 0009; M2 accepted
-  2026-11-27; M3 accepted 2026-11-27; M4 accepted. M5 gates are **complete
-  2026-12-01 and awaiting user review**: OoO ISA/Spike, recovery soak, xv6,
-  Linux/BusyBox, and all prior regressions pass. See
-  `docs/reports/m5/README.md` and ADR 0013. Do not start M6 until M5 is
-  reviewed; do not push.
+- **Phase:** M0-M4 accepted; **M5 accepted 2026-12-01** under ADR 0013.
+  OoO ISA/Spike, recovery soak, xv6, Linux/BusyBox, and all prior regressions
+  pass. See `docs/reports/m5/README.md`. **Do not start M6** until the user
+  asks; do not push.
 - **Working tree:** branch `main`. Do not push without explicit approval.
 
 This file is the entry point for any new agent. Read it fully before acting.
@@ -245,9 +243,9 @@ Full detail: [docs/03-milestones.md](docs/03-milestones.md).
 M7 is optional. Do not skip gates or mark a milestone passed without the exact
 commands and raw logs under `docs/reports/mN/`.
 
-## 7. M0-M4 accepted; M5 gates complete pending review
+## 7. M0-M5 accepted; M6 not started
 
-**M4 is accepted. M5 gates are complete and awaiting review. Do not start M6.**
+**M4 is accepted. M5 is accepted 2026-12-01. Do not start M6.**
 
 Accepted and verified:
 
@@ -262,11 +260,14 @@ Accepted and verified:
   non-canonical/TLB faults, A extension, fences, xv6 shell/`ls`. Evidence:
   `docs/reports/m3/README.md`, `m3.log`, `xv6.log`, `m1-regression.log`,
   `m2-regression.log`, `lint.log`. Design: ADR 0011.
-- **M4 (gates complete 2026-11-28, awaiting review):** minimal Linux 6.12.119,
+- **M4 (accepted):** minimal Linux 6.12.119,
   DTB, BusyBox 1.36.1 static-musl initramfs, M-mode SBI firmware
   (BASE/TIME/IPI/RFENCE/HSM/SRST plus legacy), QEMU/OpenSBI control. Evidence:
   `docs/reports/m4/README.md`, `m4.log`, `qemu.log`, build/regression logs.
   Design: ADR 0012.
+- **M5 (accepted 2026-12-01):** OoO backend, ROB-resident undo, ordered
+  memory issue, commit-stage system effects, two-lane trace, recovery soak,
+  ISA 86/86, xv6, Linux/BusyBox, and prior regressions. Design: ADR 0013.
 
 Final M3 commands (all pass; logs committed):
 
@@ -307,8 +308,8 @@ make test-unit
 
 Next actions:
 
-1. Review `docs/reports/m5/README.md` and ADR 0013; accept or reject M5.
-2. If accepted, begin M6: BTB/BHT/RAS, optional I/D caches, counters.
+1. M5 is accepted; preserve its regression and use ADR 0013 as the baseline.
+2. Do **not** start M6 until the user explicitly requests it.
 3. Do not push; commit locally and report.
 
 The M1 unit-bench/ACT4 waiver does not change the evidence rules: every new
@@ -373,7 +374,7 @@ See [docs/04-risks.md](docs/04-risks.md) for the full register. Highest:
 - [ ] Preserve the fixed 2-wide fetch and the learning-first rules.
 - [ ] M3 is accepted; preserve its regression and use ADR 0011 as the baseline.
 - [ ] M4 is accepted; use ADR 0012 as the baseline.
-- [ ] M5 gates are complete; review them before starting M6.
+- [ ] M5 is accepted; use ADR 0013 as the baseline. Do not start M6 unprompted.
 
 ## 11. Useful commands
 
